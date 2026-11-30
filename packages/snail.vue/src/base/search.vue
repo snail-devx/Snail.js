@@ -3,7 +3,7 @@
     <div v-bind:class="{ readonly: readonly, 'focus': focusRef, 'has-value': isStringNotEmpty(valueRef) }"
         class="snail-search" :class="mode" :title="valueRef">
         <div class="input-area">
-            <form action="javascript:void();" @submit.stop="onSubmit()">
+            <form @submit.prevent.stop="onSubmit()">
                 <input type="search" ref="input-dom" :placeholder="placeholder" :readonly="readonly"
                     v-model.trim="valueRef" @focus="focusRef = true" @keyup="onKeyUp($event)" @blur="onInputBlur()" />
             </form>
