@@ -69,6 +69,12 @@ export type PageHeaderOptions = Required<TitleOptions> & AlignOptions & Disabled
     divider?: boolean;
 
     /**
+     * 是否自定义头部区域
+     * - 为true时，则完全自定义头部区域，不使用默认的【返回】按钮、【关闭】按钮、标题文本
+     */
+    custom?: boolean;
+
+    /**
      * 禁用【返回】按钮
      * - 默认值false
      * - 仅在 {@link AppEnv} 为 移动端 环境时才有【返回按钮】

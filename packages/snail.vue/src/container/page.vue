@@ -14,8 +14,12 @@
         :main="mainLayoutRef" :bottom="bottomLayoutRef" :loading="loading">
         <!-- 头部区域渲染，支持PC、移动端，支持header插槽进行自定义渲染 -->
         <template #top v-if="topLayoutRef != undefined">
+            <!-- 完全自定义的时候 -->
+            <template v-if="pageAreaRef.header.custom == true">
+                <slot name="header" :="slotHandle" />
+            </template>
             <!-- 桌面端 or dialog模式：标题、插槽、关闭按钮 -->
-            <template v-if="mode != 'mobile' || pageAreaRef.type == 'dialog'">
+            <template v-else-if="mode != 'mobile' || pageAreaRef.type == 'dialog'">
                 <div class="header-title ellipsis" :class="pageAreaRef.header.align || 'center'"
                     v-if="isStringNotEmpty(pageAreaRef.header.title)" v-text="pageAreaRef.header.title" />
                 <slot name="header" :="slotHandle" />

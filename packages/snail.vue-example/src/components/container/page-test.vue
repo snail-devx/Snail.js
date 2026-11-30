@@ -59,6 +59,15 @@
         <br />
         桌面模式，无实现
         <Page style="width: 100%;height: 200px;border: 1px solid gray;" :type="'page'" :loading="loadingRef" />
+        桌面模式，自定义头部
+        <Page style="width: 100%;height: 200px;border: 1px solid gray;" :type="'page'" :loading="loadingRef" :desktop="{
+            type: 'page',
+            header: { custom: true, title: '自定义头部' }
+        }">
+            <template #header>
+                自定义头部区域
+            </template>
+        </Page>
     </Env>
     <!-- 移动端环境测试 -->
     <br />
@@ -106,6 +115,15 @@
         </Page>
         移动端模式，无实现
         <Page style="width: 100%;height: 200px;border: 1px solid gray;" :type="'page'" />
+        移动端模式，自定义头部
+        <Page style="width: 100%;height: 200px;border: 1px solid gray;" :type="'page'" :mobile="{
+            type: 'page',
+            header: { title: '', custom: true }
+        }">
+            <template #header>
+                自定义头部
+            </template>
+        </Page>
     </Env>
 </template>
 
