@@ -27,7 +27,7 @@
             </div>
             <!-- 后缀显示 -->
             <span v-if="isStringNotEmpty(suffix)" class="pick-suffix"
-                :style="{ left: `calc(50% + 10px + ${correctNumber(suffixOffset, 0)}px)` }" v-text="suffix" />
+                :style="{ left: `calc(50% + 12px + ${correctNumber(suffixOffset, 0)}px)` }" v-text="suffix" />
         </div>
     </div>
 </template>
@@ -257,6 +257,7 @@ onMounted(async () => {
                 line-height: 32px;
                 text-align: center;
                 user-select: none; // 防止拖拽时选中文本
+                font-size: 16px;
 
                 &.selected {
                     color: #007bff;
@@ -296,7 +297,7 @@ onMounted(async () => {
             position: absolute;
             line-height: 32px;
             top: calc(50% - 16px);
-            left: calc(50% + 10px);
+            left: calc(50% + 12px);
             color: #007bff;
         }
     }
