@@ -231,7 +231,7 @@ const { mode } = useApp();
 
         >.field-body {
             background: white;
-            min-height: 32px;
+            // min-height: 32px;
             padding: 0 14px 6px 14px;
         }
 
