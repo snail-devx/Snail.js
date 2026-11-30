@@ -6,7 +6,8 @@
 <template>
     <div class="snail-datetime-picker" :class="[mode, readonly ? 'readonly' : '', display == 'simple' ? 'simple' : '']"
         :title="valueRef" ref="root" @click="onShowPicker">
-        <span class="ellipsis" :class="{ 'empty': isStringNotEmpty(valueRef) == false }" v-text="valueRef" />
+        <span class="ellipsis" :class="{ 'empty': isStringNotEmpty(valueRef) == false }"
+            v-text="valueRef || placeholder" />
         <!-- 选择图标，PC、移动区分 -->
         <template v-if="mode != 'mobile'">
             <Icon v-if="readonly != true" button :type="timeFormat ? 'timepicker' : 'datepicker'" />
@@ -114,6 +115,10 @@ watcher(() => props.value, newValue => newValue != valueRef.value && onValueChna
 
     >span {
         color: #2E3033;
+
+        &.empty {
+            color: #8a9099;
+        }
     }
 
     >svg {

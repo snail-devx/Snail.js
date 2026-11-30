@@ -5,7 +5,7 @@
             <Fold title="年：yyyy" status="fold">
                 <section>
                     默认：
-                    <DateTimePicker :format="'yyyy'" />
+                    <DateTimePicker :format="'yyyy'" :placeholder="'测试提示语'" />
                 </section>
                 <section>
                     默认：value=2026
@@ -410,7 +410,7 @@
             <Fold title="年：yyyy" status="fold">
                 <section>
                     默认：
-                    <DateTimePicker :format="'yyyy'" />
+                    <DateTimePicker :format="'yyyy'" :placeholder="'测试提示语'" />
                 </section>
                 <section>
                     默认：value=2026

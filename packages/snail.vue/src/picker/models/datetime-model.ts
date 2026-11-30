@@ -1,11 +1,11 @@
 import { DateFormat, DateValue, TimeValue } from "snail.core";
-import { DisabledOptions, ReadonlyOptions } from "../../base/models/base-model";
+import { DisabledOptions, PlaceholderOptions, ReadonlyOptions } from "../../base/models/base-model";
 
 /**
  * 日期时间选择器 配置项
  * - 支持选择日期、时间、日期时间
  */
-export type DateTimePickerOptions = ReadonlyOptions & DateTimePickerBaseOptions & {
+export type DateTimePickerOptions = ReadonlyOptions & PlaceholderOptions & DateTimePickerBaseOptions & {
     /**
      * 显示风格
      * - default    默认模式，文本框+图标，文本框填充满+边框
