@@ -50,6 +50,17 @@
                     {{ rowIndex }}--{{ columnIndex }}：：主键{{ row.id }}：：数据：{{ row.data }}
                 </template>
             </ElasticTable>
+            <ElasticTable style="width: 100%;height: 250px;" index :load="loadData" :columns="columns" refresh more
+                @move="console.log" @select="console.log">
+                <template #row="{ rowIndex, row }: DataTableRowSlotProps<any, any>" :key="String(columnIndex)">
+                    <Card title="测试Card组件" :details="[
+                        { title: '11', text: '11', click: () => console.log('Detail自己的click事件') },
+                        { title: '22', text: '22', },
+                        { title: '33', text: '33', },
+                        { title: '44', text: '44', },
+                    ]" @click="console.log('Card组件全局click事件')" />
+                </template>
+            </ElasticTable>
             <ElasticTable style="width: 100%;height: 250px;" index :load="loadData" :columns="columns"
                 @click="console.log" @move="console.log" @select="console.log">
                 <template #row="{ row }: DataTableRowSlotProps<any, any>" :key="String(columnIndex)">
@@ -67,7 +78,7 @@ import { components, DataTableColumnOptions, DataTableColumnSlotProps, DataTable
 
 // *****************************************   👉  组件定义    *****************************************
 //  1、props、event、model、components
-const { Env, ElasticTable, Icon } = components;
+const { Env, ElasticTable, Icon, Card } = components;
 const { onTimeout } = useTimer();
 //  2、组件交互变量、常量
 const columns: DataTableColumnOptions<any>[] = [
