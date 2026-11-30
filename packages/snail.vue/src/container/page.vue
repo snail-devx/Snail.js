@@ -51,7 +51,7 @@
             <template v-if="mainLayoutRef != undefined">
                 <slot v-if="$slots[mode]" :name="mode" :="slotHandle" />
                 <slot v-else-if="$slots.default" :="slotHandle" />
-                <Empty v-else :message="`未实现[${mode}]端渲染`" />
+                <div v-else class="wh-fill" :placeholder="`未实现[${mode}]端渲染；这是空白占位`" />
             </template>
             <Empty v-else :message="`未实现[${mode}]端渲染`" />
         </template>
