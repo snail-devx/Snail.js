@@ -19,7 +19,7 @@
             <tr>
                 <td class="index" v-if="index == true">
                     <template v-if="selectModeRef == 'none'">序号</template>
-                    <template v-else-if="selectModeRef == 'multiple'">
+                    <template v-else-if="needSelectAllRef">
                         <div class="row-select" :class="[isSelected(undefined) == true ? 'on' : 'off']"
                             @click="toggleSelect(undefined)">
                             <Icon :type="'success'" :color="'white'" :size="12" />
@@ -122,14 +122,18 @@ const { getKey } = useKey();
 //  2、参数解构，如覆盖props中属性
 const emptyMessage = computed(() => correctString(props.emptyMessage, '暂无数据', true));
 const { index, columns, header, main, footer } = options;
-const { handle, rowsRef, forceRowIdRef, selectModeRef, isSelectable, isSelected, toggleSelect } = context;
+const { handle, rowsRef, forceRowIdRef, selectModeRef, selectExtRef, isSelectable, isSelected, toggleSelect } = context;
 //  3、界面交互属性变量
+/**     是否需要全选：多选模式，且没有禁用【全选】功能时，才需要 */
+const needSelectAllRef = computed(() => selectModeRef.value == "multiple"
+    && (selectExtRef.value ? selectExtRef.value.selectAllDisabled != true : true)
+);
 /**      数据加载过了，数据加载过了才做一些效果展示，如无数据提醒*/
 const dataLoadedRef: ShallowRef<boolean> = shallowRef(false);
 /**     拖拽组件分类的Id值，避免界面有多个Table组件时，相互拖入 */
 const dragId: string = newId();
 
-// *****************************************   👉  方法+事件    ****************************************
+// *****************************************   👉  方法+事件    ****************************************、
 
 // *****************************************   👉  组件渲染    *****************************************
 //  1、数据初始化、变化监听

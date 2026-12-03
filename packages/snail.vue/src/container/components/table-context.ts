@@ -3,7 +3,7 @@ import { scrollIntoView } from "snail.view";
 import { Ref, ref, shallowRef, ShallowRef } from "vue";
 import { AppEnv } from "../../base/models/app-model";
 import { EmitterType } from "../../base/models/component-model";
-import { DataTableBaseOptions, DataTableContextUseExt, DataTableEvents, DataTableHandle, DataTableLoadType, DataTableRow, DataTableRowDetail, DataTableRowPosition, DataTableSelectMode, DataTableSelectResult, DataTableSortStatus, IDataTableContext } from "../models/table-model";
+import { DataTableBaseOptions, DataTableContextUseExt, DataTableEvents, DataTableHandle, DataTableLoadType, DataTableRow, DataTableRowDetail, DataTableRowPosition, DataTableSelectExtendOptions, DataTableSelectMode, DataTableSelectResult, DataTableSortStatus, IDataTableContext } from "../models/table-model";
 
 /**
  * 数据表上下文
@@ -29,6 +29,8 @@ export function useDataTable(mode: Required<AppEnv["mode"]>, options: Readonly<D
     //  选择数据相关
     /**     选择模式*/
     const selectModeRef: ShallowRef<DataTableSelectMode> = shallowRef("none");
+    /**     选择模式的扩展配置 */
+    const selectExtRef: ShallowRef<DataTableSelectExtendOptions> = shallowRef(undefined);
     /**     选择模式动作：标记是什么动作触发的选择模式*/
     let selectModeAction: string = undefined;
     /**     可选择的数据字典，key为行数据Id,value为是否可选择 */
@@ -99,13 +101,13 @@ export function useDataTable(mode: Required<AppEnv["mode"]>, options: Readonly<D
 
         /**
          * 遍历数据行
-         * @param earch 遍历函数，传入参数（row和rowIndex）；返回值为false时终止遍历
+         * @param each 遍历函数，传入参数（row和rowIndex）；返回值为false时终止遍历
          */
-        eachRow(earch?: (row: DataTableRow<any>, rowIndex: number) => false | any): void {
-            mustFunction(earch, "earch");
+        eachRow(each?: (row: DataTableRow<any>, rowIndex: number) => false | any): void {
+            mustFunction(each, "earch");
             for (let index = 0; index < rowsRef.value.length; index++) {
                 const row = rowsRef.value[index];
-                if (earch(row, index) === false) {
+                if (each(row, index) === false) {
                     break;
                 }
             }
@@ -253,11 +255,13 @@ export function useDataTable(mode: Required<AppEnv["mode"]>, options: Readonly<D
          * - 可通过 select 事件监听选择变化
          * @param mode 选择模式，单选还是多选
          * @param action 是什么动作进入的选择模式，用于判断此行是否支持选择时区分使用
+         * @param ext 选择数据时的扩展配置选项
          */
-        startSelectMode(mode: "single" | "multiple", action: string): void {
+        startSelectMode(mode: "single" | "multiple", action: string, ext?: DataTableSelectExtendOptions): void {
             selectModeRef.value == "none" || throwError("table has been in select mode.");
             selectModeAction = action;
             selectModeRef.value = mode == "single" ? "single" : "multiple";
+            selectExtRef.value = ext;
         },
         /**
          * 切换行的选择
@@ -292,6 +296,7 @@ export function useDataTable(mode: Required<AppEnv["mode"]>, options: Readonly<D
          */
         stopSelectMode(): void {
             selectModeRef.value = "none";
+            selectExtRef.value = undefined;
             selectModeAction = undefined;
             selectableRowMap.clear();
             selectedRowMapRef.value.clear();
@@ -387,15 +392,12 @@ export function useDataTable(mode: Required<AppEnv["mode"]>, options: Readonly<D
                     const newStatus: boolean = selectedRowMapRef.value.get(id) != true;
                     selectedRowMapRef.value.set(id, newStatus);
                 }
-                //  点击切换【全选】时，判断全选是否选中了
+                //  点击切换【全选】时：当前没全选时，全部选中；否则全部不选中（需要注意不可选择项）
                 else {
                     const newStatus = isSelected(undefined) != true;
                     selectedRowMapRef.value.set(id, newStatus);
-                    //  点击的全选时：当前没全选时，全部选中；否则全部不选中（需要注意不可选择项）
-                    if (id == selectIdOfAllSelect) {
-                        for (const row of rowsRef.value) {
-                            isSelectable(row) && selectedRowMapRef.value.set(row.id, newStatus);
-                        }
+                    for (const row of rowsRef.value) {
+                        isSelectable(row) && selectedRowMapRef.value.set(row.id, newStatus);
                     }
                 }
                 //  外部感知选择变化
@@ -420,9 +422,11 @@ export function useDataTable(mode: Required<AppEnv["mode"]>, options: Readonly<D
                 }
                 return Object.freeze<DataTableSelectResult>({ isSelectAll: false, selectedIds, unSelectedIds: [] });
             }
-            //  多选时，取全部，判断全选是否选中了
+            //  多选时，取全部，判断全选是否选中了；禁用全选时，isSelectAll恒为false
             case "multiple": {
-                const isSelectAll: boolean = selectedRowMapRef.value.get(selectIdOfAllSelect) == true;
+                const isSelectAll: boolean = selectExtRef.value && selectExtRef.value.selectAllDisabled == true
+                    ? false
+                    : selectedRowMapRef.value.get(selectIdOfAllSelect) == true;
                 const selectedIds: string[] = [], unSelectedIds: string[] = [];
                 //  全选按钮选中了，不记录选中数据，仅记录未选中的记录；未选中【全选】时，不记录未选中记录，仅记录选中数据
                 for (const [id, isSelected] of selectedRowMapRef.value) {
@@ -445,7 +449,7 @@ export function useDataTable(mode: Required<AppEnv["mode"]>, options: Readonly<D
             handle, loadTypeRef, noMoreDataRef,
             rowsRef, forceRowIdRef, buildRowDomId,
             //  选择数据行相关
-            selectModeRef, isSelectable, isSelected, toggleSelect,
+            selectModeRef, selectExtRef, isSelectable, isSelected, toggleSelect,
 
         }, { type: "IDataTableContext" });
         manager.onDestroy(function () {

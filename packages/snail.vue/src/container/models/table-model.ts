@@ -291,11 +291,12 @@ export type DataTableHandle<T> = {
 
     /**
      * 开启选择模式
-     * - 可通过 {@link TableEvents.select} 事件监听选择变化
+     * - 可通过 {@link TableEvents}的 select 事件监听选择变化
      * @param mode 选择模式，单选还是多选
      * @param action 是什么动作进入的选择模式，用于判断此行是否支持选择时区分使用
+     * @param ext 选择数据时的扩展配置选项
      */
-    startSelectMode(mode: "single" | "multiple", action: string): void;
+    startSelectMode(mode: "single" | "multiple", action: string, ext?: DataTableSelectExtendOptions): void;
     /**
      * 切换行的选择
      * - 处于【选择模式】时才生效
@@ -372,7 +373,18 @@ export type DataTableLoadType = "init" | "search" | "refresh" | "more";
  * - single:单选模式
  * - multiple:多选模式
  */
-export type DataTableSelectMode = "none" | "single" | "multiple"
+export type DataTableSelectMode = "none" | "single" | "multiple";
+/**
+ * 数据表选择数据时的扩展配置选项
+ */
+export type DataTableSelectExtendOptions = {
+    /**
+     * 【全选】功能是否禁用
+     * - 在 多选 模式下生效
+     * - 为 true 时，不允许全选
+     */
+    selectAllDisabled?: boolean;
+}
 
 /**
  * 数据表列配置选项
@@ -596,6 +608,10 @@ export interface IDataTableContext {
      * 行选择模式
      */
     readonly selectModeRef: ShallowRef<DataTableSelectMode>;
+    /**
+     * 行选择模式的扩展配置
+     */
+    readonly selectExtRef: ShallowRef<DataTableSelectExtendOptions>;
     /**
      * 行是否能够被选择
      * @param row 当前行，为undefined时，表示全选状态
