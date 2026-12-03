@@ -6,25 +6,29 @@
 <template>
     <div class="snail-elastic">
         <!-- 主内容区域 -->
-        <div class="main-area" ref="main-area" :style="mainStyle">
+        <div class="main-area" ref="main-area" :style="css.buildStyle(main)">
             <slot />
         </div>
-        <!-- 插件挂载区域 -->
-        <template v-if="readyRef">
-            <!-- 默认挂载插件：滚动条，在bar为true时生效 -->
-            <ElasticBar v-if="bar" :="slotHandle" :detail="detailRef" />
-            <!-- 自定义插件：通过 plugin 插槽挂载一些自定义的组件过来，如下拉刷新、上拉加载 -->
-            <slot name="plugin" :="slotHandle" :detail="detailRef" />
-        </template>
+        <!-- 弹性观察者：监听内容变化，并进行插件挂载；提取成独立组件，避免弹性滚动实时更新导致 Elastic 整体重新渲染 -->
+        <ElasticObserver v-if="mainAreaDom != null" :target="mainAreaDom" :options="props"
+            @ready="h => emits('ready', h)">
+            <template #="handle">
+                <!-- 默认挂载插件：滚动条，在bar为true时生效 -->
+                <ElasticBar v-if="bar" :="handle" />
+                <!-- 对外自定义插件挂载 -->
+                <slot name="plugin" :="handle" />
+            </template>
+        </ElasticObserver>
     </div>
 </template>
 
 <script setup lang="ts">
-import { css, ElasticDetail, useElastic } from "snail.view";
-import { onMounted, shallowRef, ShallowRef, useTemplateRef } from "vue";
+import { css } from "snail.view";
+import { useTemplateRef } from "vue";
 import { ReadyEvents } from "../base/models/base-event";
 import ElasticBar from "./components/elastic-bar.vue";
-import { ElasticHandle, ElasticOptions, ElasticSlotHandle } from "./models/elastic-model";
+import ElasticObserver from "./components/elastic-observer.vue";
+import { ElasticHandle, ElasticOptions } from "./models/elastic-model";
 
 // *****************************************   👉  组件定义    *****************************************
 //  1、props、event、model、components
@@ -32,40 +36,14 @@ defineOptions({ name: "Elastic" });
 const props = defineProps<ElasticOptions>();
 const emits = defineEmits<ReadyEvents<ElasticHandle>>();
 const mainAreaDom = useTemplateRef("main-area");
-const { elastic, bar } = props;
 //  2、组件交互变量、常量
-/**     main区域的自定义样式，一进来就构建好，不做响应式 */
-const mainStyle = css.buildStyle(props.main);
-/**     是否准备好了，准备二区号了，进行插件插槽渲染 */
-const readyRef: ShallowRef<boolean> = shallowRef(false);
-/**     插槽句柄：初始化中赋值并锁定 */
-const slotHandle: ElasticSlotHandle = Object.create(null);
-/**     弹性滚动的详情信息：感知滚动状态 */
-const detailRef: ShallowRef<ElasticDetail> = shallowRef(undefined);
 
 // *****************************************   👉  方法+事件    ****************************************
 
 // *****************************************   👉  组件渲染    *****************************************
 //  1、数据初始化、变化监听
 //  2、生命周期响应
-onMounted(() => {
-    const em = useElastic(mainAreaDom.value, props, detail => detailRef.value = detail);
-    //  插槽句柄初始化
-    Object.assign<ElasticSlotHandle, ElasticSlotHandle>(slotHandle, {
-        elastic: elastic,
-        target: mainAreaDom.value,
-        dock: em.dock,
-        refresh: em.refresh,
-        scrollTo: em.scrollTo,
-        //  这属性直接绑定
-        detail: undefined,
-    });
-    Object.freeze(slotHandle);
-
-    readyRef.value = true;
-    //  准备完毕，通知父组件
-    emits("ready", em);
-});
+// onMounted(() => {});
 </script>
 
 <style lang="less">
