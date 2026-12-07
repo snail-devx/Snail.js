@@ -30,6 +30,16 @@
         <DataTable style="width: 100%;height: 250px;" index :load="loadData" :columns="columns"
             :main="{ draggable: true }" :footer="{}" @click="console.log" @move="console.log" @select="console.log">
         </DataTable>
+        <DataTable style="width: 100%;height: 250px;" index :load="loadData" :columns="columns"
+            :main="{ draggable: true }" :footer="{}" @click="console.log" @move="console.log" @select="console.log">
+            <template #row>
+                <td>1-使用 row 插槽</td>
+                <td>2</td>
+                <td>3</td>
+                <td>4</td>
+                <td>5</td>
+            </template>
+        </DataTable>
         <DataTable style="width: 100%;height: 250px;" index :load="loadData" :columns="columns" :motion="MOTION.scale"
             :main="{ draggable: true }" @click="console.log" @move="console.log" @select="console.log">
             <template #="{ rowIndex, columnIndex, row }: DataTableColumnSlotProps<any, any>" :key="String(columnIndex)">

@@ -63,8 +63,12 @@
                                 {{ rowIndex + 1 }}
                             </template>
                         </td>
+                        <!-- 真实数据行，row插槽，做自定义渲染；外部需要 使用 td 包裹 -->
+                        <template v-if="$slots.row">
+                            <slot name="row" :="{ columns, row, rowIndex }" />
+                        </template>
                         <!-- 真实数据列：无main/default插槽时，提示出来;操作列，在选择模式下不现实出来-->
-                        <template v-if="$slots.main || $slots.default">
+                        <template v-else-if="$slots.main || $slots.default">
                             <td v-for="(column, columnIndex) in columns" :key="getKey(column)" :class="column.type"
                                 :data-role="column.role"
                                 @click="(column.type == 'link' || column.type == 'title') && emits('click', row, column)">
