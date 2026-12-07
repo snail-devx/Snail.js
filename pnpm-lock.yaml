@@ -137,8 +137,8 @@ importers:
         specifier: '>=2.0.30'
         version: 2.0.30(typescript@5.9.3)
       snail.vue:
-        specifier: '>=2.0.67'
-        version: 2.0.67(typescript@5.9.3)
+        specifier: '>=2.0.68'
+        version: 2.0.68(typescript@5.9.3)
       sortablejs:
         specifier: '>=1.15.6'
         version: 1.15.6
@@ -222,8 +222,8 @@ importers:
         specifier: '>=2.0.30'
         version: 2.0.30(typescript@5.9.3)
       snail.vue:
-        specifier: '>=2.0.67'
-        version: 2.0.67(typescript@5.9.3)
+        specifier: '>=2.0.68'
+        version: 2.0.68(typescript@5.9.3)
       sortablejs:
         specifier: '>=1.15.6'
         version: 1.15.6
@@ -2381,8 +2381,8 @@ packages:
   snail.view@2.0.30:
     resolution: {integrity: sha512-Q29qWIDuXtdz2x5wbHgnIUF/Ahtiq8D//+aQ9UGeenoOxcEA8Bjli+aJ7osm1ue4dlI9m3BjGd6iOqcfzcc5WA==}
 
-  snail.vue@2.0.67:
-    resolution: {integrity: sha512-qj4oP3LNdw2mpNI4RlpP6O7j3F9VUfQ5nKwSKMqoYE/CH50mLF8t5rgFWdS5Wm9Ofx8/C8oOaRUElAIlY2qI9g==}
+  snail.vue@2.0.68:
+    resolution: {integrity: sha512-4T0UAIlvd2n5DY3+l6POb2/OUts35HBwVcMSaFL2KT0QBFj1bMO9G0MXCBJI//PZAhLAj0XMLW9h+vOf/zPtBg==}
 
   sortablejs@1.15.6:
     resolution: {integrity: sha512-aNfiuwMEpfBM/CN6LY0ibyhxPfPbyFeBTYJKCvzkJ2GkUpazIt3H+QIPAMHwqQ7tMKaHz1Qj+rJJCqljnf4p3A==}
@@ -4874,7 +4874,7 @@ snapshots:
     transitivePeerDependencies:
       - typescript
 
-  snail.vue@2.0.67(typescript@5.9.3):
+  snail.vue@2.0.68(typescript@5.9.3):
     dependencies:
       snail.core: 2.0.35(typescript@5.9.3)
       snail.view: 2.0.30(typescript@5.9.3)
