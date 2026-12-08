@@ -28,31 +28,25 @@
     <div style="background-color: gray;display: flex;gap: 20px;flex-direction: column;">
         <Env :mode="'mobile'">
             <ElasticTable style="width: 100%;height: 250px;" index :load="loadData" :columns="columns"
-                @ready="han => handle = han" @click="console.log" @move="console.log" @select="console.log">
+                @ready="han => handle = han" @row="console.log" @move="console.log" @select="console.log">
             </ElasticTable>
 
             <ElasticTable style="width: 100%;height: 250px;" index :load="loadData" :columns="columns"
-                :motion="MOTION.rotate" refresh more @ready="han => handle = han" @click="console.log"
-                @move="console.log" @select="console.log">
-                <template #="{ column, rowIndex, columnIndex, row }: DataTableColumnSlotProps<any, any>"
-                    :key="String(columnIndex)">
-                    {{ column.name }}： {{ rowIndex }}--{{ columnIndex }}：：主键{{ row.id }}：：数据：{{ row.data }}
+                :motion="MOTION.rotate" refresh more @ready="han => handle = han" @row="console.log" @move="console.log"
+                @select="console.log">
+                <template #row="{ columns, row, rowIndex }: DataTableRowSlotProps<any, any>" :key="String(columnIndex)">
+                    <div v-for="(column, columnIndex) in columns">
+                        {{ column.name }}： {{ rowIndex }}--{{ columnIndex }}：：主键{{ row.id }}：：数据：{{ row.data }}
+                    </div>
                 </template>
-                <template #footer>
+                <template #row-footer>
                     <Icon button type="arrow" />
                 </template>
             </ElasticTable>
 
-            <ElasticTable style="width: 100%;height: 250px;" index :load="loadData" :columns="columns"
-                @click="console.log" @move="console.log" @select="console.log">
-                <template #column="{ rowIndex, columnIndex, row }: DataTableColumnSlotProps<any, any>"
-                    :key="String(columnIndex)">
-                    {{ rowIndex }}--{{ columnIndex }}：：主键{{ row.id }}：：数据：{{ row.data }}
-                </template>
-            </ElasticTable>
             <ElasticTable style="width: 100%;height: 250px;" index :load="loadData" :columns="columns" refresh more
                 @move="console.log" @select="console.log">
-                <template #row="{ rowIndex, row }: DataTableRowSlotProps<any, any>" :key="String(columnIndex)">
+                <template #="{ rowIndex, row }: DataTableRowSlotProps<any, any>" :key="String(columnIndex)">
                     <Card title="测试Card组件" :details="[
                         { title: '11', text: '11', click: () => console.log('Detail自己的click事件') },
                         { title: '22', text: '22', },
@@ -62,9 +56,9 @@
                 </template>
             </ElasticTable>
             <ElasticTable style="width: 100%;height: 250px;" index :load="loadData" :columns="columns"
-                @click="console.log" @move="console.log" @select="console.log">
-                <template #row="{ row }: DataTableRowSlotProps<any, any>" :key="String(columnIndex)">
-                    row插槽：{{ row }}
+                @row="console.log" @move="console.log" @select="console.log">
+                <template #default="{ row }: DataTableRowSlotProps<any, any>" :key="String(columnIndex)">
+                    default插槽：{{ row }}
                 </template>
             </ElasticTable>
         </Env>
@@ -73,7 +67,7 @@
 
 <script setup lang="ts">
 import { delay, useTimer } from 'snail.core';
-import { components, DataTableColumnOptions, DataTableColumnSlotProps, DataTableHandle, DataTableLoadType, DataTableRow, DataTableRowSlotProps, MOTION } from '../../libraries/snail_vue';
+import { components, DataTableColumnOptions, DataTableHandle, DataTableLoadType, DataTableRow, DataTableRowSlotProps, MOTION } from '../../libraries/snail_vue';
 
 
 // *****************************************   👉  组件定义    *****************************************
@@ -82,14 +76,14 @@ const { Env, ElasticTable, Icon, Card } = components;
 const { onTimeout } = useTimer();
 //  2、组件交互变量、常量
 const columns: DataTableColumnOptions<any>[] = [
-    { name: "标题", type: "title", role: "title-txt" },
+    { name: "标题", },
     { name: "创建时间1", width: "400px" },
     { name: "创建时间1", width: "400px" },
     // { name: "创建时间2", width: "400px" },
     { name: "创建时间3", width: "20rem" },
     // { name: "创建时间4", width: "54%" },
     // { name: "创建时间4", width: "24%" },
-    { name: "操作列", type: "operate" },
+    { name: "操作列", },
 ];
 let handle: DataTableHandle<any> = undefined;
 

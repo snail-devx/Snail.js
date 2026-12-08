@@ -27,11 +27,11 @@
                     </template>
                 </td>
                 <!-- 自定义渲染列：无配置则使用默认的渲染方式 -->
-                <td v-for="(column, columnIndex) in columns" :key="getKey(column)" :data-role="column.role">
-                    <slot name="header" :="{ column, columnIndex }">
+                <slot name="header" :="{ columns }">
+                    <td v-for="column in columns" :key="getKey(column)">
                         <span v-text="column.name" />
-                    </slot>
-                </td>
+                    </td>
+                </slot>
             </tr>
         </template>
         <!-- 数据行 -->
@@ -49,7 +49,8 @@
                 :handle="main ? main.dragHandle : undefined" @update="handle.moveRow">
                 <Motion :multiple="true" :effect="motion" :duration="options.motion ? undefined : 0">
                     <tr v-for="(row, rowIndex) in rowsRef" :key="row.id" class="tbody-row"
-                        :class="{ 'force-row': forceRowIdRef == row.id }" :id="context.buildRowDomId(row)">
+                        :class="{ 'force-row': forceRowIdRef == row.id }" :id="context.buildRowDomId(row)"
+                        @click="emits('row', row)">
                         <!-- 序号列 -->
                         <td class="index" v-if="index == true">
                             <template v-if="selectModeRef == 'single' || selectModeRef == 'multiple'">
@@ -64,21 +65,9 @@
                             </template>
                         </td>
                         <!-- 真实数据行，row插槽，做自定义渲染；外部需要 使用 td 包裹 -->
-                        <template v-if="$slots.row">
-                            <slot name="row" :="{ columns, row, rowIndex }" />
-                        </template>
-                        <!-- 真实数据列：无main/default插槽时，提示出来;操作列，在选择模式下不现实出来-->
-                        <template v-else-if="$slots.main || $slots.default">
-                            <td v-for="(column, columnIndex) in columns" :key="getKey(column)" :class="column.type"
-                                :data-role="column.role"
-                                @click="(column.type == 'link' || column.type == 'title') && emits('click', row, column)">
-                                <slot name="main" v-if="$slots.main" :="{ column, columnIndex, row, rowIndex }" />
-                                <slot name="default" v-else :="{ column, columnIndex, row, rowIndex }" />
-                            </td>
-                        </template>
-                        <template v-else>
-                            <td :colspan="columns.length">无[mian]/[default]插槽，td无法渲染</td>
-                        </template>
+                        <slot v-if="$slots.default" name="default" :="{ columns, row, rowIndex }" />
+                        <slot v-else-if="$slots.row" name="row" :="{ columns, row, rowIndex }" />
+                        <td v-else :colspan="columns.length">无[default/row]插槽，td无法渲染</td>
                     </tr>
                 </Motion>
             </Sort>
@@ -90,15 +79,9 @@
                 <td class="index" v-if="index == true">
                     <Icon :type="'stats'" :title="'合计'" :size="18" :color="'#4c94ff'" />
                 </td>
-                <!-- 自定义渲染 -->
-                <template v-if="$slots.footer">
-                    <td v-for="(column, columnIndex) in columns" :key="getKey(column)" :data-role="column.role">
-                        <slot name="footer" :="{ column, columnIndex }" />
-                    </td>
-                </template>
-                <template v-else>
-                    <td :colspan="columns.length">无footer插槽，td无法渲染</td>
-                </template>
+                <!-- 自定义渲染：整个columns的渲染，完全交给外部 -->
+                <slot v-if="$slots.footer" name="footer" :="{ columns }" />
+                <td v-else :colspan="columns.length">无footer插槽，td无法渲染</td>
             </tr>
         </template>
     </Table>

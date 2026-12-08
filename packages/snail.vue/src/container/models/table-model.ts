@@ -126,12 +126,10 @@ export type DataTableOptions<T> = DataTableBaseOptions<T> & {
  */
 export type DataTableEvents = ReadyEvents<DataTableHandle<any>> & {
     /**
-     * 表格点击事件
-     * - 数据行点击【link】列时触发
+     * 数据行点击事件
      * @param row 行数据
-     * @param column 列配置,移动端整行点击时，为undefined
      */
-    click: [row: DataTableRow<any>, column?: DataTableColumnOptions<any>];
+    row: [row: DataTableRow<any>];
 
     /**
      * 数据行移动了
@@ -395,23 +393,7 @@ export type DataTableColumnOptions<T> = TableColumnOptions<T> & {
      *      name        列名称
      *      width       宽度配置
      *      data        列附带数据
-    */
-
-    /**
-     * 列类型
-     * - normal:【默认值】普通列，支持所有模式
-     * - link:链接列。桌面端鼠标移入时，显示链接样式；移动端出“>”标记；点击时触发“列点击”事件
-     * - title:标题列。桌面端和link效果一致；移动端强制100%宽度，文本加粗、颜色区分，推荐一个放到首列
-     * - operate:操作列；操作列，在【选择】模式下不显示
      */
-    type?: "normal" | "link" | "title" | "operate";
-
-    /**
-     * 列的角色
-     * - 会挂载到 列的 `data-role` 属性上
-     * - 用于区分列类型，如：操作列、标题列等
-     */
-    role?: string;
 
     /**
      * 是否支持排序

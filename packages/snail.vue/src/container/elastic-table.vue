@@ -23,27 +23,14 @@
                         <Icon :type="'success'" :color="'white'" :size="16" />
                     </div>
                     <!-- 实际内容区域：默认插槽逻辑。区分行插槽还是列插槽 -->
-                    <div class="row-body" @click="selectModeRef == 'none' && emits('click', row, undefined)">
-                        <template v-if="$slots.row">
-                            <slot name="row" :="{ columns, row, rowIndex }">
-                                无[row]插槽，无法渲染数据行
-                            </slot>
-                        </template>
-                        <template v-else>
-                            <div v-for="(column, columnIndex) in columns" :key="getKey(column)"
-                                class="column-item ellipsis" :class="column.type" :data-role="column.role">
-                                <slot name="column" v-if="$slots.column" :="{ row, rowIndex, column, columnIndex }" />
-                                <slot name="default" v-else-if="$slots.default"
-                                    :="{ row, rowIndex, column, columnIndex }" />
-                                <template v-else>
-                                    无[column]/[default]插槽，{{ column.name }} 无法渲染
-                                </template>
-                            </div>
-                        </template>
+                    <div class="row-body" @click="selectModeRef == 'none' && emits('row', row)">
+                        <slot v-if="$slots.default" name="default" :="{ columns, row, rowIndex }" />
+                        <slot v-else-if="$slots.row" name="row" :="{ columns, row, rowIndex }" />
+                        <div v-else>无[default/row]插槽，无法渲染数据行</div>
                     </div>
-                    <!-- 尾部区域：使用插槽渲染 -->
-                    <div class="row-footer" v-if="$slots.footer">
-                        <slot name="footer" :="{ row, rowIndex }" />
+                    <!-- 行尾部区域：使用插槽渲染 -->
+                    <div class="row-footer" v-if="$slots['row-footer']">
+                        <slot name="row-footer" :="{ columns, row, rowIndex }" />
                     </div>
                 </div>
             </Motion>
@@ -59,7 +46,7 @@
 </template>
 
 <script setup lang="ts">
-import { correctString, IScope, isStringNotEmpty, useKey, wait } from 'snail.core';
+import { correctString, IScope, isStringNotEmpty, wait } from 'snail.core';
 import { StyleClassItem, useStyle } from 'snail.view';
 import { computed, nextTick, onMounted, shallowRef, ShallowRef } from 'vue';
 import Icon from '../base/icon.vue';
@@ -79,7 +66,6 @@ const props = defineProps<ElasticTableOptions<any>>();
 const emits = defineEmits<DataTableEvents>();
 const options = correctElasticTableOptions(props);
 const context = useDataTable("mobile", options, emits, Object.freeze<DataTableContextUseExt>({ forceRow }));
-const { getKey } = useKey();
 const { watcher } = useReactive();
 const { namespace, build } = useStyle();
 //  2、参数解构，如覆盖props中属性
@@ -117,7 +103,7 @@ function buildCustomStyle() {
     options.columns && options.columns.length && options.columns.forEach((col, index) => {
         isStringNotEmpty(col.width) && styles.push({
             mode: "child",
-            rule: `div.main-area>div.data-row>div.row-body>div.column-item:nth-child(${index + 1})`,
+            rule: `div.main-area>div.data-row>div.row-body>*:nth-child(${index + 1})`,
             style: { width: col.width }
         });
     });
@@ -291,7 +277,7 @@ onMounted(async () => {
             flex-wrap: wrap;
 
             // 每列默认100%宽度，且最大100%宽度超出隐藏；高度最小22px
-            >.column-item {
+            >* {
                 flex: none;
                 width: 100%;
                 max-width: 100% !important;

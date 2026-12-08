@@ -28,11 +28,11 @@
     </div>
     <Env :mode="'desktop'">
         <DataTable style="width: 100%;height: 250px;" index :load="loadData" :columns="columns"
-            :main="{ draggable: true }" :footer="{}" @click="console.log" @move="console.log" @select="console.log">
+            :main="{ draggable: true }" :footer="{}" @row="console.log" @move="console.log" @select="console.log">
         </DataTable>
         <DataTable style="width: 100%;height: 250px;" index :load="loadData" :columns="columns"
-            :main="{ draggable: true }" :footer="{}" @click="console.log" @move="console.log" @select="console.log">
-            <template #row>
+            :main="{ draggable: true }" :footer="{}" @row="console.log" @move="console.log" @select="console.log">
+            <template #default>
                 <td>1-使用 row 插槽</td>
                 <td>2</td>
                 <td>3</td>
@@ -40,44 +40,37 @@
                 <td>5</td>
             </template>
         </DataTable>
-        <DataTable style="width: 100%;height: 250px;" index :load="loadData" :columns="columns" :motion="MOTION.scale"
-            :main="{ draggable: true }" @click="console.log" @move="console.log" @select="console.log">
-            <template #="{ rowIndex, columnIndex, row }: DataTableColumnSlotProps<any, any>" :key="String(columnIndex)">
-                {{ rowIndex }}--{{ columnIndex }}：：主键{{ row.id }}：：数据：{{ row.data }}
-            </template>
-        </DataTable>
-
         <DataTable style="width: 100%;height: 250px;margin-top: 20px;" index :load="loadData" :columns="columns"
-            :motion="MOTION.scale" :main="{ draggable: true }" @ready="han => handleRef = han" @click="console.log"
+            :motion="MOTION.scale" :main="{ draggable: true }" @ready="han => handleRef = han" @row="console.log"
             @move="console.log" @select="console.log">
-            <template #main="{ rowIndex, columnIndex, row }: DataTableColumnSlotProps<any, any>"
-                :key="String(columnIndex)">
-                {{ rowIndex }}--{{ columnIndex }}：：主键{{ row.id }}：：数据：{{ row.data }}
+            <template #row="{ columns, rowIndex, row }: DataTableRowSlotProps<any, any>" :key="String(columnIndex)">
+                <td v-for="(column, columnIndex) in columns" :key="columnIndex">
+                    {{ rowIndex }}--{{ columnIndex }}：：主键{{ row.id }}：：数据：{{ row.data }}
+                </td>
             </template>
         </DataTable>
     </Env>
 </template>
 
 <script setup lang="ts">
-import { delay, useTimer } from 'snail.core';
+import { delay } from 'snail.core';
 import { computed, shallowRef, ShallowRef } from 'vue';
-import { components, DataTableColumnOptions, DataTableColumnSlotProps, DataTableHandle, DataTableLoadType, DataTableRow, MOTION } from '../../libraries/snail_vue';
+import { components, DataTableColumnOptions, DataTableHandle, DataTableLoadType, DataTableRow, DataTableRowSlotProps, MOTION } from '../../libraries/snail_vue';
 
 
 // *****************************************   👉  组件定义    *****************************************
 //  1、props、event、model、components
 const { Env, DataTable } = components;
-const { onTimeout } = useTimer();
 //  2、组件交互变量、常量
 const columns: DataTableColumnOptions<any>[] = [
-    { name: "标题", type: "link", role: 'tx-title' },
+    { name: "标题", },
     { name: "创建时间1", width: "400px" },
     { name: "创建时间1", width: "400px" },
     // { name: "创建时间2", width: "400px" },
     { name: "创建时间3", width: "20rem" },
     // { name: "创建时间4", width: "54%" },
     // { name: "创建时间4", width: "24%" },
-    { name: "操作列", type: "operate" },
+    { name: "操作列" },
 ];
 const handleRef: ShallowRef<DataTableHandle<any>> = shallowRef();
 
