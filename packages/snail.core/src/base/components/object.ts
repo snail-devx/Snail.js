@@ -6,6 +6,7 @@
 
 import { getType } from "../utils/type-utils";
 import { isArrayNotEmpty } from "./array";
+import { correctNumber } from "./number";
 
 //#region *************************************        判断校验        *************************************
 /**
@@ -60,6 +61,23 @@ export function hasAny(data: any): boolean {
     return hasOwnProperty(data, "length")
         ? data.length > 0
         : false;
+}
+/**
+ * 获取对象长度：.length>0
+ * - `.length` 值不为数字，则返回 `defaultLen`
+ * - 无 `.length` 属性，则返回 `defaultLen`
+ * @param data 对象
+ * @param defaultLen  默认长度
+ * @returns 长度值 
+ */
+export function getLength(data: string | Array<any>, defaultLen: number): number {
+    /** 没有太多实际意义，主要是减少一些判断的样板代码
+     *      后期考虑把map也集成进来 
+     */
+    const len = hasOwnProperty(data, "length")
+        ? data.length
+        : undefined;
+    return correctNumber(len, defaultLen);
 }
 //#endregion
 
