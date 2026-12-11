@@ -46,7 +46,7 @@
 </template>
 
 <script setup lang="ts">
-import { correctString, IScope, isStringNotEmpty, wait } from 'snail.core';
+import { correctString, IScope, wait } from 'snail.core';
 import { StyleClassItem, useStyle } from 'snail.view';
 import { computed, nextTick, onMounted, shallowRef, ShallowRef } from 'vue';
 import Icon from '../base/icon.vue';
@@ -99,12 +99,12 @@ async function forceRow(row: DataTableRow<any>) {
 function buildCustomStyle() {
     /** 先仅构建列样式；后期支持其他的 */
     const styles: StyleClassItem[] = [];
-    //  列的宽度配置有值时才构建，无值时使用默认的 100% 宽度
+    //  列宽度：没设置宽度时，使用flex-1自适应，否则为固定宽度
     options.columns && options.columns.length && options.columns.forEach((col, index) => {
-        isStringNotEmpty(col.width) && styles.push({
+        styles.push({
             mode: "child",
             rule: `div.main-area>div.data-row>div.row-body>*:nth-child(${index + 1})`,
-            style: { width: col.width }
+            style: col.width ? { width: col.width, flexShrink: 0 } : { flex: "1" },
         });
     });
     styles.length && build(styles);
@@ -278,9 +278,7 @@ onMounted(async () => {
 
             // 每列默认100%宽度，且最大100%宽度超出隐藏；高度最小22px
             >* {
-                flex: none;
-                width: 100%;
-                max-width: 100% !important;
+                min-width: 40px;
                 overflow-x: hidden !important;
                 min-height: 22px;
 
