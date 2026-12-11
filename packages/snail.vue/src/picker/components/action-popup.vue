@@ -3,7 +3,7 @@
     2、仅支持在弹窗中始终显示，不提供单独使用
  -->
 <template>
-    <div class="snail-action-picker" :class="mode">
+    <div class="snail-action-picker " :class="[mode, mode == 'mobile' ? 'mini-scrollbar' : 'small-scrollbar']">
         <template v-if="mode == 'mobile' && isStringNotEmpty(title)">
             <div class="action-title ellipsis" v-text="title" />
         </template>
@@ -68,11 +68,11 @@ function onActionItemClick(action: ActionPickerItem) {
     display: flex;
     flex-direction: column;
 
-
     >div {
         position: relative;
         display: flex;
         align-items: center;
+        flex-shrink: 0;
 
         // 动作项
         &.action-item {
@@ -101,6 +101,7 @@ function onActionItemClick(action: ActionPickerItem) {
     border-radius: 4px;
     min-width: 100px;
     max-width: 150px;
+    max-height: 50%;
 
     >div {
         &.action-item {
@@ -114,12 +115,11 @@ function onActionItemClick(action: ActionPickerItem) {
 .snail-action-picker.mobile {
     align-self: flex-end;
     width: 100%;
+    max-height: 50%;
 
     // 增加一个同级类样式，否则优先级不够，无法生效
     &.dialog-body {
         border-radius: 0;
-        border-top-left-radius: 10px;
-        border-top-right-radius: 10px;
     }
 
     >div {
@@ -130,6 +130,10 @@ function onActionItemClick(action: ActionPickerItem) {
         // 操作项 标题头
         &.action-title {
             color: #A2A4A6;
+            position: sticky;
+            top: 0;
+            background: white;
+            z-index: 1;
         }
 
         // 最后两个项，不要下边框
@@ -148,6 +152,11 @@ function onActionItemClick(action: ActionPickerItem) {
             height: 50px;
             color: black;
             padding-top: 6px;
+
+            position: sticky;
+            bottom: 0;
+            background: white;
+            z-index: 1;
 
             &::after {
                 position: absolute;
