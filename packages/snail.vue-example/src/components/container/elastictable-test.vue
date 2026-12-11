@@ -15,6 +15,7 @@
             <button @click="handle && handle.deleteRow(0)">删除行：首行</button>
             <button @click="handle && handle.deleteRow(3)">删除行：索引3</button>
             <button @click="handle && handle.deleteRow('14')">删除行：主键14</button>
+            <button @click="handle && handle.clearRows()">清空所有行</button>
         </div>
         <div style="display: flex;gap: 10px;align-items: center; flex-wrap: wrap;">
             <button @click="handle && handle.startSelectMode('single', 'delete')">开启选择模式：单选</button>
@@ -28,7 +29,7 @@
     <div style="background-color: gray;display: flex;gap: 20px;flex-direction: column;">
         <Env :mode="'mobile'">
             <ElasticTable style="width: 100%;height: 250px;" index :load="loadData" :columns="columns"
-                @ready="han => handle = han" @row="console.log" @move="console.log" @select="console.log">
+                @row="console.log" @move="console.log" @select="console.log">
             </ElasticTable>
 
             <ElasticTable style="width: 100%;height: 250px;" index :load="loadData" :columns="columns"

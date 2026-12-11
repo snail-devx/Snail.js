@@ -3,7 +3,7 @@ import { scrollIntoView } from "snail.view";
 import { Ref, ref, shallowRef, ShallowRef } from "vue";
 import { AppEnv } from "../../base/models/app-model";
 import { EmitterType } from "../../base/models/component-model";
-import { DataTableBaseOptions, DataTableContextUseExt, DataTableEvents, DataTableHandle, DataTableLoadType, DataTableRow, DataTableRowDetail, DataTableRowPosition, DataTableSelectExtendOptions, DataTableSelectMode, DataTableSelectResult, DataTableSortStatus, IDataTableContext } from "../models/table-model";
+import { DataTableBaseOptions, DataTableContextUseExt, DataTableEvents, DataTableHandle, DataTableLoadType, DataTableRow, DataTableRowDetail, DataTableRowPosition, DataTableSelectExtendOptions, DataTableSelectMode, DataTableSelectResult, DataTableSortStatus, IDataTableContext, TableOptions } from "../models/table-model";
 
 /**
  * 数据表上下文
@@ -48,7 +48,7 @@ export function useDataTable(mode: Required<AppEnv["mode"]>, options: Readonly<D
     const handle: DataTableHandle<any> = Object.freeze<DataTableHandle<any>>({
         /**
          * 加载数据
-         * - 组件准备好以后，实际调用{@link TableOptions.load}方法加载数据
+         * - 组件准备好以后，实际调用 {@link TableOptions}.load 方法加载数据
          * - 备注：组件第一次初始化时，不用外部调用，组件内部会自动调用
          * @param type 类型，可基于此类型做特定区分处理
          * @returns 异步任务，外部可感知加载进度
@@ -248,6 +248,13 @@ export function useDataTable(mode: Required<AppEnv["mode"]>, options: Readonly<D
                 }
             }
             return row;
+        },
+        /**
+         * 清空数据行
+         */
+        clearRows() {
+            selectModeRef.value == "none" || throwError("cannot clear rrows when select mode.");
+            rowsRef.value.splice(0);
         },
 
         /**

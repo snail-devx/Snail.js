@@ -15,6 +15,7 @@
             <button @click="handleRef && handleRef.deleteRow(0)">删除行：首行</button>
             <button @click="handleRef && handleRef.deleteRow(3)">删除行：索引3</button>
             <button @click="handleRef && handleRef.deleteRow('14')">删除行：主键14</button>
+            <button @click="handleRef && handleRef.clearRows()">清空所有行</button>
         </div>
         <div style="display: flex;gap: 10px;align-items: center; flex-wrap: wrap;">
             <button @click="handleRef && handleRef.startSelectMode('single', 'delete')">开启选择模式：单选</button>

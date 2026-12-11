@@ -221,7 +221,7 @@ export type DataTableBaseOptions<T> = {
 export type DataTableHandle<T> = {
     /**
      * 加载数据
-     * - 组件准备好以后，实际调用{@link TableOptions.load}方法加载数据
+     * - 组件准备好以后，实际调用 {@link TableOptions}.load 方法加载数据
      * - 备注：组件第一次初始化时，不用外部调用，组件内部会自动调用
      * @param type 类型，可基于此类型做特定区分处理
      * @returns 异步任务，外部可感知加载进度
@@ -286,6 +286,10 @@ export type DataTableHandle<T> = {
      * @returns 数据行详情; 不存在则返回undefined
      */
     deleteRow(position: DataTableRowPosition<T>, autoForce?: boolean): DataTableRowDetail<T> | undefined;
+    /**
+     * 清空数据行
+     */
+    clearRows(): void;
 
     /**
      * 开启选择模式
