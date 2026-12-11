@@ -35,9 +35,11 @@
             <ElasticTable style="width: 100%;height: 250px;" index :load="loadData" :columns="columns"
                 :motion="MOTION.rotate" refresh more @ready="han => handle = han" @row="console.log" @move="console.log"
                 @select="console.log">
-                <template #row="{ columns, row, rowIndex }: DataTableRowSlotProps<any, any>" :key="String(columnIndex)">
-                    <div v-for="(column, columnIndex) in columns">
+                <template #row="{ columns, row, rowIndex, stopPropagation }: DataTableRowSlotProps<any, any>"
+                    :key="String(columnIndex)">
+                    <div v-for="(column, columnIndex) in columns" @click="columnIndex == 1 && stopPropagation()">
                         {{ column.name }}： {{ rowIndex }}--{{ columnIndex }}：：主键{{ row.id }}：：数据：{{ row.data }}
+                        {{ columnIndex == 1 ? "此列阻止行点击事件" : "" }}
                     </div>
                 </template>
                 <template #row-footer>

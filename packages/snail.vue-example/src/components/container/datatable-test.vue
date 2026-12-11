@@ -33,9 +33,9 @@
         </DataTable>
         <DataTable style="width: 100%;height: 250px;" index :load="loadData" :columns="columns"
             :main="{ draggable: true }" :footer="{}" @row="console.log" @move="console.log" @select="console.log">
-            <template #default>
+            <template #default="{ stopPropagation }">
                 <td>1-使用 row 插槽</td>
-                <td>2</td>
+                <td @click="stopPropagation()">2-阻止行事件</td>
                 <td>3</td>
                 <td>4</td>
                 <td>5</td>

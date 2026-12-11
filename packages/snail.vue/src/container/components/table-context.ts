@@ -3,7 +3,7 @@ import { scrollIntoView } from "snail.view";
 import { Ref, ref, shallowRef, ShallowRef } from "vue";
 import { AppEnv } from "../../base/models/app-model";
 import { EmitterType } from "../../base/models/component-model";
-import { DataTableBaseOptions, DataTableContextUseExt, DataTableEvents, DataTableHandle, DataTableLoadType, DataTableRow, DataTableRowDetail, DataTableRowPosition, DataTableSelectExtendOptions, DataTableSelectMode, DataTableSelectResult, DataTableSortStatus, IDataTableContext, TableOptions } from "../models/table-model";
+import { DataTableBaseOptions, DataTableContextUseExt, DataTableEvents, DataTableHandle, DataTableLoadType, DataTableRow, DataTableRowDetail, DataTableRowPosition, DataTableRowSlotProps, DataTableSelectExtendOptions, DataTableSelectMode, DataTableSelectResult, DataTableSortStatus, IDataTableContext, TableOptions } from "../models/table-model";
 
 /**
  * 数据表上下文
@@ -26,6 +26,8 @@ export function useDataTable(mode: Required<AppEnv["mode"]>, options: Readonly<D
     const forceRowIdRef: ShallowRef<string> = shallowRef(undefined);
     /**     强制聚焦行使的定时器Id,用于timeout后取消聚焦 */
     let forceRowTimerId: NodeJS.Timeout = undefined;
+    /**     当前阻止冒泡的行Id */
+    let stopPropagationRowId: string = undefined;
     //  选择数据相关
     /**     选择模式*/
     const selectModeRef: ShallowRef<DataTableSelectMode> = shallowRef("none");
@@ -412,6 +414,35 @@ export function useDataTable(mode: Required<AppEnv["mode"]>, options: Readonly<D
             }
         }
     }
+
+    /**
+     * 构建行插槽的绑定属性
+     * @param row 
+     * @param rowIndex 
+     */
+    function buildRowSlotProps(row: DataTableRow<any>, rowIndex: number): DataTableRowSlotProps<any, any> {
+        //  预防后期再加属性，导致template中爆炸，且无法确保属性完整性
+        return {
+            columns: options.columns,
+            row,
+            rowIndex,
+            stopPropagation() {
+                //  记录阻止冒泡的行Id，并延时确保置空，避免列中直接evt.stopPropagation()，导致行点击事件捕捉不到
+                stopPropagationRowId = row.id;
+                //  这里不用判断 stopPropagationRowId==row.id，因为是延后立马执行，不存在其他行立马执行的情况
+                setTimeout(() => stopPropagationRowId = undefined, 0);
+            }
+        };
+    }
+    /**
+     * 触发行点击事件
+     * @param row 
+     */
+    function triggerRowClick(row: DataTableRow<any>) {
+        const needEmit = stopPropagationRowId != row.id;
+        stopPropagationRowId = undefined;
+        needEmit && emits("row", row);
+    }
     //#endregion
 
     //#region *************************************助手方法*******************************************
@@ -457,6 +488,8 @@ export function useDataTable(mode: Required<AppEnv["mode"]>, options: Readonly<D
             rowsRef, forceRowIdRef, buildRowDomId,
             //  选择数据行相关
             selectModeRef, selectExtRef, isSelectable, isSelected, toggleSelect,
+
+            buildRowSlotProps, triggerRowClick
 
         }, { type: "IDataTableContext" });
         manager.onDestroy(function () {

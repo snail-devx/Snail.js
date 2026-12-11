@@ -14,8 +14,8 @@
             <Empty v-if="dataLoadedRef && rowsRef.length == 0" :message="emptyMessage" />
             <Motion v-if="dataLoadedRef && rowsRef.length" :multiple="true" :effect="options.motion"
                 :duration="options.motion ? undefined : 0">
-                <div v-for="(row, rowIndex) in rowsRef" :key="row.id" class="data-row"
-                    :class="{ 'force-row': forceRowIdRef == row.id }" :id="context.buildRowDomId(row)">
+                <div class="data-row" v-for="(row, rowIndex) in rowsRef" :key="row.id" :id="context.buildRowDomId(row)"
+                    :class="{ 'force-row': forceRowIdRef == row.id }" @click="context.triggerRowClick(row)">
                     <!-- 选择模式预留 -->
                     <div class="row-select" v-show="selectModeRef != 'none'"
                         :class="[isSelected(row) == true ? 'on' : 'off', isSelectable(row) ? '' : 'disabled']"
@@ -23,14 +23,14 @@
                         <Icon :type="'success'" :color="'white'" :size="16" />
                     </div>
                     <!-- 实际内容区域：默认插槽逻辑。区分行插槽还是列插槽 -->
-                    <div class="row-body" @click="selectModeRef == 'none' && emits('row', row)">
-                        <slot v-if="$slots.default" name="default" :="{ columns, row, rowIndex }" />
-                        <slot v-else-if="$slots.row" name="row" :="{ columns, row, rowIndex }" />
+                    <div class="row-body">
+                        <slot v-if="$slots.default" name="default" :="context.buildRowSlotProps(row, rowIndex)" />
+                        <slot v-else-if="$slots.row" name="row" :="context.buildRowSlotProps(row, rowIndex)" />
                         <div v-else>无[default/row]插槽，无法渲染数据行</div>
                     </div>
                     <!-- 行尾部区域：使用插槽渲染 -->
                     <div class="row-footer" v-if="$slots['row-footer']">
-                        <slot name="row-footer" :="{ columns, row, rowIndex }" />
+                        <slot name="row-footer" :="context.buildRowSlotProps(row, rowIndex)" />
                     </div>
                 </div>
             </Motion>

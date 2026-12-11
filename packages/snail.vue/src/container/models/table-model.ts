@@ -554,6 +554,13 @@ export type DataTableRowSlotProps<Col, Row> = {
      * - 为undefined则表示渲染的是header和footer中的列
      */
     rowIndex?: number;
+
+    /**
+     * 阻止冒泡
+     * - 用于行中列的点击事件响应时，避免触发行点击事件
+     * - 不会阻断click事件继续往上冒泡，但会阻止触发当前行的click事件
+     */
+    stopPropagation(): void;
 }
 //#endregion
 
@@ -614,6 +621,18 @@ export interface IDataTableContext {
      * @param row 当前行，为undefined时，表示切换全选状态
      */
     toggleSelect(row?: DataTableRow<any>): void;
+
+    /**
+     * 构建行插槽的绑定属性
+     * @param row 
+     * @param rowIndex 
+     */
+    buildRowSlotProps(row: DataTableRow<any>, rowIndex: number): DataTableRowSlotProps<any, any>;
+    /**
+     * 触发行点击事件
+     * @param row 
+     */
+    triggerRowClick(row: DataTableRow<any>): void;
 }
 /**
  * 数据表组件上下文使用时，传入的扩展

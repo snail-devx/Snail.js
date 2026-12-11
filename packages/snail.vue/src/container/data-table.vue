@@ -50,7 +50,7 @@
                 <Motion :multiple="true" :effect="motion" :duration="options.motion ? undefined : 0">
                     <tr v-for="(row, rowIndex) in rowsRef" :key="row.id" class="tbody-row"
                         :class="{ 'force-row': forceRowIdRef == row.id }" :id="context.buildRowDomId(row)"
-                        @click="emits('row', row)">
+                        @click="context.triggerRowClick(row)">
                         <!-- 序号列 -->
                         <td class="index" v-if="index == true">
                             <template v-if="selectModeRef == 'single' || selectModeRef == 'multiple'">
@@ -65,8 +65,8 @@
                             </template>
                         </td>
                         <!-- 真实数据行，row插槽，做自定义渲染；外部需要 使用 td 包裹 -->
-                        <slot v-if="$slots.default" name="default" :="{ columns, row, rowIndex }" />
-                        <slot v-else-if="$slots.row" name="row" :="{ columns, row, rowIndex }" />
+                        <slot v-if="$slots.default" name="default" :="context.buildRowSlotProps(row, rowIndex)" />
+                        <slot v-else-if="$slots.row" name="row" :="context.buildRowSlotProps(row, rowIndex)" />
                         <td v-else :colspan="columns.length">无[default/row]插槽，td无法渲染</td>
                     </tr>
                 </Motion>
@@ -120,7 +120,7 @@ const dataLoadedRef: ShallowRef<boolean> = shallowRef(false);
 /**     拖拽组件分类的Id值，避免界面有多个Table组件时，相互拖入 */
 const dragId: string = newId();
 
-// *****************************************   👉  方法+事件    ****************************************、
+// *****************************************   👉  方法+事件    ****************************************
 
 // *****************************************   👉  组件渲染    *****************************************
 //  1、数据初始化、变化监听
