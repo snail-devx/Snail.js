@@ -31,6 +31,7 @@ const handle: FollowHandle<any> = Object.freeze<FollowHandle<any>>({
     inPopup: context.inPopup,
     popupStatus: context.popupStatus,
     closePopup: context.closePopup,
+    zIndex: context.zIndex,
     //  跟随弹窗特有
     target,
     followX: readonly(followXRef),

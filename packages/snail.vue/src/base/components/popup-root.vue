@@ -20,6 +20,7 @@ const handle: PopupHandle<any> = Object.freeze<PopupHandle<any>>({
     inPopup: props.context.inPopup,
     popupStatus: props.context.popupStatus,
     closePopup: props.context.closePopup,
+    zIndex: props.context.zIndex,
 });
 
 // *****************************************   👉  方法+事件    ****************************************

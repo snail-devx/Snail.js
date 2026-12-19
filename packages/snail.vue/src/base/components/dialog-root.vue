@@ -24,6 +24,7 @@ const handle: PopupHandle<any> = Object.freeze<PopupHandle<any>>({
     inPopup: context.inPopup,
     popupStatus: context.popupStatus,
     closePopup: context.closePopup,
+    zIndex: context.zIndex,
 });
 /** 鼠标按下时的目标元素：*/
 let mousedownTarget: EventTarget = undefined;

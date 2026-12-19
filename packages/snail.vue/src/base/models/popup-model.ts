@@ -246,6 +246,11 @@ export type PopupHandle<T> = {
      * @param data 关闭时传递数据
      */
     readonly closePopup: (data?: T) => void;
+
+    /**
+     * 弹窗的z-index值
+     */
+    readonly zIndex: number;
 };
 /**
  * 弹窗类型
