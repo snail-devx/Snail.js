@@ -26,6 +26,27 @@ export type ReadyEvents<Handle = void> = {
      */
     ready: [handle?: Handle];
 }
+/**
+ * 事件：发生错误了
+ */
+export type ErrorEvents = {
+    /**
+     * 发生错误了
+     * @param message 错误信息
+     * @param ex 异常对象
+     */
+    error: [message: string, ex?: Error];
+}
+/**
+ * 事件：成功了
+ */
+export type SuccessEvents<T> = {
+    /**
+     * 成功了
+     * @param result 成功时的结果
+     */
+    success: [result?: T];
+}
 
 /**
  * 事件：值改变
