@@ -377,6 +377,10 @@ export type PopupAppDescriptor = {
      */
     motionRef: ShallowRef<string>;
     /**
+     * 弹窗的z-index值
+     */
+    zIndex: number;
+    /**
      * 销毁弹窗应用
      */
     destroy(): void;

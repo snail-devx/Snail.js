@@ -10,11 +10,10 @@ import { newApp } from "./app-util";
 const DEFAULT: PopupExtendOptions = Object.create(null);
 /** 弹窗字典：key为弹窗id，value为构建的app实例 */
 const POPUPMAPS: Map<string, PopupAppDescriptor> = new Map();
-/** 弹窗的z-index值队列 */
-const QUEUE_ZINDEX: number[] = [];
 /**
  * 配置弹窗默认配置
  * - 注意：`z-index`尽量在站点启动时初始化，避免已使用弹窗后再配置，否则容器导致层级混乱
+ * - 注意：配置的`z-index`值仅作为参考，实际值会根据已存在的弹窗实例进行调整，从而确保新的弹窗始终在最前面
  * @param options 配置选项
  */
 export function configPopup(options: PopupExtendOptions) {
@@ -82,6 +81,7 @@ export function openPopup<T, Options extends PopupOptions<any, any>>(env: AppEnv
         POPUPMAPS.set(context.popupId, Object.freeze<PopupAppDescriptor>({
             statusRef,
             motionRef,
+            zIndex: context.zIndex,
             destroy() {
                 //  强制将动画值设置为【关闭】，先设置为null，再设置为新的动画名，避免 in和out都是同一个动画名时，动画不执行的问题
                 statusRef.value = "closed";
@@ -172,16 +172,18 @@ function correctPopupMotion(type: PopupType, status: PopupStatus, motion?: Popup
  * @returns 新的z-index值，确保新弹窗在最前面
  */
 function correctZIndex(zIndex: number): number {
-    // const globalZIndex = DEFAULT.zIndex > 0 ? DEFAULT.zIndex : 2000;
-    // zIndex > globalZIndex || (zIndex = globalZIndex);
-    {
-        zIndex = correctNumber(zIndex, undefined);
-        DEFAULT.zIndex > 0 && (zIndex >= DEFAULT.zIndex || (zIndex = DEFAULT.zIndex));
-        zIndex > 0 || (zIndex = 2000);
+    zIndex = correctNumber(zIndex, undefined);
+    //  传入zIndex和当前已存在弹窗的zIndex比较，取最大值；剔除掉closed状态的弹窗实例
+    if (POPUPMAPS.size > 0) {
+        let maxValue: number = 0;
+        POPUPMAPS.forEach(item => item.statusRef.value != "closed" && (maxValue = Math.max(item.zIndex, maxValue)));
+        zIndex = zIndex != undefined
+            ? Math.max(zIndex, maxValue)
+            : maxValue;
     }
-    // 确保新的弹窗在最前面
-    QUEUE_ZINDEX.length && (zIndex = Math.max(QUEUE_ZINDEX[QUEUE_ZINDEX.length - 1], zIndex));
-    QUEUE_ZINDEX.push(zIndex);
+    //  查找失败，则读取配置，配置读取失败则使用默认值（2000）
+    zIndex == undefined && (zIndex = correctNumber(DEFAULT.zIndex, 2000));
+
     return zIndex;
 }
 /**
