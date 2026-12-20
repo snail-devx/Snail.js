@@ -177,12 +177,18 @@ function correctZIndex(zIndex: number): number {
     if (POPUPMAPS.size > 0) {
         let maxValue: number = 0;
         POPUPMAPS.forEach(item => item.statusRef.value != "closed" && (maxValue = Math.max(item.zIndex, maxValue)));
-        zIndex = zIndex != undefined
-            ? Math.max(zIndex, maxValue)
-            : maxValue;
+        zIndex = zIndex == undefined
+            ? maxValue
+            : Math.max(zIndex, maxValue);
     }
-    //  查找失败，则读取配置，配置读取失败则使用默认值（2000）
-    zIndex == undefined && (zIndex = correctNumber(DEFAULT.zIndex, 2000));
+    //  若有配置值，则确保zIndex值不小于配置值
+    if (DEFAULT.zIndex > 0) {
+        zIndex = zIndex == undefined
+            ? DEFAULT.zIndex
+            : Math.max(zIndex, DEFAULT.zIndex);
+    }
+    //  zIndex值无效时，则走程序内置的2000默认值
+    zIndex == undefined && (zIndex = 2000);
 
     return zIndex;
 }

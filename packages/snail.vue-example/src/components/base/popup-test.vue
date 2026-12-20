@@ -49,7 +49,7 @@ function openPopup() {
         props: {
 
         },
-        zIndex: 4000,
+        zIndex: 1000,
     });
 }
 /**
