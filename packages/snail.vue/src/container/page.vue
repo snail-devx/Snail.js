@@ -11,7 +11,7 @@
 -->
 <template>
     <Layout :class="['snail-page', mode, pageAreaRef.type || 'page']" :direction="'vertical'" :top="topLayoutRef"
-        :main="mainLayoutRef" :bottom="bottomLayoutRef" :loading="loading">
+        :main="mainLayoutRef" :bottom="bottomLayoutRef" :loading="loading" @ready="h => emits('ready', h)">
         <!-- 头部区域渲染，支持PC、移动端，支持header插槽进行自定义渲染 -->
         <template #top v-if="topLayoutRef != undefined">
             <!-- 完全自定义的时候 -->

@@ -1,9 +1,10 @@
 import { CSSClassOptions } from "snail.view";
 import { AppEnv } from "../../base/models/app-model";
-import { CloseEvents } from "../../base/models/base-event";
+import { CloseEvents, ReadyEvents } from "../../base/models/base-event";
 import { AlignOptions, DisabledOptions, TitleOptions } from "../../base/models/base-model";
 import { ButtonOptions } from "../../base/models/button-model";
 import { ComponentBindOptions, ComponentOptions, EventsType } from "../../base/models/component-model";
+import { LayoutHandle } from "./layout-model";
 import { ScrollEvents, ScrollOptions } from "./scroll-model";
 
 /**
@@ -27,6 +28,8 @@ export type PageOptions = {
     /**
      * 显示loading效果
      * - 用于做一些耗时、异步操作时，显示loading提示
+     * - 辅助代码，避免在布局组件内部出现滚动条后，loading效果异常
+     * @deprecated 已废弃,修改会导致全局重绘，请在`ready`事件后，使用句柄 {@link PageHandle}
      */
     loading?: boolean;
 }
@@ -135,7 +138,7 @@ export type PageFooterButton = {
 /**
  * 页面组件事件
  */
-export type PageEvents = CloseEvents & {
+export type PageEvents = ReadyEvents<PageHandle> & CloseEvents & {
     /**
      * 页面【返回】事件
      */
@@ -150,6 +153,10 @@ export type PageEvents = CloseEvents & {
      */
     button: [id: string, evt: MouseEvent | TouchEvent | PointerEvent];
 };
+/**
+ * 页面组件操作句柄
+ */
+export type PageHandle = LayoutHandle;
 
 /**
  * 页面组件 插槽句柄

@@ -16,7 +16,7 @@
                 </div>
             </template>
         </template>
-        <Loading :show="loading == true" />
+        <LayoutIsolation @ready="onIsolationReady" />
     </div>
 </template>
 
@@ -24,16 +24,20 @@
 import { isArray, isStringNotEmpty } from "snail.core";
 import { css, CSSClassOptions, HeightStyle, WidthStyle, } from "snail.view";
 import { computed } from "vue";
+import { ReadyEvents } from "../base/models/base-event";
 import { SlotsType } from "../base/models/component-model";
-import Loading from "../prompt/loading.vue";
-import { LayoutAreaItem, LayoutOptions } from "./models/layout-model";
+import { useReactive } from "../base/reactive";
+import LayoutIsolation from "./components/layout-isolation.vue";
+import { LayoutAreaItem, LayoutHandle, LayoutOptions } from "./models/layout-model";
 import Scroll from "./scroll.vue";
 
 // *****************************************   👉  组件定义    *****************************************
 //  1、props、event、model、components
 defineOptions({ inheritAttrs: false });
 const props = defineProps<LayoutOptions>();
+const emits = defineEmits<ReadyEvents<LayoutHandle>>();
 defineSlots<SlotsType<Pick<LayoutOptions, "main" | "top" | "bottom" | "left" | "right">>>();
+const { watcher } = useReactive();
 //  2、组件交互变量、常量
 /** 布局区域映射，key为插槽名称，value为对应的布局配置项相关信息 */
 const areaMap = computed(() => {
@@ -111,6 +115,17 @@ function buildHeightStyle(style: HeightStyle) {
         : undefined;
 }
 
+/**
+ * 准备好了
+ * @param handle 
+ */
+function onIsolationReady(handle: LayoutHandle) {
+    //  监听loading状态变化，后期移除 loading 属性时，废弃此监听
+    handle.loading(props.loading);
+    watcher(() => props.loading, vl => handle.loading(vl));
+    //  对外暴露句柄使用
+    emits("ready", handle);
+}
 // *****************************************   👉  组件渲染    *****************************************
 //  1、数据初始化、变化监听
 //  2、生命周期响应
