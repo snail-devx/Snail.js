@@ -28,7 +28,7 @@ const loadingRef: ShallowRef<LoadingOptions> = shallowRef(undefined);
  */
 function loading(show: boolean, options?: Pick<LoadingOptions, "maskDisabled" | "rootClass">): void {
     show = show === true;
-    loadingRef.value = { ...options, show };
+    loadingRef.value = { maskDisabled: true, ...options, show };
 }
 
 // *****************************************   👉  组件渲染    *****************************************
