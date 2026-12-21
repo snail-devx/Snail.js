@@ -149,7 +149,8 @@ const loadingRef: ShallowRef<boolean> = shallowRef(true);
 function onSwitchLoading() {
     if (pageHandles.length > 0) {
         loadingRef.value = !loadingRef.value;
-        pageHandles.forEach(h => h.loading(loadingRef.value, { maskDisabled: true }));
+        // pageHandles.forEach(h => h.loading.show = loadingRef.value);
+        pageHandles.forEach(h => h.loading.show = loadingRef.value);
     }
 }
 

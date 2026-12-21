@@ -4,7 +4,7 @@
 
 import { CSSClassOptions, HeightStyle, WidthStyle } from "snail.view";
 import { EventsType } from "../../base/models/component-model";
-import { LoadingOptions } from "../../prompt/models/loading-model";
+import { LoadingHandle } from "../../prompt/models/loading-model";
 import { ScrollEvents, ScrollOptions } from "./scroll-model";
 
 /**
@@ -54,9 +54,9 @@ export type LayoutOptions = {
 
     /**
      * 显示loading效果
-     * - 用于做一些耗时、异步操作时，显示loading提示
-     * - 辅助代码，避免在布局组件内部出现滚动条后，loading效果异常
-     * @deprecated 已废弃,修改会导致全局重绘，请在`ready`事件后，使用句柄 {@link LayoutHandle}
+     * - 用于做一些耗时、异步操作时，显示loading提示框
+     * - 推荐仅作为初始化值，修改值会触发组件整体重绘，后续修改请在`ready`事件后，使用句柄 {@link LayoutHandle}操作
+     * - 解决问题：内容插槽中构建loading效果时，滚动溢出时loading显示异常
      */
     loading?: boolean;
 }
@@ -106,16 +106,4 @@ export type LayoutAreaItem = {
 /***
  * 布局组件对外操作句柄
  */
-export type LayoutHandle = {
-    /**
-     * 设置loading状态
-     * @param show 是否显示loading提示
-     * @param options show 为true时生效，用于设置loading提示的配置选项
-     */
-    loading(show: boolean, options?: Pick<LoadingOptions, "maskDisabled" | "rootClass">): void;
-    /**
-     * 是否显示loading提示
-     * @returns true时显示loading提示，false时隐藏loading提示
-     */
-    isLoading(): boolean;
-}
+export type LayoutHandle = LoadingHandle;

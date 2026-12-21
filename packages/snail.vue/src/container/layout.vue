@@ -16,7 +16,7 @@
                 </div>
             </template>
         </template>
-        <LayoutIsolation @ready="onIsolationReady" />
+        <Loading :show="loading" :mask-disabled="true" @ready="h => emits('ready', h)" />
     </div>
 </template>
 
@@ -27,7 +27,7 @@ import { computed } from "vue";
 import { ReadyEvents } from "../base/models/base-event";
 import { SlotsType } from "../base/models/component-model";
 import { useReactive } from "../base/reactive";
-import LayoutIsolation from "./components/layout-isolation.vue";
+import Loading from "../prompt/loading.vue";
 import { LayoutAreaItem, LayoutHandle, LayoutOptions } from "./models/layout-model";
 import Scroll from "./scroll.vue";
 
@@ -115,17 +115,6 @@ function buildHeightStyle(style: HeightStyle) {
         : undefined;
 }
 
-/**
- * 准备好了
- * @param handle 
- */
-function onIsolationReady(handle: LayoutHandle) {
-    //  监听loading状态变化，后期移除 loading 属性时，废弃此监听
-    handle.loading(props.loading);
-    watcher(() => props.loading, vl => handle.loading(vl));
-    //  对外暴露句柄使用
-    emits("ready", handle);
-}
 // *****************************************   👉  组件渲染    *****************************************
 //  1、数据初始化、变化监听
 //  2、生命周期响应

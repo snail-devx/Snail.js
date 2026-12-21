@@ -5,29 +5,54 @@
  -->
 <template>
     <Motion :effect="MOTION.fade">
-        <div class="snail-loading" :class="{ 'show-mask': maskDisabled != true }" v-bind:class="rootClass" v-if="show">
+        <div class="snail-loading" :class="options.rootClass"
+            v-bind:class="{ 'show-mask': options.maskDisabled != true }" v-if="options.show">
             <slot v-bind="$attrs"></slot>
         </div>
     </Motion>
 </template>
 
 <script setup lang="ts">
+import { onMounted, Reactive, reactive } from 'vue';
+import { ReadyEvents } from '../base/models/base-event';
 import Motion from '../base/motion.vue';
+import { useReactive } from '../base/reactive';
 import { MOTION } from '../base/utils/motion-util';
-import { LoadingOptions } from './models/loading-model';
-
+import { LoadingHandle, LoadingOptions } from './models/loading-model';
 
 // *****************************************   👉  组件定义    *****************************************
-//  1、props、data
-defineProps<LoadingOptions>();
-//  2、可选配置选项
+//  1、props、event、model、components
 defineOptions({ name: "Loading", inheritAttrs: true });
+const props = defineProps<LoadingOptions>();
+const emits = defineEmits<ReadyEvents<LoadingHandle>>();
+const { watcher } = useReactive();
+//  2、组件交互变量、常量
+/**     loading配置选项：响应式,不使用ref和shallowRef，减少外部使用时的.value操作*/
+const options: Reactive<LoadingOptions> = reactive<LoadingOptions>({
+    show: props.show === true,
+    maskDisabled: props.maskDisabled === true,
+    rootClass: props.rootClass
+});
+
+// *****************************************   👉  方法+事件    ****************************************
+
+// *****************************************   👉  组件渲染    *****************************************
+//  1、数据初始化、变化监听
+{
+    watcher(() => props.show, show => options.show = show === true);
+    watcher(() => props.maskDisabled, maskDisabled => options.maskDisabled = maskDisabled === true);
+    watcher(() => props.rootClass, rootClass => options.rootClass = rootClass);
+}
+//  2、生命周期响应
+onMounted(() => {
+    const handle: LoadingHandle = Object.freeze<LoadingHandle>({
+        loading: options,
+    });
+    emits("ready", handle);
+}); 
 </script>
 
 <style lang="less">
-// 引入Mixins样式
-@import "snail.view/dist/styles/mixins.less";
-
 .snail-loading {
     position: absolute;
     z-index: 10000;
