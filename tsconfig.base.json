@@ -1,5 +1,5 @@
 // https://www.tslang.cn/docs/handbook/compiler-options.html
-// 作为通用基类存在，packages下的项目引用此基类实现“通用配置服用”
+// 作为通用基类存在，packages下的项目引用此基类实现“通用配置复用”
 {
     "compilerOptions": {
         //  基础配置
