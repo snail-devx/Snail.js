@@ -135,7 +135,7 @@ export type HttpRequest = {
      */
     timeout?: number;
     /**
-     * 是否保持练级
+     * 是否保持链接
      */
     keepalive?: boolean;
 

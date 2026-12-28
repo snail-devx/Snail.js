@@ -1,0 +1,53 @@
+# snail.core
+
+> 纯 TypeScript 的基础核心库（v2.0.36，MIT），与视图框架无关，提供数据类型扩展与校验、作用域生命周期、事件 / 钩子 / 定时器 / 唯一键、HTTP 客户端、服务器地址、URL、脚本动态加载与资源版本管理。base / common 不依赖 DOM 可用于 Node；web 模块依赖浏览器或现代 Web API。
+
+snail.core 全部为具名导出，无默认导出，无全局安装 API；统一通过 `import { ... } from "snail.core"` 使用。多数 `useXXX` 返回「管理器 & IScope」，支持 `destroy()` 与 `onDestroy(fn)`；依赖安装与项目初始化（含 `onMountScope` 自动销毁）见 [文档索引](docs/README.md)；类型定义集中在 `dist/index.d.ts` 与各模块源码 `src/<分类>/models/*-model.ts`。
+
+## Start here
+
+- [AI 使用指南](docs/ai-usage.md): 作用域约定、分类入口、默认值与常见错误排查；安装与环境初始化见文档索引
+- [AGENTS.md](AGENTS.md): 三方项目 AI 必须遵守的约束与本包维护规范
+- [README.md](README.md): 基础简介与功能目录
+- [文档索引](docs/README.md): 依赖安装与环境初始化（含 `IScope` 销毁管理）的权威步骤，以及 24 份模块文档与全部公开导出的总入口
+
+下方按 `base` / `common` / `web` 三个公开模块段落列出 24 份文档；每个公开函数 / 常量各占一个 `#` 一级章节，相关接口与类型统一收拢在该文档的 `# 类型定义` 章节下以 `##` 说明。未导出的 `thread`、`common/queue`、`common/storage`、`web/utils` 不写文档。
+
+## Modules / base
+
+基础类型判断、校验、校正、格式化与异步执行工具；不依赖 DOM。
+
+- [array](docs/base/array.md): isArray / isArrayNotEmpty / mustArray / correctArray / getFromArray / removeFromArray / moveFromArray 等数组扩展
+- [boolean](docs/base/boolean.md): isBoolean / isTrue / isFalse / isFalsey / mustBoolean / correctBoolean 等布尔判断（含 "0" 假值规则）
+- [date](docs/base/date.md): isDate / correctDate / correctTimeValue / formatDate / parseDate / getDateByValue / getLastDayInMonth 及 DateFormat / TimeFormat / DateValue / TimeValue
+- [error](docs/base/error.md): getMessage / buildResultByError / throwError / throwIfTrue / throwIfFalse / throwIfNull / throwIfNullish / throwIfUndefined 等
+- [function](docs/base/function.md): isFunction / mustFunction / correctFunction / run / runAsync / debounce / throttle / polling 及 RunResult
+- [nullish](docs/base/nullish.md): isNullish / isNull / isUndefined / mustNullish / correctNullish 等空值判断
+- [number](docs/base/number.md): isNumber / isNumberNotNaN / isNumberInRange / correctNumber / formatNumber 等数值处理
+- [object](docs/base/object.md): isObject / extract / drill / hasOwnProperty / hasAny / correctObject 等对象处理
+- [promise](docs/base/promise.md): isPromise / defer / delay / wait 及 FlatPromise / AsyncResult
+- [regexp](docs/base/regexp.md): isRegexp / mustRegexp / correctRegexp 正则校验
+- [stream](docs/base/stream.md): formatBytes 等流 / 字节大小格式化
+- [string](docs/base/string.md): isString / isStringNotEmpty / mustString / correctString / tidyString / padStart 等字符串处理
+- [type-utils](docs/base/type-utils.md): getType 基于 Object.prototype.toString 的精确类型标识
+
+## Modules / common
+
+作用域生命周期与通用管理器，与 UI 框架无关。
+
+- [event](docs/common/event.md): useEvent / event 及 IEventManager / EventHandle / EventSender；默认异步触发与管理器销毁
+- [hook](docs/common/hook.md): useHook 及 IHookManager / HookFunction / HookFunctionReturn / HookRunOptions；顺序与数量选举、返回 false 中断
+- [key](docs/common/key.md): newId / useKey 及 IKeyManager / KeyOptions；对象唯一键缓存与自定义 idFunc
+- [scope](docs/common/scope.md): mountScope / onMountScope / useScope / useScopes / useAsyncScope / useKeyScope（已废弃）/ checkScope / isScope / useScopeCtrl 及 IScope / ScopeOptions / IScopes / IAsyncScope / KeyScopeUseResult / IScopeController
+- [timer](docs/common/timer.md): useTimer 及 ITimer；与 IScope 绑定的 onTimeout / onInterval
+
+## Modules / web
+
+网络与浏览器相关能力；部分模块依赖 `window` / `location` / `fetch` 等 Web API。
+
+- [http](docs/web/http.md): useHttp / useHttpByServer / configHttp / configHttpIntercept 及 IHttpClient / HttpOptions / HttpInterceptor / HttpRequest / HttpResponse / HttpError
+- [navigator](docs/web/navigator.md): useNavigator 及 INavigator；getDevice（pc/mobile/wechat/unknown）与 getOS
+- [script](docs/web/script.md): useScript / script / configScript 及 IScriptManager / ScriptOptions / ScriptFile / ScriptLoadOptions；AMD / UMD / IIFE 动态加载与 `#锚点` 钻取
+- [server](docs/web/server.md): useServer / server 及 IServerManager / ServerOptions；web / api / socket 地址管理
+- [url](docs/web/url.md): url 单例及 IUrlManager / UrlParseResult；isSite / isAbsolute / format / parse / getOrigin
+- [version](docs/web/version.md): useVersion / version / configVersion 及 IVersionManager / VersionOptions；URL 版本参数与文件级固定版本（方法名 `formart`）
