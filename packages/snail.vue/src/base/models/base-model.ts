@@ -55,7 +55,7 @@ export type AlignOptions = {
 
 /**
  * 只读 配置选项
- * - 抽取出来，方便外部服用
+ * - 抽取出来，方便外部复用
  */
 export type ReadonlyOptions = {
     /**
@@ -67,7 +67,7 @@ export type ReadonlyOptions = {
 
 /**
  * 禁用 配置选项
- * - 抽取出来，方便外部服用
+ * - 抽取出来，方便外部复用
  */
 export type DisabledOptions = {
     /**
