@@ -196,8 +196,8 @@ export function useObserver(options?: Pick<ScopeOptions, "global">): IObserver &
      * @returns 作用域，可销毁监听
      */
     function onOverflow(el: Element, fn: (now: ElementOverflowStatus, pre?: ElementOverflowStatus) => void): IScope {
-        checkScope(manager, "onSize: observer destroyed.");
-        throwIfFalse(el instanceof Element, "onSize: el must be an Element.");
+        checkScope(manager, "onOverflow: observer destroyed.");
+        throwIfFalse(el instanceof Element, "onOverflow: el must be an Element.");
         mustFunction(fn, "onOverflow: fn");
         const scope = scopes.get();
 
@@ -266,8 +266,8 @@ export function useObserver(options?: Pick<ScopeOptions, "global">): IObserver &
      * @returns 作用域，可销毁监听
      */
     function onMutation(el: Element, options: MutationObserverInit, fn: (record: MutationRecord[], observer: MutationObserver) => void): IScope {
-        checkScope(manager, "onClient: observer destroyed.");
-        throwIfFalse(el instanceof Element, "onClient: el must be an Element.");
+        checkScope(manager, "onMutation: observer destroyed.");
+        throwIfFalse(el instanceof Element, "onMutation: el must be an Element.");
         mustFunction(fn, "onMutation: fn")
         const observe = new MutationObserver(fn);
         observe.observe(el, options);

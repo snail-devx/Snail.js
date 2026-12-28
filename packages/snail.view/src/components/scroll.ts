@@ -19,7 +19,7 @@ export function scrollIntoView(target: HTMLElement | string, options?: ScrollInt
             ? target.scrollIntoView(options)
             : console.error("scrollIntoView: target must be a HTMLElement or a id of HTMLElement");
     }
-    delay > 0 ? run() : setTimeout(run, delay);
+    delay > 0 ? setTimeout(run, delay) : run();
 }
 
 /**
@@ -138,7 +138,7 @@ export function useScroll(target: HTMLElement, options: ScrollBaseOptions, fn?: 
             barSize && classes.push(`${barSize}-scrollbar`);
             //  映射视图状态信息：如是否出现滚动条
             now.xbar == true && classes.push("x-bar");
-            now.xbar == true && classes.push("y-bar");
+            now.ybar == true && classes.push("y-bar");
         }
         now.class = classes.join(" ");
 
@@ -187,8 +187,8 @@ export function useScroll(target: HTMLElement, options: ScrollBaseOptions, fn?: 
 
 //#region ************************************* 全局助手方法：暂不对外开放*************************************
 /**
- * 是否到滚动到最左了
- * @returns 水平方向出现滚动条时，在最左返回true,否则false；无滚动条时，返回undefined
+ * 是否滚动到最左了
+ * @returns 水平方向出现滚动条时，在最左返回true，否则false；无滚动条时返回undefined
  */
 function isScrollLeft(target: HTMLElement): boolean | undefined {
     return target.scrollWidth > target.clientWidth
@@ -197,34 +197,31 @@ function isScrollLeft(target: HTMLElement): boolean | undefined {
 }
 /**
  * 是否滚动到最右了
- * @returns 水平方向出现滚动条时，在最右返回true,否则false；无滚动条时，返回undefined
+ * @returns 水平方向出现滚动条时，在最右返回true，否则false；无滚动条时返回undefined
  */
-function isScrollRight(target: HTMLElement): boolean {
-    //  不管是否存在滚动条，滚动条是否存在单独判断：移动端特定情况下，有些极端情况下存在小数位置，加起来微超过，没查具体原因，先兼容一下
-    // return (target.scrollLeft + target.clientWidth) >= target.scrollWidth
-
+function isScrollRight(target: HTMLElement): boolean | undefined {
+    //  移动端特定情况下存在小数位置，加起来微超过，用 < 1 兼容
     return target.scrollWidth > target.clientWidth
         ? Math.abs(target.scrollWidth - target.clientWidth - target.scrollLeft) < 1
         : undefined;
 }
 /**
  * 是否滚动到最顶了
- * @returns 垂直方向出现滚动条时，在最顶返回true,否则false；无滚动条时，返回undefined
+ * @returns 垂直方向出现滚动条时，在最顶返回true，否则false；无滚动条时返回undefined
  */
-function isScrollTop(target: HTMLElement): boolean {
+function isScrollTop(target: HTMLElement): boolean | undefined {
     return target.scrollHeight > target.clientHeight
         ? target.scrollTop == 0
         : undefined;
 }
 /**
  * 是否滚动到最底了
- * @returns 垂直方向出现滚动条时，在最底返回true,否则false；无滚动条时，返回undefined
+ * @returns 垂直方向出现滚动条时，在最底返回true，否则false；无滚动条时返回undefined
  */
-function isScrollBottom(target: HTMLElement): boolean {
-    //  不管是否存在滚动条，滚动条是否存在单独判断：移动端特定情况下，有些极端情况下存在小数位置，加起来微超过，没查具体原因，先兼容一下
-    // return (target.scrollTop + target.clientHeight) >= target.scrollHeight;
+function isScrollBottom(target: HTMLElement): boolean | undefined {
+    //  移动端特定情况下存在小数位置，加起来微超过，用 < 1 兼容
     return target.scrollHeight > target.clientHeight
         ? Math.abs(target.scrollHeight - target.clientHeight - target.scrollTop) < 1
-        : true;
+        : undefined;
 }
 // #endregion

@@ -128,26 +128,26 @@ export type ScrollStatus = {
     ybar: boolean;
     /**
      * 水平方向滚动条是否在最【左侧】
-     * - true表示在；false表示不在
+     * - true表示在；false表示不在；无水平滚动条时为undefined
      * - {@link ScrollStatus.xbar}为true时生效
      */
-    left: boolean;
+    left: boolean | undefined;
     /**
      * 水平方向滚动条是否在最【右侧】
-     * - true表示在；false表示不在
+     * - true表示在；false表示不在；无水平滚动条时为undefined
      * - {@link ScrollStatus.xbar}为true时生效
      */
-    right: boolean;
+    right: boolean | undefined;
     /**
      * 垂直方向滚动条是否在最【顶部】
-     * - true表示在；false表示不在
+     * - true表示在；false表示不在；无垂直滚动条时为undefined
      * - {@link ScrollStatus.ybar}为true时生效
      */
-    top: boolean;
+    top: boolean | undefined;
     /**
      * 垂直方向滚动条是否在最【底部】
-     * - true表示在；false表示不在
+     * - true表示在；false表示不在；无垂直滚动条时为undefined
      * - {@link ScrollStatus.ybar}为true时生效
      */
-    bottom: boolean;
+    bottom: boolean | undefined;
 }
