@@ -1,6 +1,6 @@
 # snail.vue AI 使用指南
 
-> 适用版本：2.0.71 · Vue 3.5+ · TypeScript · MIT
+> 版本见 [package.json](../package.json) 的 `version` · Vue 3.5+ · TypeScript · MIT
 > 本页是给编码 Agent 与开发者共用的纯 Markdown 任务指南；权威 API 以 `dist/snail.vue.d.ts` 为准。
 
 ## 1. 何时使用 / 何时不要用

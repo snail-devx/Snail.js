@@ -41,6 +41,18 @@
 | `default` | [`ActionSlotHandle`](#actionslothandle) | 默认内容；无值时显示 `value` 对应的选项文本。 |
 | `trigger` | [`ActionSlotHandle`](#actionslothandle) | 自定义触发区域。 |
 
+### DOM 与类路径
+
+根元素为 `.snail-action`（同时带 `flex-cross-center`），`mode: "whole"` 且 `disabled != true` 时叠加 `button` 类；直接子元素为内容插槽区域与触发图标区域，后者仅在 `disabled != true` 且 `mode != "press"` 时渲染。各区域 CSS 路径与名称如下：
+
+- 根容器：`.snail-action`；可点击态 `.snail-action.button`（仅 `mode: "whole"` 且 `disabled != true`）
+- 内容区域（`.action-slot`）：`.snail-action > div.action-slot.flex-cross-center`，始终渲染；未提供 `default` 插槽时内部默认渲染 `.snail-action > div.action-slot > span.ellipsis`（显示 `value` 对应的操作项文本，找不到时取首项）
+- 触发图标区域（`.trigger-slot`）：`.snail-action > div.trigger-slot`，仅 `disabled != true` 且 `mode != "press"` 时渲染；`icon: "hover"`（默认）附加 `hover-show` 类，即 `.snail-action > div.trigger-slot.hover-show`（默认 `display: none`），鼠标移入根元素时通过 `.snail-action:hover > div.trigger-slot` 显示；`icon: "always"` 不附加 `hover-show`，始终显示
+- 跟随弹窗操作项（`popup` 默认 `follow` 加载的内部 `ActionItems`）：`.snail-action-items.in-popup.vertical > div.action-item`，内部为 `.snail-action-items.in-popup.vertical > div.action-item > svg`（配置了 `icon` 时）与 `.snail-action-items.in-popup.vertical > div.action-item > span.ellipsis`；单个操作项的 `color` / `hoverColor` 以行内 CSS 变量 `--color` / `--hcolor` 写入该元素，非类锚点
+- 自定义类锚点：`ActionOptions` 无自定义类 props；非 props 的 `class` 属性按 Vue 默认规则透传到根元素 `.snail-action`（如 `.snail-action.my-action`）
+
+重写时的修饰链、端别前缀与行内样式约束见 [组件 DOM 与类路径通用规则](../../README.md#组件-dom-与类路径通用规则)。
+
 # 类型定义
 
 ## ActionItem

@@ -39,6 +39,15 @@
 
 无插槽。
 
+### DOM 与类路径
+
+根元素即原生 `<textarea class="snail-textarea">`，无状态 / 方向 / 模式类，也无内部子区域；`readonly`、`placeholder`、`rows` 均以原生属性写入。CSS 路径如下：
+
+- 根元素：`textarea.snail-textarea`
+- 自定义类锚点：无 `class` props；`inheritAttrs: true`，外部在 `<Textarea>` 上传入的 `class` 追加到根元素，可写全为 `.snail-app.desktop textarea.snail-textarea.my-textarea`
+
+重写时的修饰链、端别前缀与行内样式约束见 [组件 DOM 与类路径通用规则](../../README.md#组件-dom-与类路径通用规则)；例如 PC 端写全为 `.snail-app.desktop textarea.snail-textarea`，移动端把 `.desktop` 换成 `.mobile` 即可（Textarea 自身不输出 mode 类）。
+
 # 示例
 
 ```vue

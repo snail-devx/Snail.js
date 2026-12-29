@@ -40,6 +40,20 @@
 
 无插槽。
 
+### DOM 与类路径
+
+根元素为 `.snail-choose`，叠加 `type` 对应的 `radio` / `checkbox`、`mode` 对应的 `native` / `beautiful`、`layout` 对应的 `horizontal` / `vertical`，以及 `readonly` 为 true 时的 `readonly` 类；选项均为其直接子元素。各区域 CSS 路径与名称如下：
+
+- 根容器：`.snail-choose`；水平 `.snail-choose.horizontal`，垂直 `.snail-choose.vertical`，只读 `.snail-choose.readonly`
+- 选项（`.choose-item`）：`.snail-choose > div.choose-item`，选中时附加 `selected`（`.snail-choose > div.choose-item.selected`）；`itemStyle` 以行内样式写入此元素
+- 原生模式选择框：`.snail-choose > div.choose-item > input`，仅 `mode: "native"` 时渲染，`:type="type"`
+- 美化模式状态框：`.snail-choose.beautiful > div.choose-item > div.status`，选中时附加 `selected`；按 `type` 进一步写全为 `.snail-choose.beautiful.radio > div.choose-item > div.status` 或 `.snail-choose.beautiful.checkbox > div.choose-item > div.status`，只读状态叠加为 `.snail-choose.beautiful.readonly > div.choose-item > div.status`
+- 选项文本（`.item-text`）：`.snail-choose > div.choose-item > span.item-text`，仅 `item.text` 非空时渲染
+- 选项描述（`.item-des`）：`.snail-choose > div.choose-item > span.item-des`，仅 `item.description` 非空时渲染
+- 自定义类锚点：无 `class` props；`inheritAttrs: true`，外部在 `<Choose>` 上传入的 `class` 追加到根元素，可写全为 `.snail-app.desktop .snail-choose.horizontal.my-choose > div.choose-item`
+
+重写时的修饰链、端别前缀与行内样式约束见 [组件 DOM 与类路径通用规则](../../README.md#组件-dom-与类路径通用规则)；例如 PC 端选项写全为 `.snail-app.desktop .snail-choose.horizontal > div.choose-item`，移动端把 `.desktop` 换成 `.mobile` 即可（Choose 自身不输出 mode 类）。
+
 # 类型定义
 
 ## ChooseItem

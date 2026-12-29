@@ -43,6 +43,18 @@
 
 无自定义插槽；提示文字与滑块图标由模板固定渲染（成功态显示内置 `success` 图标，其他状态显示内置双箭头自定义图标）。`inheritAttrs: true`，其他属性透传到根元素。
 
+### DOM 与类路径
+
+根元素为 `.snail-drag-verify`，叠加 `dragInfoRef.status` 对应的 `none` / `dragging` / `success` 状态类；`'ontouchstart' in window` 为 true 时附加 `touch-mode` 类（来自触摸设备能力检测）。各区域 CSS 路径与名称如下：
+
+- 根容器：`.snail-drag-verify`；初始 `.snail-drag-verify.none`，拖拽中 `.snail-drag-verify.dragging`，验证成功 `.snail-drag-verify.success`，触摸设备 `.snail-drag-verify.touch-mode`（源码中该类对应的样式规则已注释，当前无额外样式）
+- 进度条（`.drag-progress`）：`.snail-drag-verify > div.drag-progress`，`width` 由拖拽距离以行内样式写入
+- 提示文案（`.verify-message`）：`.snail-drag-verify > div.verify-message`，成功态样式路径 `.snail-drag-verify.success > div.verify-message`
+- 滑块（`.drag-handle`）：`.snail-drag-verify > div.drag-handle`，`left` 由拖拽距离以行内样式写入，内部图标路径 `.snail-drag-verify > div.drag-handle > svg`；拖拽中禁用过渡的路径为 `.snail-drag-verify.dragging > div.drag-progress` 与 `.snail-drag-verify.dragging > div.drag-handle`，成功态图标路径 `.snail-drag-verify.success > div.drag-handle > svg`
+- 自定义类锚点：`DragVerifyOptions` 无自定义类 props；`inheritAttrs: true`，非 props 的 `class` 属性透传到根元素 `.snail-drag-verify`（如 `.snail-drag-verify.my-verify`）
+
+重写时的修饰链、端别前缀与行内样式约束见 [组件 DOM 与类路径通用规则](../../README.md#组件-dom-与类路径通用规则)。
+
 # 示例
 
 ```vue

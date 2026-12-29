@@ -36,6 +36,17 @@
 | --- | --- | --- |
 | `default` | `$attrs` | 自定义 loading 内容，与默认圆点动画同时显示。 |
 
+### DOM 与类路径
+
+根元素为 `.snail-loading`（外层仅由 `Motion` 提供的 Vue `Transition` 包裹，不产生额外容器），仅 `show: true` 时渲染；`maskDisabled != true` 时叠加 `show-mask` 类，`rootClass` 追加到根元素。各区域 CSS 路径与名称如下：
+
+- 根容器：`.snail-loading`；遮罩态 `.snail-loading.show-mask`（`maskDisabled != true`，为默认行为），无遮罩态 `.snail-loading:not(.show-mask)`（`maskDisabled: true`）
+- 自定义类锚点：`rootClass`（`string | string[]`，亦可通过 `ready` 句柄 `LoadingHandle.loading.rootClass` 动态设置）追加到根元素，写全如 `.snail-loading.show-mask.my-loading`
+- 默认双点动画：无子元素节点，由 `.snail-loading::before` 与 `.snail-loading::after` 伪元素实现（`@keyframes snail-loading-stretch`）；提供 `default` 插槽时插槽内容作为根元素子节点渲染，无固定类名，且与默认伪元素动画叠加
+- `src/prompt/components/` 下的 `toast-popup.vue` / `confirm-popup.vue` 是独立的提示与确认弹窗，分别以 `.snail-toast` / `.snail-confirm` 为根，不属于 `.snail-loading` 的 DOM 路径
+
+重写时的修饰链、端别前缀与行内样式约束见 [组件 DOM 与类路径通用规则](../../README.md#组件-dom-与类路径通用规则)。
+
 # 示例
 
 ```vue

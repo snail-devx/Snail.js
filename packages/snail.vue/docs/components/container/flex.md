@@ -35,6 +35,18 @@
 
 - `default`：flex 子项内容；启用 `repairItem` 时会在末尾追加占位元素。
 
+### DOM 与类路径
+
+根元素为 `.snail-flex`，`direction` / `wrap` / `main` / `cross` / `content` 解析出的方向、换行与对齐类叠加在根类上；`default` 插槽子项与 `repairItem` 追加的占位元素均为其直接子元素。各路径如下：
+
+- 根容器：`.snail-flex`；方向类 `.snail-flex.row` / `.snail-flex.row-reverse` / `.snail-flex.column` / `.snail-flex.column-reverse`（`repairItem` 启用且 `direction` 为空时强制补为 `row`）；换行类 `.snail-flex.nowrap` / `.snail-flex.wrap` / `.snail-flex.wrap-reverse`；主轴对齐类 `.snail-flex.justify-start` / `.snail-flex.justify-center` / `.snail-flex.justify-end` / `.snail-flex.justify-between` / `.snail-flex.justify-around` / `.snail-flex.justify-evenly`；交叉轴对齐类 `.snail-flex.items-start` / `.snail-flex.items-center` / `.snail-flex.items-end` / `.snail-flex.items-stretch` / `.snail-flex.items-baseline`；多行对齐类 `.snail-flex.content-start` / `.snail-flex.content-center` / `.snail-flex.content-end` / `.snail-flex.content-stretch` / `.snail-flex.content-between` / `.snail-flex.content-around` / `.snail-flex.content-evenly`。
+- 间距：`gap` 以行内 CSS 变量 `--gap` 写入根元素，不输出类名。
+- 插槽子项：`.snail-flex > *`（`default` 插槽直接子元素，无固定类名）。
+- 修复占位子项：`.snail-flex > .repair-item`（标签取 `itemTag`，默认 `div`，并叠加 `itemClass`），仅在 `repairItem` 生效且计算出需补齐数量时渲染；方向特例路径为 `.snail-flex.row > .repair-item`、`.snail-flex.row-reverse > .repair-item`、`.snail-flex.column > .repair-item`、`.snail-flex.column-reverse > .repair-item`。
+- 自定义类锚点：`class` / `$attrs.class` 作用于 `.snail-flex`；`itemClass` 作用于 `.snail-flex > .repair-item`。
+
+见 [组件 DOM 与类路径通用规则](../../README.md#组件-dom-与类路径通用规则)。
+
 # 示例
 
 ```vue

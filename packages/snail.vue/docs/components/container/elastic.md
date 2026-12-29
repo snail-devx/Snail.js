@@ -45,6 +45,19 @@
 | `default` | — | 主内容区域。 |
 | `plugin` | [`ElasticSlotHandle`](#elasticslothandle) | 插件插槽，绑定 `elastic`、`target`、`detail`、`dock`、`refresh`、`scrollTo`；用于放置 `ElasticBar`、`ElasticPadding`、`ElasticUpdown`。 |
 
+### DOM 与类路径
+
+根元素为 `.snail-elastic`，无状态类或端别类；`main-area` 与 `#plugin` 渲染出的节点均为其直接子元素（私有组件 `ElasticObserver` 与三个插件都是无包裹的片段），插件样式挂载在 `.snail-elastic` 下。各路径如下：
+
+- 根容器：`.snail-elastic`（可由 `class` / `$attrs.class` 追加自定义类）。
+- 主内容区域：`.snail-elastic > div.main-area`，始终渲染并承载 `default` 插槽；`main` 的宽高由 `css.buildStyle` 写成行内样式，不输出类名。
+- 滚动条插件 `ElasticBar`（见 [ElasticBar](#elasticbar)）：`.snail-elastic > div.x-bar`（`elastic` 为 `both` / `x` 时渲染）、`.snail-elastic > div.y-bar`（`elastic` 为 `both` / `y` 时渲染）；`bar` 为 `true` 时 `Elastic` 会默认挂载 `ElasticBar`，若 `#plugin` 中再放一个会重复输出这些节点；滚动条尺寸与位置由行内样式写入，滚动结束后延迟 400ms 附加行内 `opacity: 0`。
+- 填充插件 `ElasticPadding`（见 [ElasticPadding](#elasticpadding)）：`.snail-elastic > div.padding.left`、`.snail-elastic > div.padding.right`、`.snail-elastic > div.padding.top`、`.snail-elastic > div.padding.bottom`，分别仅在 `left` / `right` / `top` / `bottom` 属性非空时渲染，尺寸与 `background` 为行内样式。
+- 上拉下拉插件 `ElasticUpdown`（见 [ElasticUpdown](#elasticupdown)）：`.snail-elastic > div.down-refresh`（`down: true` 且下拉状态存在时渲染）、`.snail-elastic > div.up-more`（`up: true` 且上拉状态存在时渲染，`bottom` 为行内定位）；两者内部的加载图标带 `.circle-infinite`，提示文案在 `span` 中；下拉 / 上拉状态不写成类名。
+- 自定义类锚点：`class` / `$attrs.class` 作用于 `.snail-elastic`；三个插件只提供上述固定类名，无自定义类属性。
+
+见 [组件 DOM 与类路径通用规则](../../README.md#组件-dom-与类路径通用规则)。
+
 # 辅助组件
 
 三个插件均从 `components` 导出，但不是独立组件，须放在 `Elastic` 的 `#plugin` 插槽中并通过 `:="handle"` 整体绑定插槽句柄（`elastic`、`target`、`detail?`、`dock`、`refresh`、`scrollTo`），单独使用无法获取滚动状态。

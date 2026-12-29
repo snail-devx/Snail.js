@@ -38,6 +38,16 @@
 
 - `default`：滚动内容。
 
+### DOM 与类路径
+
+根元素为 `.snail-scroll`，滚动方向、滚动条尺寸与溢出状态类由 `useScroll` 实时写入并叠加在根类上；组件没有固定子区域，仅渲染 `default` 插槽。各路径如下：
+
+- 根容器：`.snail-scroll`；方向类 `.snail-scroll.scroll-xy`（`bar: "both"`）、`.snail-scroll.scroll-x`、`.snail-scroll.scroll-y`、`.snail-scroll.scroll-none`；滚动条尺寸类 `.snail-scroll.normal-scrollbar` / `.snail-scroll.small-scrollbar` / `.snail-scroll.mini-scrollbar` / `.snail-scroll.none-scrollbar`（由 `barSize` 直接映射）；溢出状态类 `.snail-scroll.x-bar`（水平内容溢出）、`.snail-scroll.y-bar`（垂直内容溢出）——`x-bar` / `y-bar` 在 Scroll 中挂于根元素，而非子元素。
+- 内容：`.snail-scroll > *`（`default` 插槽内容直接渲染，无固定子区域类名）。
+- 自定义类锚点：`class` / `$attrs.class` 作用于 `.snail-scroll`；`bar` / `barSize` 只映射上述类名，无独立类选项。
+
+见 [组件 DOM 与类路径通用规则](../../README.md#组件-dom-与类路径通用规则)。
+
 # 示例
 
 ```vue

@@ -38,6 +38,18 @@
 | `detail-item` | `{ item: CardInfoItem }` | 当 `details[].custom === true` 时渲染该信息项内容。 |
 | `footer` | `{ item: CardInfoItem }` | 当 `footer.custom === true` 时渲染底部区域内容。 |
 
+### DOM 与类路径
+
+根元素为 `.snail-card`，无状态 / 方向 / 模式类；`header-area`、`main-area` 始终渲染，`footer-area` 仅在传入 `footer` 时渲染。各区域 CSS 路径与名称如下：
+
+- 根容器：`.snail-card`
+- 头部区域（`.header-area`）：`.snail-card > div.header-area`，默认标题写全为 `.snail-card > div.header-area > span.title.ellipsis`；提供 `header` 插槽时替换为插槽内容
+- 详情区域（`.main-area`）：`.snail-card > div.main-area`，逐项渲染 `.snail-card > div.main-area > div.card-item`（`item.disabled != true` 时可见）；默认内容路径为 `.snail-card > div.main-area > div.card-item > span.title.ellipsis`、`.snail-card > div.main-area > div.card-item > span.text.ellipsis`，配置 `click` 时附加 `.snail-card > div.main-area > div.card-item > svg`；`item.custom == true` 时由 `detail-item` 插槽替换该项内容
+- 底部区域（`.footer-area.card-item`）：`.snail-card > div.footer-area.card-item`，仅 `footer` 有值时渲染；默认内容路径为 `.snail-card > div.footer-area.card-item > span.title.ellipsis`、`.snail-card > div.footer-area.card-item > span.text.ellipsis`，配置 `click` 时附加 `.snail-card > div.footer-area.card-item > svg`；`footer.custom == true` 时由 `footer` 插槽替换
+- 自定义类锚点：`CardOptions` 无自定义类 props；非 props 的 `class` 属性按 Vue 默认规则透传到根元素 `.snail-card`（如 `.snail-card.my-card`）
+
+重写时的修饰链、端别前缀与行内样式约束见 [组件 DOM 与类路径通用规则](../../README.md#组件-dom-与类路径通用规则)。
+
 # 类型定义
 
 ## CardInfoItem

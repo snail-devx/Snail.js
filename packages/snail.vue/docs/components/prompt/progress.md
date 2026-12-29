@@ -34,6 +34,16 @@
 
 无自定义插槽。
 
+### DOM 与类路径
+
+根元素为 `.snail-progress`，仅有一个匿名直接子元素渲染已完成比例；`progress` / `size` / `background` / `foreground` 以行内 CSS 变量 `--progress` / `--size` / `--background` / `--foreground` 写入根元素，无状态 / 方向 / 模式类。各区域 CSS 路径与名称如下：
+
+- 根容器：`.snail-progress`
+- 进度填充条：`.snail-progress > div`（无类名），`height: 100%`、`width: calc(100% * var(--progress))`，自带 `0.2s ease-in-out` 过渡与斜纹背景
+- 自定义类锚点：`ProgressOptions` 无自定义类 props；非 props 的 `class` 属性按 Vue 默认规则透传到根元素 `.snail-progress`（如 `.snail-progress.my-progress`）；颜色、高度与比例应通过对应 props 配置，确需覆盖行内样式时按通用规则使用 `!important`
+
+重写时的修饰链、端别前缀与行内样式约束见 [组件 DOM 与类路径通用规则](../../README.md#组件-dom-与类路径通用规则)。
+
 # 示例
 
 ```vue

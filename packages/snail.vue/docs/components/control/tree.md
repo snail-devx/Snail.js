@@ -37,6 +37,25 @@
 | --- | --- | --- |
 | `default` | [`TreeNodeSlotOptions<Node>`](#treenodeslotoptions) | 自定义单个树节点渲染；参数含 `node`、`parent?`、`level`、`click()` 点击节点、`toggle()` 切换子节点折叠状态。 |
 
+### DOM 与类路径
+
+根元素为 `.snail-tree`（自身无状态 / 模式类），直接子元素为可选的内嵌 `Search` 与始终渲染的 `.tree-nodes`；节点由 `src/control/components/tree-node.vue` 渲染，每个节点输出 `.snail-tree-node` 与 `.snail-tree-children` 两个同级元素（Vue 多根片段，后者不是前者的子元素）。各区域 CSS 路径与名称如下：
+
+- 根容器：`.snail-tree`
+- 搜索区域（`.snail-search`）：`.snail-tree > .snail-search`，仅配置 `search` 时渲染；其 `desktop` / `mobile` 端别类由内嵌 `Search` 输出，见下方端别标记说明
+- 节点列表（`.tree-nodes`）：`.snail-tree > div.tree-nodes.small-scrollbar`，始终渲染
+- 树节点（`.snail-tree-node`）：`.snail-tree > div.tree-nodes.small-scrollbar > div.snail-tree-node`，叠加 `level` 对应的 `level-1` ~ `level-10`（层级上限 10）、`node.clickable` 时的 `clickable`、鼠标悬浮时的 `hovered`、当前激活节点上的 `actived`
+- 节点缩进（`.indent`）：`.snail-tree > div.tree-nodes.small-scrollbar > div.snail-tree-node.level-1 > div.indent`（按层级补全为 `.level-2` ~ `.level-10`），仅 `nodeOptions.rewrite != true` 时渲染
+- 节点折叠区（`.node-fold`）：`.snail-tree > div.tree-nodes.small-scrollbar > div.snail-tree-node > div.node-fold`，仅 `nodeOptions.rewrite != true` 且 `nodeOptions.foldDisabled != true` 时渲染；内部图标为 `.snail-tree > div.tree-nodes.small-scrollbar > div.snail-tree-node > div.node-fold > svg.snail-icon.expand` 或 `.fold`，默认 `expand`，折叠状态为 `fold`
+- 节点文本（`.node-text`）：`.snail-tree > div.tree-nodes.small-scrollbar > div.snail-tree-node > div.node-text.ellipsis`，仅 `nodeOptions.rewrite != true` 时渲染
+- 节点插槽区域（`.node-slot`）：`.snail-tree > div.tree-nodes.small-scrollbar > div.snail-tree-node > div.node-slot.ellipsis`，仅 `nodeOptions.rewrite != true` 时渲染；`nodeOptions.rewrite == true` 时默认插槽内容直接位于 `.snail-tree-node` 下，不生成上述四个子元素
+- 子节点容器（`.snail-tree-children`）：与 `.snail-tree-node` 同级，第一级为 `.snail-tree > div.tree-nodes.small-scrollbar > div.snail-tree-children`，其内部递归输出 `.snail-tree-children > div.snail-tree-node` 与 `.snail-tree-children > div.snail-tree-children`；通过 `v-show` 控制显隐
+- 自定义类锚点：无 `class` props；`inheritAttrs: true`，外部在 `<Tree>` 上传入的 `class` 追加到根元素，可写全为 `.snail-app.desktop .snail-tree.my-tree > div.tree-nodes.small-scrollbar > div.snail-tree-node`
+
+端别标记：`.snail-tree` 自身不输出 `desktop` / `mobile` 类；其直接子元素 `.snail-search` 由内嵌 `Search` 组件依据 `useApp().mode` 附加 `desktop` 或 `mobile` 类（仅 `"mobile"` 识别为移动端，其余为 `desktop`），仅在配置 `search` 时渲染，可写全为 `.snail-tree > .snail-search.desktop` 或 `.snail-tree > .snail-search.mobile`。
+
+重写时的修饰链、端别前缀与行内样式约束见 [组件 DOM 与类路径通用规则](../../README.md#组件-dom-与类路径通用规则)；例如 PC 端节点写全为 `.snail-app.desktop .snail-tree > div.tree-nodes.small-scrollbar > div.snail-tree-node`，移动端把 `.desktop` 换成 `.mobile` 即可。
+
 # 类型定义
 
 ## TreeNodeModel

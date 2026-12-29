@@ -38,6 +38,21 @@
 
 无插槽。
 
+### DOM 与类路径
+
+根元素为 `.snail-input`，`readonly` 为 true 时附加 `readonly` 类；标题区与输入框区均为其直接子元素，标题区仅在 `title` 非空时渲染。各区域 CSS 路径与名称如下：
+
+- 根容器：`.snail-input`；只读 `.snail-input.readonly`
+- 标题区域（`.input-title`）：`.snail-input > div.input-title`，仅 `title` 非空时渲染，`titleStyle` 以行内样式写入此元素
+- 标题文本（`.text`）：`.snail-input > div.input-title > span.text`
+- 必填标记（`.required`）：`.snail-input > div.input-title > span.required`，仅 `readonly != true` 且 `required == true` 时渲染
+- 输入框区域（`.input-body`）：`.snail-input > div.input-body`，始终渲染
+- 原生输入框：`.snail-input > div.input-body > input`，`type` 未传入时默认 `"text"`
+- 验证失败提示（`.validate`）：`.snail-input > div.input-body > span.validate`，仅 `validateRef` 非空时渲染（当前源码未实现验证逻辑，该元素不会渲染）
+- 自定义类锚点：无 `class` props；`inheritAttrs: true`，外部在 `<Input>` 上传入的 `class` 追加到根元素，可写全为 `.snail-app.desktop .snail-input.my-input > div.input-body > input`
+
+重写时的修饰链、端别前缀与行内样式约束见 [组件 DOM 与类路径通用规则](../../README.md#组件-dom-与类路径通用规则)；例如 PC 端输入框写全为 `.snail-app.desktop .snail-input > div.input-body > input`，移动端把 `.desktop` 换成 `.mobile` 即可（Input 自身不输出 mode 类）。
+
 # 示例
 
 ```vue

@@ -14,6 +14,7 @@
 - 每次调用返回一个**全新**的管理器实例，同时是 `IScope`， destroy 时会销毁其下所有弹窗作用域；管理器对象被 `Object.freeze` 冻结。
 - 环境默认继承 `useApp()`，可通过 `options` 覆盖 `mode` / `script`；`{ global: true }` 使作用域脱离组件树自动清理，需自行 `destroy()`。
 - 三个打开方法在参数校验失败或管理器已销毁时，返回一个已 reject 的 `IAsyncScope<T>`（不会同步抛异常），需用 `await` 或 `.catch` 处理。
+- 三类弹窗均通过 `Dynamic` 在业务组件根元素上附加类：`dialog` 加 `dialog-body`（外层为 `.snail-dialog`）、`popup` 加 `snail-popup`、`follow` 加 `snail-follow` 与初始化 `initial`（首次定位后移除）；同时叠加状态类（`open` / `active` / `unactive` / `closed`）与短暂动效类，详见 [组件 DOM 与类路径通用规则](../README.md#组件-dom-与类路径通用规则)。
 
 **声明**
 

@@ -51,6 +51,17 @@ Table 系列包含三个组件，按两条线组织：
 | `default` | `main` 未提供时的回退插槽。 |
 | `footer` | 表格底部行渲染；未提供时提示无 `footer` 插槽。 |
 
+### DOM 与类路径
+
+根元素由 [Scroll](./scroll.md) 输出，本组件在根上附加 `.snail-table`、`border` / `display` 对应类与 `useStyle()` 生成的 `userspace-<n>` 命名空间类（承载列宽样式）；Scroll 自身输出的根类与根样式此处忽略。组件不管理数据行，行内容由插槽直接写入 `<tbody>`。各路径如下：
+
+- 根容器：`.snail-table`；`border: true` 追加 `.start-border`，`display: "simple"` 追加 `.simple`，并附加 `userspace-<n>`。
+- 直接子元素：`.snail-table > div.snail-empty`（`columns` 为空时），或 `.snail-table > table`（`columns` 非空，`index: true` 时追加 `.start-index`）与 `.snail-table > div.column-assist > span`（列宽辅助元素）。
+- 表格结构：`.snail-table > table > tbody`（`emptyMessage` 非空时含 `> tr.empty-message > td > .snail-empty`，否则由 `main` / `default` 插槽渲染行或占位行）、`.snail-table > table > thead > tr`（`header` 插槽或默认 `<td><span>`）、`.snail-table > table > tfoot > tr`（仅配置 `footer` 时渲染）。
+- 自定义类锚点：`class` / `$attrs.class` 作用于根元素 `.snail-table`；`userspace-<n>` 对应 `table>*>tr>td:nth-child(n)` 列宽样式。
+
+见 [组件 DOM 与类路径通用规则](../../README.md#组件-dom-与类路径通用规则)。
+
 ## DataTable 组件
 
 > 分类：container · 导出：`components.DataTable` · 源码：`src/container/data-table.vue` · 属性定义：`src/container/models/table-model.ts`（`DataTableOptions`）
@@ -112,6 +123,19 @@ Table 系列包含三个组件，按两条线组织：
 | `default` / `row` | [`DataTableRowSlotProps`](#datatablerowslotprops) | 数据行单元格渲染，`default` 优先于 `row`，需自行渲染 `<td>`；参数包含 `columns`、`row`、`rowIndex` 与 `stopPropagation()`（用于行内列点击时阻止触发行点击事件，但不阻断继续向上冒泡）。 |
 | `footer`          | `{ columns }`           | 自定义尾部单元格，需自行渲染 `<td>`；未提供时渲染占满 `columns.length` 的提示 `<td>`。                                                                                                  |
 
+### DOM 与类路径
+
+基于 [Table 组件](#table-组件) 渲染，本组件在根上附加 `.snail-data-table` 与选择模式类，表格骨架同 Table；Table / Scroll 自身输出的根类与根样式此处忽略。各路径如下：
+
+- 根容器：`.snail-data-table`，选择模式（`selectModeRef` 非 `"none"`）追加 `.select-mode`；子区域同 Table。
+- 表头：`.snail-data-table > table > thead > tr > td.index`（`index: true` 时，多选全选时其内部为 `div.row-select.on` / `.off`），其余 `<td>` 来自 `header` 插槽或默认表头。
+- 数据行：`.snail-data-table > table > tbody > tr.empty-message`（已加载且无数据时）或 `.snail-data-table > table > tbody > tr.tbody-row`（聚焦时追加 `.force-row`）；行内 `td.index > div.row-select.on` / `.off` / `.disabled`（`index: true` 时），其余 `<td>` 来自 `default` / `row` 插槽。
+- 底部行：`.snail-data-table > table > tfoot > tr > td.index`（`index: true` 时含统计图标）+ `footer` 插槽 `<td>`；选择模式下 `.snail-data-table.select-mode > table > tbody > tr > td.operate` 禁用交互，另有 `td.link:hover` / `td.title:hover` 样式锚点。
+- 拖拽状态类：`.snail-data-table > table > tbody.sortable > tr.snail-sort-drag`、`.snail-data-table > table > tbody.sortable > tr.snail-sort-ghost`（`Sort` 启用拖拽时给 `tbody` 加 `sortable`，拖拽时给行加对应类）。
+- 自定义类锚点：`class` / `$attrs.class` 作用于根元素 `.snail-data-table`；`main.dragHandle` 作为拖拽手柄类名挂在行内元素上。
+
+见 [组件 DOM 与类路径通用规则](../../README.md#组件-dom-与类路径通用规则)。
+
 ## ElasticTable 组件
 
 > 分类：container · 导出：`components.ElasticTable` · 源码：`src/container/elastic-table.vue` · 属性定义：`src/container/models/table-model.ts`（`ElasticTableOptions`）
@@ -156,6 +180,18 @@ Table 系列包含三个组件，按两条线组织：
 | --- | --- | --- |
 | `default` / `row` | `DataTableRowSlotProps` | 数据行渲染，`default` 优先于 `row`；参数含 `columns`、`row`、`rowIndex`、`stopPropagation()`。未提供时走默认模板：标题列占整行，其他列按配置宽度渲染。 |
 | `row-footer` | `DataTableRowSlotProps` | 每行尾部的附加渲染区域。 |
+
+### DOM 与类路径
+
+根元素由 [Elastic](./elastic.md) 输出，本组件在根上附加 `.snail-elastic-table`、选择模式类与 `useStyle()` 生成的 `userspace-<n>` 命名空间类（承载列宽样式）；Elastic 自身输出的根类与根样式此处忽略。与 `Table` / `DataTable` 的 `<table>` 骨架不同，数据行按 `<div>` 渲染，`Sort` / `Motion` 均为无包裹渲染。各路径如下：
+
+- 根容器：`.snail-elastic-table`，`useStyle()` 生成 `userspace-<n>` 命名空间类，选择模式追加 `.select-mode`。
+- 主内容区域：`.snail-elastic-table > div.main-area`（始终渲染，`main` 行内样式设为 100% 宽）；直接子元素为 `.snail-empty`（已加载且无数据时）或 `div.data-row`（聚焦时追加 `.force-row`）。
+- 数据行结构：`.snail-elastic-table > div.main-area > div.data-row > div.row-select.on` / `.off` / `.disabled`（`v-show` 控制选择模式显示）、`> div.row-body`（`default` / `row` 插槽或默认列渲染，其直接子元素按 `columns` 写入列宽样式）、`> div.row-footer`（提供 `row-footer` 插槽时）。
+- 插件区域：`#plugin` 挂载 `ElasticUpdown`，输出 `.snail-elastic-table > div.down-refresh`（`refresh: true` 且下拉状态存在时）与 `.snail-elastic-table > div.up-more`（`more: true` 且上拉状态存在时）。
+- 自定义类锚点：`class` / `$attrs.class` 作用于根元素 `.snail-elastic-table`；`userspace-<n>` 对应 `div.main-area>div.data-row>div.row-body>*:nth-child(n)` 列宽样式。
+
+见 [组件 DOM 与类路径通用规则](../../README.md#组件-dom-与类路径通用规则)。
 
 # 类型定义
 

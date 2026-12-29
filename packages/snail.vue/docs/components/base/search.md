@@ -35,6 +35,19 @@
 
 无插槽。
 
+### DOM 与类路径
+
+根元素为 `div.snail-search`，`useApp().mode` 与 `readonly` / `focus` / `has-value` 状态类叠加在根类上；两个具名子区域均为其直接子元素。各路径如下：
+
+- 根容器：`.snail-search`；端别 `.snail-search.desktop` / `.snail-search.mobile`（`useApp().mode` 为 `"mobile"` 时输出 `mobile`，否则输出 `desktop`），状态 `readonly`（`readonly` 为 true）、`focus`（输入框聚焦）、`has-value`（`valueRef` 非空），完整修饰链如 `.snail-search.desktop.focus.has-value`
+- 输入区域：`.snail-search.desktop > div.input-area`，直接子元素为 `form` 与清空按钮 `svg`（`readonly != true && clearDisabled != true` 时渲染，默认 `display: none`，在 `.snail-search.focus.has-value` 或 `.snail-search.desktop.has-value:hover` 下显示）；输入框真实路径为 `.snail-search.desktop > div.input-area > form > input`（`type="search"`），清空按钮为 `.snail-search.desktop > div.input-area > svg.snail-icon.button.plus`（源码 `> input` 样式规则与实际 DOM 不符，重写时应写全 `> form > input`）
+- 操作区域：`.snail-search.desktop > div.operate-area`，仅 `readonly != true` 时渲染；直接子元素为搜索图标 `.snail-search.desktop > div.operate-area > svg.snail-icon.custom.button.search-button`（内含 `> path`）与占位文案 `.snail-search.mobile > div.operate-area > span`（仅 `mode == 'mobile'` 时渲染）
+- 状态与端别完整路径：`focus` 且 `has-value` 时桌面端为 `.snail-search.desktop.focus.has-value > div.input-area`，移动端为 `.snail-search.mobile.focus > div.operate-area` / `.snail-search.mobile.has-value > div.operate-area`（未聚焦且无值时移动端操作区绝对居中）
+- 自定义类锚点：无 `class` / `rootClass` props；组件 `inheritAttrs: true`，外部传入的 `class` 合并到根元素（如 `.snail-search.desktop.my-search`），搜索按钮上的 `search-button` 类可作为子级锚点
+- 端别标记：`.snail-search.desktop` / `.snail-search.mobile` 由 `useApp().mode` 决定（仅 `"mobile"` 识别为移动端）
+
+重写时的修饰链、端别前缀与行内样式约束见 [组件 DOM 与类路径通用规则](../../README.md#组件-dom-与类路径通用规则)。
+
 # 示例
 
 ```vue

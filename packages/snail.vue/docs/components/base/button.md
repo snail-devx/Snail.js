@@ -36,6 +36,16 @@
 
 - `default`：按钮显示内容，缺省渲染「按钮」。
 
+### DOM 与类路径
+
+根元素为 `div.snail-button`，`size` 与 `type` 对应的类叠加在根类上（`size` 缺省 `normal`，`type` 缺省 `default`）；组件无具名子区域，默认插槽内容直接作为根元素的子节点渲染。各路径与锚点如下：
+
+- 根容器：`.snail-button`；尺寸 `.snail-button.max` / `.snail-button.middle` / `.snail-button.normal` / `.snail-button.small`，类型 `.snail-button.primary` / `.snail-button.default` / `.snail-button.link`，完整修饰链如 `.snail-button.normal.default`
+- 插槽内容：无内部包裹元素，默认插槽内容作为 `.snail-button` 的直属子节点渲染，按实际内容写全为 `.snail-button.normal.default > ...`
+- 自定义类锚点：无 `class` / `rootClass` 类 props；组件 `inheritAttrs: true`，外部传入的 `class` 合并到根元素（如 `.snail-button.normal.default.my-button`）；`width` / `height` 以行内样式写入根元素，`title` 作为原生 `title` 属性
+
+重写时的修饰链、端别前缀与行内样式约束见 [组件 DOM 与类路径通用规则](../../README.md#组件-dom-与类路径通用规则)。
+
 # 示例
 
 ```vue

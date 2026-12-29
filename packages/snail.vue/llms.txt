@@ -1,6 +1,6 @@
 # snail.vue
 
-> 基于 Vue 3.5+ 与 TypeScript 的 UI 组件库（v2.0.71，MIT），提供 36 个常用组件及命令式弹窗、提示、选择器管理器；另有 ElasticBar / ElasticPadding / ElasticUpdown 三个 Elastic 配套插件，合并收录在 Elastic 文档中；依赖 snail.core 与 snail.view。
+> 基于 Vue 3.5+ 与 TypeScript 的 UI 组件库（版本见 [package.json](package.json) 的 `version`，MIT），提供 36 个常用组件及命令式弹窗、提示、选择器管理器；另有 ElasticBar / ElasticPadding / ElasticUpdown 三个 Elastic 配套插件，合并收录在 Elastic 文档中；依赖 snail.core 与 snail.view。
 
 snail.vue 不提供全局 `app.use()` 注册，统一通过 `import { components } from "snail.vue"` 解构使用组件；所有 props 类型以 `*Options` 形式导出在 `dist/snail.vue.d.ts`。适用于已接受 snail.core 作用域机制与 snail.view 样式体系的 Vue 3 项目，不适用于 Vue 2 / React / Angular。
 

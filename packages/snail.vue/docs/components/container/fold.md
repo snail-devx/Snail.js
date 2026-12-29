@@ -40,6 +40,17 @@
 | `header` | [`FoldSlotHandle`](#foldslothandle) | 自定义头部区域，传入后替换默认标题 / 副标题 / 箭头。 |
 | `default` | [`FoldSlotHandle`](#foldslothandle) | 面板内容区域。 |
 
+### DOM 与类路径
+
+根元素为 `.snail-fold`，状态类 `expand` / `fold` 叠加在根类上；头部与内容区均为其直接子元素。折叠时根元素还会写入行内 `height` 与 `overflow: hidden` 控制动画。各路径如下：
+
+- 根容器：`.snail-fold`；展开 `.snail-fold.expand`，折叠 `.snail-fold.fold`（默认展开，`status` 仅 `"fold"` 视为折叠）。
+- 头部区域：`.snail-fold > div.fold-header`（始终渲染）；默认头部子元素为 `.snail-fold > div.fold-header > div.title.ellipsis`（`title` 非空时）、`.snail-fold > div.fold-header > div.subtitle.ellipsis`（`subtitle` 非空时）、`.snail-fold > div.fold-header > div.status`（`disabled != true` 时，内含 `svg.snail-icon.arrow.button` 箭头图标）；提供 `header` 插槽时替换这些默认子元素。
+- 内容区域：`.snail-fold > div.fold-body`（始终渲染，承载 `default` 插槽）。
+- 自定义类锚点：`class` / `$attrs.class` 作用于 `.snail-fold`；`header.class`（`CSSClassOptions`）作用于 `.snail-fold > div.fold-header`，如 `.snail-fold.expand > div.fold-header.my-header`；`body.class` 作用于 `.snail-fold > div.fold-body`，如 `.snail-fold.fold > div.fold-body.my-body`。
+
+见 [组件 DOM 与类路径通用规则](../../README.md#组件-dom-与类路径通用规则)。
+
 # 类型定义
 
 ## FoldSlotHandle

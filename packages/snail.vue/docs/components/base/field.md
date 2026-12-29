@@ -33,6 +33,19 @@
 | `header` | `{ mode }` | 字段头部，默认渲染 `title` 与必填星号；传入即整体重写标题区。 |
 | `default` | `{ mode }` | 字段主体，放置实际输入控件；未提供时显示占位提示「无default插槽渲染实际控件」。 |
 
+### DOM 与类路径
+
+根元素为 `div.snail-field`，`useApp().mode` 与 `direction` 对应的类叠加在根类上；四个具名子区域均为其直接子元素，且 `.field-desc` 与 `.field-error` 都以 `error` 非空为渲染条件（`.field-desc` 显示 `description`）。各路径如下：
+
+- 根容器：`.snail-field`；端别 `.snail-field.desktop` / `.snail-field.mobile`（`useApp().mode` 为 `"mobile"` 时输出 `mobile`，否则输出 `desktop`），方向 `.snail-field.horizontal` / `.snail-field.vertical`（`direction == 'vertical'` 为 `vertical`，其余为 `horizontal`）；完整修饰链如 `.snail-field.desktop.horizontal`、`.snail-field.mobile.vertical`
+- 头部区域：`.snail-field.desktop.horizontal > div.field-header`（按端别与方向补全为 `.snail-field.desktop.horizontal` / `.snail-field.desktop.vertical` / `.snail-field.mobile.horizontal` / `.snail-field.mobile.vertical`）；默认内容中标题为 `.snail-field.desktop.horizontal > div.field-header > span.title`，必填星号（`required` 为 true 时）为 `.snail-field.desktop.horizontal > div.field-header > span.required`
+- 主体区域：`.snail-field.desktop.horizontal > div.field-body`，控件由 `default` 插槽提供；源码对直属子元素 `.snail-field > .field-body > input`、`.snail-field > .field-body > textarea`、`.snail-field > .field-body > div` / `> span`、`.snail-field > .field-body > .row-item` 及 `.snail-field.mobile > .field-body > input` / `> textarea` 设置了样式，重写时按端别与方向补全修饰链
+- 描述与错误区域：`.snail-field.desktop.horizontal > div.field-desc`、`.snail-field.desktop.horizontal > div.field-error`，仅在 `error` 非空时渲染；移动端为 `.snail-field.mobile.horizontal > div.field-desc` / `.snail-field.mobile.horizontal > div.field-error`（`grid-column: span 2` 独占一行）
+- 自定义类锚点：无 `class` / `rootClass` props；组件未关闭 `inheritAttrs`，外部传入的 `class` 合并到根元素（如 `.snail-field.desktop.horizontal.my-field`）；`header` / `default` 插槽内容的类由外部自行提供
+- 端别标记：`.snail-field.desktop` / `.snail-field.mobile` 由 `useApp().mode` 决定（仅 `"mobile"` 识别为移动端）
+
+重写时的修饰链、端别前缀与行内样式约束见 [组件 DOM 与类路径通用规则](../../README.md#组件-dom-与类路径通用规则)。
+
 # 示例
 
 ```vue

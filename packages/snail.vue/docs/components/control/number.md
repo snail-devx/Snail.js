@@ -47,6 +47,22 @@
 
 无插槽。
 
+### DOM 与类路径
+
+根元素为 `.snail-number`，`prefix` 非空时附加 `has-prefix`、`suffix` 非空时附加 `has-suffix`；前缀、输入面板、后缀、大写与千分位提示均为其直接子元素。各区域 CSS 路径与名称如下：
+
+- 根容器：`.snail-number`；有前缀 `.snail-number.has-prefix`，有后缀 `.snail-number.has-suffix`
+- 前缀区域（`.number-prefix`）：`.snail-number > div.number-prefix`，仅 `prefix` 非空时渲染，内部为 `> span.ellipsis`
+- 数值输入面板（`.input-panel`）：`.snail-number > div.input-panel`，叠加 `controls` 计算值对应的 `disabled` / `default` / `right` 类（`readonly: true` 时强制为 `disabled`）
+- 原生输入框：`.snail-number > div.input-panel.disabled > input`、`.snail-number > div.input-panel.default > input` 或 `.snail-number > div.input-panel.right > input`
+- 步长按钮（`.controls`）：默认模式为 `.snail-number > div.input-panel.default > div.controls.default.subtract`（减）与 `.snail-number > div.input-panel.default > div.controls.default.plus`（加）；右侧模式为 `.snail-number > div.input-panel.right > div.controls.right.plus`（加）与 `.snail-number > div.input-panel.right > div.controls.right.subtract`（减），仅 `controls` 为 `default` / `right` 且非只读时渲染，内部为 `<Icon>` 的 `svg.snail-icon`
+- 后缀区域（`.number-suffix`）：`.snail-number > div.number-suffix`，仅 `suffix` 非空时渲染，内部为 `> span.ellipsis`
+- 大写提示（`.number-util`）：`.snail-number > div.number-util.ellipsis`，仅 `upper: true` 时渲染
+- 千分位提示（`.number-util`）：`.snail-number > div.number-util.ellipsis`，仅 `thousands: "below"` 时渲染，可与大写提示同时存在
+- 自定义类锚点：无 `class` props；默认 `inheritAttrs: true`，外部在 `<Number>` 上传入的 `class` 追加到根元素，可写全为 `.snail-app.desktop .snail-number.my-number > div.input-panel > input`
+
+重写时的修饰链、端别前缀与行内样式约束见 [组件 DOM 与类路径通用规则](../../README.md#组件-dom-与类路径通用规则)；例如 PC 端输入面板写全为 `.snail-app.desktop .snail-number > div.input-panel.default`，移动端把 `.desktop` 换成 `.mobile` 即可（Number 自身不输出 mode 类）。
+
 # 示例
 
 ```vue

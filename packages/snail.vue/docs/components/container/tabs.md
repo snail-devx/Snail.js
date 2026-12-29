@@ -53,6 +53,20 @@
 
 - 以 `tabs[].content` 字符串为名的插槽：渲染对应标签内容，插槽参数为 `tabs[].props`；未匹配时按 `content` 对象交给 `Dynamic` 渲染。
 
+### DOM 与类路径
+
+根元素为 `.snail-tab`，`position` 对应的方位类叠加在根类上；标签栏与内容区均为其直接子元素，按 `hideHeader`、`tabs` 与选中项条件渲染。各路径如下：
+
+- 根容器：`.snail-tab`；方位类 `.snail-tab.top` / `.snail-tab.bottom` / `.snail-tab.left` / `.snail-tab.right`（默认 `top`）；`tabWidth` / `tabHeight` 以行内 CSS 变量 `--tab-width` / `--tab-height` 写入，样式块另定义 `--actived-color` / `--border-color`。
+- 标签栏：`.snail-tab > div.tab-header.small-scrollbar`（`tabs` 非空且 `hideHeader != true` 时渲染）；`.snail-tab.bottom > div.tab-header` 与 `.snail-tab.right > div.tab-header` 通过 `order: 2` 排在内容区之后。
+- 标签列表：`.snail-tab > div.tab-header > div.tab-items.small-scrollbar`（叠加 `align` 对应的 `start` / `center` / `end` 类，默认 `start`；样式块对 `.snail-tab > div.tab-header > div.tab-items.small-scrollbar.center` 与 `.snail-tab > div.tab-header > div.tab-items.small-scrollbar.end` 有显式对齐规则）；标签项路径为 `.snail-tab > div.tab-header > div.tab-items > div.tab-item`，带 `id` = `tab.id`、`title` = `tab.name`，激活项追加 `.actived`，如 `.snail-tab.top > div.tab-header > div.tab-items > div.tab-item.actived`（顶部方位以 `::after` 绘制下划线）；标签项内部为图标 `svg` 或自定义图标组件与 `span.ellipsis`。
+- 更多标签按钮：`.snail-tab > div.tab-header > svg.snail-icon.more-items.button.custom`（水平溢出时渲染）。
+- 内容区域：`.snail-tab > div.tab-content.small-scrollbar`（存在选中标签项时渲染），内部为 `Dynamic` 渲染的组件、具名插槽内容或 `.snail-empty`。
+- 加载遮罩：`.snail-tab > div.snail-loading`（`loading: true` 时由 `Loading` 渲染，默认带 `.show-mask`）。
+- 自定义类锚点：`class` / `$attrs.class` 作用于 `.snail-tab`；`tabs[].id` 作为 `.tab-item` 的 `id` 锚点供 `scrollIntoView` 使用；`tabWidth` / `tabHeight` 通过行内变量调整，`--actived-color` / `--border-color` 可在完整选择器上重写。
+
+见 [组件 DOM 与类路径通用规则](../../README.md#组件-dom-与类路径通用规则)。
+
 # 类型定义
 
 ## ComponentOptions

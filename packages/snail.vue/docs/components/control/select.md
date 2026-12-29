@@ -43,6 +43,20 @@
 | --- | --- | --- |
 | `default` | [`SelectSlotOptions`](#selectslotoptions) | 自定义选中结果显示；参数提供 `clear(closeFollow: boolean, stopPropagation: boolean)` 清空已选选择项。 |
 
+### DOM 与类路径
+
+根元素为 `.snail-select`，`readonly` 为 true 时附加 `readonly` 类、`items` 为空时附加 `empty` 类；已选结果、占位提示与下拉图标均为其直接子元素。各区域 CSS 路径与名称如下：
+
+- 根容器：`.snail-select`；只读 `.snail-select.readonly`，无可选项 `.snail-select.empty`
+- 已选结果区域（`.select-result`）：`.snail-select > div.select-result`，仅 `items` 非空且已有选中项时渲染；默认插槽未重写时内容为 `.snail-select > div.select-result > div.select-text.ellipsis`
+- 占位提示（`.placeholder`）：`.snail-select > div.placeholder`，`items` 非空但无选中项，或 `items` 为空（显示「暂无可选项」）时渲染
+- 下拉箭头图标：`.snail-select > svg.snail-icon`，仅 `items` 非空且 `readonly != true` 时渲染
+- 自定义类锚点：无 `class` props；`inheritAttrs: true`，外部在 `<Select>` 上传入的 `class` 追加到根元素，可写全为 `.snail-app.desktop .snail-select.my-select > div.select-result`
+
+样式中另有 `.snail-select > div.no-items` 规则，当前模板未渲染该元素（无选项时渲染 `div.placeholder`）。选项 Follow 弹窗通过 `usePopup().follow` 在独立弹窗 app 中渲染，不在 `.snail-select` DOM 内。
+
+重写时的修饰链、端别前缀与行内样式约束见 [组件 DOM 与类路径通用规则](../../README.md#组件-dom-与类路径通用规则)；例如 PC 端根容器写全为 `.snail-app.desktop .snail-select > div.select-result`，移动端把 `.desktop` 换成 `.mobile` 即可（Select 自身不输出 mode 类）。
+
 # 类型定义
 
 ## SelectItem

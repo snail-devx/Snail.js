@@ -67,6 +67,20 @@
 
 无自定义插槽；选项文本、`suffix` 与弹窗头部按钮均由模板固定渲染。
 
+### DOM 与类路径
+
+根元素为 `.snail-scroll-picker`；通过 `usePicker().showScroll()`（底层走 `usePopup().dialog`）以弹窗呈现时，由 `dialog-root.vue` 在根元素附加 `dialog-body` 与动效类，内嵌使用时为 `.snail-scroll-picker:not(.dialog-body)` 并隐藏头部。各区域 CSS 路径与名称如下：
+
+- 根容器：`.snail-scroll-picker`；弹窗态 `.snail-dialog > .snail-scroll-picker.dialog-body`（底部对齐、固定高度 230px），内嵌态 `.snail-scroll-picker:not(.dialog-body)`（`height: 100%`，`> div.pick-header` 强制隐藏）
+- 头部区域（`.pick-header`）：`.snail-scroll-picker > div.pick-header`，`inPopup` 有值时渲染（内嵌态由 CSS 隐藏）；按钮 `.snail-scroll-picker > div.pick-header > span.pick-button`（【取消】与【确定】始终显示，【清空】仅 `clearDisabled != true`）及标题 `.snail-scroll-picker > div.pick-header > span.pick-title.ellipsis`（`title`）
+- 内容区域（`.pick-body`）：`.snail-scroll-picker > div.pick-body`，始终渲染
+- 选项列表（`.pick-items`）：`.snail-scroll-picker > div.pick-body > div.pick-items > span.pick-item`，选中项附加 `selected`，禁用项附加 `disabled`
+- 选中高亮层（`.pick-layer`）：`.snail-scroll-picker > div.pick-body > div.pick-layer > span.layer-top`、`.snail-scroll-picker > div.pick-body > div.pick-layer > span.layer-selection`、`.snail-scroll-picker > div.pick-body > div.pick-layer > span.layer-bottom`
+- 后缀（`.pick-suffix`）：`.snail-scroll-picker > div.pick-body > span.pick-suffix`，仅 `suffix` 非空时渲染，`left` 由 `suffix` 与 `suffixOffset` 以行内样式写入
+- 自定义类锚点：`ScrollPickerOptions` / `ScrollPickerPopupOptions` 无自定义类 props；非 props 的 `class` 属性按 Vue 默认规则透传到根元素 `.snail-scroll-picker`（如 `.snail-scroll-picker.my-scroll-picker`）
+
+重写时的修饰链、端别前缀与行内样式约束见 [组件 DOM 与类路径通用规则](../../README.md#组件-dom-与类路径通用规则)。
+
 # 示例
 
 ```vue

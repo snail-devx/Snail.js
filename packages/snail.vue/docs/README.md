@@ -13,7 +13,7 @@
 pnpm add vue snail.core snail.view sortablejs
 ```
 
-运行时依赖：`vue ^3.5.14`、`snail.core >=2.0.36`、`snail.view >=2.0.30`、`sortablejs >=1.15.6`。包内**无全局 `app.use()` 安装方式**；样式通过 `snail.view` 注册，作用域生命周期依托 `snail.core` 的 `IScope`，`Sort` 的排序库脚本由使用方另行注册。
+运行时依赖：`vue ^3.5.14`、`snail.core >=3.0.1`、`snail.view >=3.0.1`、`sortablejs >=1.15.6`。包内**无全局 `app.use()` 安装方式**；样式通过 `snail.view` 注册，作用域生命周期依托 `snail.core` 的 `IScope`，`Sort` 的排序库脚本由使用方另行注册。
 
 ### 初始化顺序
 
@@ -64,6 +64,18 @@ onMountScope(scope => {
 ```
 
 正常引入 `snail.vue` 时无需重复注册；仅当项目只用 `snail.core` / `snail.view` 时，才需在创建任何作用域之前自行注册。`onMountScope` 只通知注册之后挂载的作用域；框架无关场景把 `getCurrentScope() && onScopeDispose(...)` 换成对应框架的卸载钩子。
+
+## 组件 DOM 与类路径通用规则
+
+组件样式定制统一遵循以下规则：
+
+- 仅对有自身 DOM 且有实际样式规则的组件附「DOM 与类路径」小节；无自身 DOM（仅渲染插槽或动态组件）或无实际 CSS 样式规则时不强制添加。
+- 组件根为其他组件时，只写本组件自身施加的根类与 DOM 路径，忽略被包裹组件输出的根类与根样式（如 Table 根为 Scroll，不列 `.snail-scroll`、`scroll-xy`、滚动条尺寸与溢出状态类），需要时交叉引用对应组件文档。
+- 根元素带 `snail-*` 固定类，状态 / 方向 / 模式类叠加在根类上；子区域多为直接子元素，重写时**尽量写全样式修饰**（父级作用域 + 根类 + 状态/方向类 + `>` 直属子区域类），以 `>` 限定直属子元素并提高选择器优先级，避免命中嵌套组件的同名区域。
+- 端别适配可通过 `useApp().mode`（`"desktop" | "mobile"`，仅 `"mobile"` 识别为移动端）在父容器挂 `desktop` / `mobile` 类，再按上述路径补全端别前缀；组件自身不一定输出 mode 类。
+- 经 `usePopup()` 打开的弹窗组件，根元素会被附加弹窗类：`dialog` 加 `dialog-body`（写全如 `.snail-dialog > .snail-xxx.dialog-body`）、`popup` 加 `snail-popup`、`follow` 加 `snail-follow`（首次定位前另有 `initial`）；三者同时叠加状态类（`open` / `active` / `unactive` / `closed`）与短暂动效类，`usePicker().showScroll()` 等 dialog 模式底层同样走 `popup.dialog`。
+- 组件若自身在 DOM 上带有桌面 / 移动端区分标记（如根元素或子区域的 `desktop` / `mobile` 类），须在组件文档的「DOM 与类路径」小节明确标出类名与生效条件；无此标记的组件不标注（如 Layout 仅输出 `horizontal` / `vertical`）。
+- 组件尺寸类 props 以行内样式写入时，应直接通过 props 配置，不要用 CSS 重写；确需覆盖时须在完整选择器上使用 `!important`。样式重写适合处理背景、边框、内边距等非行内属性。
 
 <!-- COMPONENTS_INDEX:START -->
 ## 组件索引（33 份文档，覆盖 36 个组件）

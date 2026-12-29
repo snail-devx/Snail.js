@@ -32,6 +32,17 @@
 
 无插槽。
 
+### DOM 与类路径
+
+根元素为 `div.snail-switch`，开关状态 `on` / `off`、`readonly` 与 `type` 对应的类叠加在根类上（`type` 缺省 `switch`）；直接子元素随 `type` 分两套结构。各路径如下：
+
+- 根容器：`.snail-switch`；状态 `.snail-switch.on` / `.snail-switch.off`，只读 `.snail-switch.readonly`（`readonly` 为 true），类型 `.snail-switch.switch` / `.snail-switch.radio` / `.snail-switch.checkbox`，完整修饰链如 `.snail-switch.on.readonly.switch`
+- `switch` 模式（默认，`type` 非 `checkbox` / `radio`）直接子元素：`.snail-switch.switch > div.wh-fill.on`、`.snail-switch.switch > div.wh-fill.off`、`.snail-switch.switch > div.status`；状态链如 `.snail-switch.switch.on > div.status`、`.snail-switch.switch.off > div.status`、`.snail-switch.switch.on > div.wh-fill.off`、`.snail-switch.switch.off > div.wh-fill.off`
+- `checkbox` / `radio` 模式直接子元素：`.snail-switch.checkbox > svg.snail-icon.success` / `.snail-switch.radio > svg.snail-icon.success`（内置 Icon，通过 `v-show="valueRef"` 控制显隐，关闭时保留在 DOM 中）；对应状态链如 `.snail-switch.checkbox.on > svg.snail-icon.success`、`.snail-switch.radio.off > svg.snail-icon.success`
+- 自定义类锚点：无 `class` / `rootClass` props；组件 `inheritAttrs: true`，外部传入的 `class` 合并到根元素（如 `.snail-switch.off.switch.my-switch`）
+
+重写时的修饰链、端别前缀与行内样式约束见 [组件 DOM 与类路径通用规则](../../README.md#组件-dom-与类路径通用规则)。
+
 # 示例
 
 ```vue

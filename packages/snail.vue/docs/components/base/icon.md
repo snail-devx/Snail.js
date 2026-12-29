@@ -43,6 +43,19 @@
 
 - `default`：仅 `custom` 为 `true` 时渲染，用于自行绘制 SVG 图形（如 `<path>`）。
 
+### DOM 与类路径
+
+根元素为 `svg.snail-icon`，`type`、`useStyle()` 分配的 `namespace` 与 `button` / `custom` 状态类叠加在根类上；直接子元素为 `title` 与图标图形元素。各路径如下：
+
+- 根容器：`.snail-icon`；内置类型类如 `.snail-icon.success` / `.snail-icon.close` / `.snail-icon.plus`（全部取值见 [IconType](#icontype)），`button` 为 true 时叠加 `.button`，`custom` 为 true 时叠加 `.custom`，完整修饰链如 `.snail-icon.success.userspace-1.button`
+- 标题元素：`.snail-icon > title`，始终渲染，内容取自 `title`（为空时渲染空字符串）
+- 内置图形：`.snail-icon > path`，`custom` 不为 true 时按 `baseRef.path` 逐条渲染多个 `path`
+- 自定义图形：`custom` 为 true 时由 `default` 插槽直接渲染在 `svg` 下（如 `.snail-icon.custom > path`），不渲染内置 `path`
+- 自定义类锚点：无 `class` / `rootClass` props；`namespace` 来自 `snail.view` 的 `useStyle()`（按实例递增的 `userspace-<n>` 类），由 `color` / `hoverColor` / `rotate` / `opacity` / `border` / `padding` / `radius` / `background` 通过 `svg` 嵌套规则动态注入；组件未关闭 `inheritAttrs`，外部传入的 `class` 合并到根 `svg`（如 `.snail-icon.success.my-icon`）
+- 交互约束：`hover` 填色仅在精确指针设备生效
+
+重写时的修饰链、端别前缀与行内样式约束见 [组件 DOM 与类路径通用规则](../../README.md#组件-dom-与类路径通用规则)。
+
 # 类型定义
 
 ## IconType

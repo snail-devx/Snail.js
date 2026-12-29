@@ -26,6 +26,16 @@
 
 无自定义插槽。
 
+### DOM 与类路径
+
+根元素为 `<svg class="snail-spinner" width="24" height="24">`，内部仅一个 `path` 子元素，通过 `.snail-spinner` 上的 `snail-spinner` 动画持续旋转；无状态 / 方向 / 模式类。各区域 CSS 路径与名称如下：
+
+- 根容器：`.snail-spinner`（SVG 根元素，模板固定 `width="24" height="24"`）
+- 绘制路径：`.snail-spinner > path`（8 根放射状线条合并为单个 `path`）
+- 自定义类锚点：组件无 props；非 props 的 `class` 属性按 Vue 默认规则透传到 SVG 根元素（如 `.snail-spinner.my-spinner`），可用于覆盖 `width` / `height` 等样式，写法参见 [示例](#示例)
+
+重写时的修饰链、端别前缀与行内样式约束见 [组件 DOM 与类路径通用规则](../../README.md#组件-dom-与类路径通用规则)。
+
 # 示例
 
 ```vue

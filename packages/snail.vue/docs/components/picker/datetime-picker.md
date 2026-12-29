@@ -53,6 +53,22 @@
 
 无自定义插槽；模板仅渲染回显文本与内置 `Icon`（桌面端按是否时间格式显示 `timepicker` / `datepicker`，移动端显示 `arrow`）。根元素为 `div`，非 props 属性按 Vue 默认规则透传。
 
+### DOM 与类路径
+
+根元素为 `.snail-datetime-picker`，叠加 `useApp().mode` 的 `desktop` / `mobile` 端别类、`readonly` 类（仅 `readonly: true`）与 `simple` 类（仅 `display: "simple"`）；桌面端与移动端仅图标类型与样式分支不同，弹窗内容分别由 `DateDesktopPopup` / `TimeDesktopPopup` 与 `DatetimeMobilePopup` 渲染。各区域 CSS 路径与名称如下：
+
+- 根容器：`.snail-datetime-picker`；桌面端 `.snail-datetime-picker.desktop`（`useApp().mode === "desktop"`，为 `useApp()` 默认环境），移动端 `.snail-datetime-picker.mobile`（`useApp().mode === "mobile"`）
+- 只读态：`.snail-datetime-picker.readonly`（`readonly: true`，不显示右侧图标、无手型光标）；与端别组合如 `.snail-datetime-picker.desktop.readonly`、`.snail-datetime-picker.mobile.readonly`
+- 简化模式：`.snail-datetime-picker.desktop.simple`（仅桌面端 `display: "simple"` 生效，移动端 `display` 无效）；非简化模式为 `.snail-datetime-picker.desktop:not(.simple)`
+- 回显文本：`.snail-datetime-picker > span.ellipsis`，无有效回显值时附加 `empty` 类，写全为 `.snail-datetime-picker > span.ellipsis.empty`（显示 `placeholder`）；桌面端简化模式下 `.snail-datetime-picker.desktop.simple > span.ellipsis.empty` 隐藏，非简化模式为 `.snail-datetime-picker.desktop:not(.simple) > span.ellipsis`，移动端为 `.snail-datetime-picker.mobile > span.ellipsis`
+- 选择图标：`.snail-datetime-picker.desktop > svg`（非只读时渲染 `datepicker` / `timepicker` 图标）、`.snail-datetime-picker.mobile > svg`（非只读时渲染 `arrow` 图标）
+- 桌面端日期跟随弹窗（`DateDesktopPopup`，`mode != "mobile"` 且非纯时间格式，底层走 `usePopup().follow`，根元素叠加 `snail-follow`、初始 `initial`、状态类与动效类）：根为 `.snail-date-desktop-picker`（垂直 `Layout`）；顶部 `.snail-date-desktop-picker > div.top-area > div.header-content`（按选择步骤附加 `year` / `month` / `day` 类）；主区域选项 `.snail-date-desktop-picker > div.main-area > div.year-item`、`.snail-date-desktop-picker > div.main-area > div.month-item`、`.snail-date-desktop-picker > div.main-area > div.day-item`（状态类 `active` / `disabled` / `now-month`，星期标题附加 `week`），选项文本写全如 `.snail-date-desktop-picker > div.main-area > div.day-item > span`；底部 `.snail-date-desktop-picker > div.bottom-area > div.time-area`（无时间值时附加 `placeholder`）与 `.snail-date-desktop-picker > div.bottom-area > div.snail-button`（确定按钮无效时附加 `disabled`）；打开时间选择时根附加 `time-now` 类（`.snail-date-desktop-picker.time-now`），时间弹窗以 `.snail-date-desktop-picker > div.bottom-area > div.snail-time-desktop-picker.time-picker` 挂在该区域下
+- 桌面端时间跟随弹窗（`TimeDesktopPopup`，`mode != "mobile"` 且为纯时间格式，底层走 `usePopup().follow`，根元素叠加 `snail-follow`、初始 `initial`、状态类与动效类）：根为 `.snail-time-desktop-picker`（垂直 `Layout`），`format != "HH:mm:ss"` 时附加 `second-disabled` 类（`.snail-time-desktop-picker.second-disabled`）；列路径 `.snail-time-desktop-picker > div.main-area > div.tz-item > div.tzi-number`（状态类 `active` / `disabled`）；底部按钮 `.snail-time-desktop-picker > div.bottom-area > div.snail-button`（确定按钮无效时附加 `disabled`）
+- 移动端底部弹窗（`DatetimeMobilePopup`，`mode == "mobile"`，底层走 `usePopup().dialog`，根元素附加 `dialog-body`）：根为 `.snail-datetime-mobile-picker`（弹窗态写全为 `.snail-dialog > .snail-datetime-mobile-picker.dialog-body`）；头部 `.snail-datetime-mobile-picker > div.header-area > span.button` 与 `.snail-datetime-mobile-picker > div.header-area > span.title.ellipsis.flex-1`；内容区 `.snail-datetime-mobile-picker > div.main-area` 内按 `format` 渲染多个 `ScrollPicker`
+- 自定义类锚点：`DateTimePickerOptions` 无自定义类 props；非 props 的 `class` 属性按 Vue 默认规则透传到根元素 `.snail-datetime-picker`（如 `.snail-datetime-picker.my-picker`）
+
+本组件自身在根元素输出 `desktop` / `mobile` 类，重写时应补全端别前缀与修饰链（如 `.snail-app.desktop .snail-datetime-picker.desktop:not(.simple) > span.ellipsis`、`.snail-app.mobile .snail-datetime-picker.mobile > svg`）；其余约定见 [组件 DOM 与类路径通用规则](../../README.md#组件-dom-与类路径通用规则)。
+
 # 示例
 
 ```vue

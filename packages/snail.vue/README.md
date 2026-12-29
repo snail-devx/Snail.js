@@ -1,6 +1,6 @@
 # 1、基础简介
 
-1. 作为 `snail` 系列的 Vue 3 UI 组件库，基于 Vue 3.5+ 与 TypeScript（v2.0.71，MIT），依赖 `snail.core` 与 `snail.view`
+1. 作为 `snail` 系列的 Vue 3 UI 组件库，基于 Vue 3.5+ 与 TypeScript（版本见 [package.json](package.json) 的 `version`，MIT），依赖 `snail.core` 与 `snail.view`
 2. 提供 36 个页面组件及命令式弹窗、提示、选择器管理器（另有 `ElasticBar` / `ElasticPadding` / `ElasticUpdown` 三个 `Elastic` 配套插件，见 [Elastic 文档](docs/components/container/elastic.md)）；**无全局 `app.use()` 安装方式**
 3. 组件统一从 `components` 对象解构使用；权威类型声明为 `dist/snail.vue.d.ts`，组件配置类型以 `*Options` 命名
 

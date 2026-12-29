@@ -34,6 +34,17 @@
 | --- | --- |
 | `default` | 自定义提示内容，替换默认的 `message` 文本区域；内置图标仍保留在上方。 |
 
+### DOM 与类路径
+
+根元素为 `.snail-empty`，叠加 `useApp().mode` 提供的 `desktop` / `mobile` 端别类；当前 `<style>` 仅定义 `.snail-empty` 基础样式，端别类可供外部按端重写。各区域 CSS 路径与名称如下：
+
+- 根容器：`.snail-empty`；桌面端 `.snail-empty.desktop`（`useApp().mode === "desktop"`，为 `useApp()` 默认环境），移动端 `.snail-empty.mobile`（`useApp().mode === "mobile"`）
+- 内置图标：`.snail-empty > svg`（固定 50px 内置 SVG 图标）；样式中虽有 `.snail-empty > img` 规则，但模板中的 `<img>` 已注释，当前不渲染 `img` 元素
+- 提示文案：未提供 `default` 插槽时为 `.snail-empty > div.message`（`message || '无数据'`）；提供 `default` 插槽时该区域被插槽内容替换，无固定类名
+- 自定义类锚点：`EmptyOptions` 无自定义类 props；`inheritAttrs: true`，非 props 的 `class` 属性透传到根元素 `.snail-empty`（如 `.snail-empty.my-empty`）；`imageUrl` 当前未生效，不产生图片节点或类锚点
+
+本组件自身在根元素输出 `desktop` / `mobile` 类，重写时应补全端别前缀与修饰链（如 `.snail-app.desktop .snail-empty.desktop > div.message`、`.snail-app.mobile .snail-empty.mobile > div.message`）；其余约定见 [组件 DOM 与类路径通用规则](../../README.md#组件-dom-与类路径通用规则)。
+
 # 示例
 
 ```vue

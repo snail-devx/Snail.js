@@ -1,7 +1,7 @@
 # snail.vue — AI 协作指南
 
 > 本文件同时供三方项目中的 AI 编码助手和本包维护者使用。
-> 包版本：2.0.71 · Vue 3.5+ · TypeScript · MIT · 无全局 install 插件
+> 包版本见 [package.json](package.json) 的 `version` · Vue 3.5+ · TypeScript · MIT · 无全局 install 插件
 
 ## 1. 包定位与适用边界
 

@@ -38,6 +38,22 @@
 
 - `top` / `left` / `main` / `right` / `bottom`：按方向使用；只有对应区域配置了选项且提供了插槽时才渲染。
 
+### DOM 与类路径
+
+根元素为 `.snail-layout`（附加 `direction` 对应的 `horizontal` / `vertical` 类），五个区域均为其直接子元素，且只在对应方向、已配置区域选项、已提供插槽时渲染。各区域 CSS 路径与名称如下：
+
+- 根容器：`.snail-layout`；水平 `.snail-layout.horizontal`，垂直 `.snail-layout.vertical`
+- 顶部区域（`.top-area`）：`.snail-layout.vertical > div.top-area`，仅 `direction: "vertical"` 时渲染
+- 左侧区域（`.left-area`）：`.snail-layout.horizontal > div.left-area`，仅 `direction: "horizontal"` 时渲染
+- 主内容区域（`.main-area`）：`.snail-layout > div.main-area`（按方向补全为 `.snail-layout.horizontal > div.main-area` 或 `.snail-layout.vertical > div.main-area`），始终渲染
+- 右侧区域（`.right-area`）：`.snail-layout.horizontal > div.right-area`，仅 `direction: "horizontal"` 时渲染
+- 底部区域（`.bottom-area`）：`.snail-layout.vertical > div.bottom-area`，仅 `direction: "vertical"` 时渲染
+- 非滚动区域：`.snail-layout > div:not(.snail-scroll)`，默认 `overflow: hidden`
+- 滚动区域：配置 `scroll` 后区域根元素为 `div.snail-scroll`，同时带上述区域类与自定义类，如 `.snail-layout.horizontal > div.snail-scroll.left-area`
+- 自定义类锚点：各区域 `class` 选项（见 [LayoutAraeOptions](#layoutaraeoptions)，`string` 空格分隔或 `string[]`）追加到对应区域元素，可进一步写全为 `.snail-app.desktop .snail-layout.horizontal > div.left-area.my-left`
+
+重写时的修饰链、端别前缀与行内样式约束见 [组件 DOM 与类路径通用规则](../../README.md#组件-dom-与类路径通用规则)；例如 PC 端左侧区域写全为 `.snail-app.desktop .snail-layout.horizontal > div.left-area`，移动端把 `.desktop` 换成 `.mobile` 即可（Layout 自身不输出 mode 类）。
+
 # 类型定义
 
 ## LayoutAraeOptions
