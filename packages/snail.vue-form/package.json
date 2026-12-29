@@ -14,20 +14,20 @@
   },
   "dependencies": {
     "vue": "^3.5.14",
-    "snail.core": ">=3.0.0",
-    "snail.view": ">=3.0.0",
-    "snail.vue": ">=3.0.0",
+    "snail.core": ">=3.0.1",
+    "snail.view": ">=3.0.1",
+    "snail.vue": ">=3.0.1",
     "sortablejs": ">=1.15.6"
   },
   "devDependencies": {
     "vue-tsc": "^2.2.10",
-    "snail.rollup": ">=2.0.0",
-    "snail.rollup-asset": ">=2.0.0",
-    "snail.rollup-html": ">=2.0.0",
-    "snail.rollup-url": ">=2.0.0",
-    "snail.rollup-inject": ">=2.0.0",
-    "snail.rollup-script": ">=2.0.0",
-    "snail.rollup-style": ">=2.0.0",
-    "snail.rollup-vue": ">=2.0.0"
+    "snail.rollup": ">=3.0.1",
+    "snail.rollup-asset": ">=3.0.1",
+    "snail.rollup-html": ">=3.0.1",
+    "snail.rollup-url": ">=3.0.1",
+    "snail.rollup-inject": ">=3.0.1",
+    "snail.rollup-script": ">=3.0.1",
+    "snail.rollup-style": ">=3.0.1",
+    "snail.rollup-vue": ">=3.0.1"
   }
 }
