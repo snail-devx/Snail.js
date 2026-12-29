@@ -13,7 +13,7 @@ function useLink(options?: Partial<LinkOptions> & Pick<ScopeOptions, "global">):
 - `options`：见 [LinkOptions](#linkoptions)（仅传需要的字段）与 `global`（来自 `snail.core` 的 `ScopeOptions`），默认 `global: false`。
 - 返回 `ILinkManager & IScope`，被 `Object.freeze` 冻结；销毁时移除主题事件监听并按引用计数清理全部 link 元素。
 - 实例方法见 [ILinkManager](#ilinkmanager)。实现差异：
-  - `register` 支持字符串（公共 link）或 [LinkFile](#linkfile)（通过 `theme` 指定主题）；先经全局 [linkMap](#linkmap) 映射，再按 `options.origin || LINK_CONFIG.origin` 用 `new URL(href, origin)` 组装全路径（未配置时用相对路径），最后经 `(options.version || LINK_CONFIG.version || version).formart(file)` 追加版本参数。
+  - `register` 支持字符串（公共 link）或 [LinkFile](#linkfile)（通过 `theme` 指定主题）；先经全局 [linkMap](#linkmap) 映射，再按 `options.origin || LINK_CONFIG.origin` 用 `new URL(href, origin)` 组装全路径（未配置时用相对路径），最后经 `(options.version || LINK_CONFIG.version || version).format(file)` 追加版本参数。
   - 按「href（忽略 query / hash）+ theme」去重，重复注册只递增 `ref` 引用计数，不重复创建 `<link>`；元素带 `data-theme`（有主题时）与 `data-ref` 属性，初始 `disabled = true`，再按当前主题启用。
   - 挂载容器优先级：`options.container` → `configLink` 配置的 `container` → 默认容器（body 下 id 为 `snail_link_container` 的元素）。
   - 返回的 `IScope` 销毁时仅减少本次注册的引用计数（`ref` 归零才移除元素），不影响其他注册。

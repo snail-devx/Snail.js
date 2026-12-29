@@ -1,7 +1,7 @@
 # snail.view — AI 协作指南
 
 > 本文件同时供三方项目中的 AI 编码助手和本包维护者使用。
-> 包版本：2.0.30 · 纯 TypeScript + Less · 依赖 `snail.core` · MIT
+> 包版本见 [package.json](package.json) 的 `version` · 纯 TypeScript + Less · 依赖 `snail.core` · MIT
 
 ## 1. 包定位与适用边界
 
@@ -44,7 +44,7 @@ import { css, useStyle, useObserver, useScroll, useElastic, useLink, configLink 
 
 ### 2.4 样式与代码片段
 
-- `snail.view/dist/styles/app.less`：`.snail-app` 基础样式、全局变量与动画库
+- `snail.view/dist/styles/app.less`：`.snail-app` 基础样式、全局变量与动画库；CSS 变量、38 个通用类与默认样式清单见 [通用 CSS 类样式](docs/styles/app.md)
 - `snail.view/dist/styles/mixins.less`：Less 混入集，以 `()` 结尾，仅作混入定义不直接输出样式
 - `app.code-snippets` / `mixins.code-snippets`：对应上述内容的编辑器代码片段
 - 外部接入方式见 [docs/README.md 外部接入特例处理](docs/README.md#外部接入特例处理必须遵守)。
@@ -63,7 +63,7 @@ import { css, useStyle, useObserver, useScroll, useElastic, useLink, configLink 
 
 ## 4. 校验基线
 
-- 6 份模块文档平铺在 `docs/components/`，与 `src/components/` 6 个 ts 文件一一对应，覆盖 9 个函数、5 个常量、44 个类型，共 58 个公开符号。
+- 6 份模块文档平铺在 `docs/components/`，与 `src/components/` 6 个 ts 文件一一对应，覆盖 9 个函数、5 个常量、44 个类型，共 58 个公开符号；另有 1 份样式类文档 `docs/styles/app.md`。
 - 类型定义与常量 0 表格、0 未闭合围栏、0 复述型 `@param`、0 JSDoc 换行 / `<br>` / 标签异常。
 - 全部相对链接与锚点 0 失效；入口索引 `README.md`、`AGENTS.md`、`llms.txt`、`docs/README.md`、`docs/ai-usage.md` 一致。
 - 发布目录 `D:/12_我的源码/Snail.js/release/snail.view`：按用户要求不执行会触发 `npm publish` 的发布脚本；需要验证发布产物时可使用 `scripts/release.js` 的 `--prepublish` 预发布参数（此时一律跳过 `npm publish`）。

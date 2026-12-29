@@ -1,6 +1,6 @@
 # snail.view AI 使用指南
 
-> 面向三方项目中的 AI 编码助手。包版本 2.0.30，依赖 `snail.core`，提供 CSS 样式助手、DOM 观察、滚动 / 弹性视图与 `<link>` 主题管理。
+> 面向三方项目中的 AI 编码助手。包版本见 [package.json](../package.json) 的 `version`，依赖 `snail.core`，提供 CSS 样式助手、DOM 观察、滚动 / 弹性视图与 `<link>` 主题管理。
 
 ## 1. 依赖安装与环境初始化
 
@@ -91,9 +91,9 @@ scope.destroy();
 ## 3. 校验基线
 
 - 公开符号：9 函数 + 5 常量 + 44 类型 = 58 个，与 `src/snail.view.ts` 导出一致；`src/utils/animation-util.ts`、`src/utils/link-util.ts` 仅内部消费。
-- 模块文档 6 份，与 `src/components/` 一一对应、平铺在 `docs/components/`；类型定义统一 `ts` + JSDoc 声明块，无表格。
+- 模块文档 6 份，与 `src/components/` 一一对应、平铺在 `docs/components/`；类型定义统一 `ts` + JSDoc 声明块，无表格。另有 1 份样式类文档 [通用 CSS 类样式](styles/app.md)，覆盖 `app.less` 的 3 个 CSS 变量与 38 个通用类。
 - 源码与注释/类型一致性：历史上核实的差异（`scrollIntoView.delay`、`useScroll` 的 `y-bar` 判定、`ScrollStatus` 无滚动条时的边界值与类型、`onOverflow` / `onMutation` 报错前缀）均已修复，文档以实现为准。
 
 ## 4. 外部接入特例处理
 
-`app.less` / `mixins.less` 为 Less 源文件，须由外部项目自建 `.less` 并 `@import`，不得用 `link.register()` 加载。完整示例与约束见 [外部接入特例处理](README.md#外部接入特例处理必须遵守)。
+`app.less` / `mixins.less` 为 Less 源文件，须由外部项目自建 `.less` 并 `@import`，不得用 `link.register()` 加载。完整示例与约束见 [外部接入特例处理](README.md#外部接入特例处理必须遵守)；CSS 变量、38 个通用类与默认样式清单见 [通用 CSS 类样式](styles/app.md)。

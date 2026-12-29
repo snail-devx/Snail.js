@@ -1,6 +1,6 @@
 # snail.view 文档总索引
 
-> 视图界面工具包（v2.0.30），依赖 `snail.core`；全部公开导出由 `src/snail.view.ts` 统一出口，共 58 个符号（9 个函数、5 个常量、44 个类型）、6 份模块文档。
+> 视图界面工具包（版本见 [package.json](../package.json) 的 `version`），依赖 `snail.core`；全部公开导出由 `src/snail.view.ts` 统一出口，共 58 个符号（9 个函数、5 个常量、44 个类型）、6 份模块文档。
 
 与 `docs/ai-usage.md` 平级；机器可读索引见包根目录 `llms.txt`，AI 协作规则见 `AGENTS.md`。
 
@@ -15,7 +15,7 @@
 pnpm add snail.core
 ```
 
-`snail.view@2.0.30` 的运行时依赖为 `snail.core >=2.0.36`；初始化时需从 `snail.core` 导入 `onMountScope`，因此须显式安装。包内无默认导出、无全局安装 API，只从包名具名导入。
+本包运行时依赖为 `snail.core >=3.0.1`；初始化时需从 `snail.core` 导入 `onMountScope`，因此须显式安装。包内无默认导出、无全局安装 API，只从包名具名导入。
 
 ### IScope 销毁管理（项目初始化）
 
@@ -76,7 +76,7 @@ onMountScope(scope => {
 
 以下文件不经 JS 导出，由构建产物随包分发：
 
-- `snail.view/dist/styles/app.less`：基础样式、全局变量与动画库（配合 `.snail-app` 类）
+- `snail.view/dist/styles/app.less`：基础样式、全局变量与动画库（配合 `.snail-app` 类）；CSS 变量、38 个通用类与默认样式的完整清单见 [通用 CSS 类样式](styles/app.md)
 - `snail.view/dist/styles/mixins.less`：Less 混入集（以 `()` 结尾，不直接输出）
 - `app.code-snippets` / `mixins.code-snippets`：对应上述样式与混入的编辑器代码片段
 

@@ -1,6 +1,6 @@
 # snail.view
 
-> 视图界面工具包（v2.0.30，MIT），依赖 `snail.core`，提供 CSS 样式计算与构建助手、Less 混入与代码片段、DOM 观察、滚动 / 弹性滚动与 `<link>` 主题管理。
+> 视图界面工具包（版本见 [package.json](package.json) 的 `version`，MIT），依赖 `snail.core`，提供 CSS 样式计算与构建助手、Less 混入与代码片段、DOM 观察、滚动 / 弹性滚动与 `<link>` 主题管理。
 
 snail.view 全部为具名导出，无默认导出，无全局安装 API；统一通过 `import { ... } from "snail.view"` 使用。多数 `useXXX` 返回「管理器 & IScope」，支持 `destroy()` 与 `onDestroy(fn)`；依赖安装与环境初始化（含 `onMountScope` 自动销毁、Less 外部接入特例）见 [文档索引](docs/README.md)；类型定义随包发布在 `dist/snail.view.d.ts`。公开符号共 58 个（9 个函数、5 个常量、44 个类型），与 `src/components/` 一一对应的 6 份模块文档平铺在 `docs/components/`；`src/utils/` 中除 `HEIGHT` / `WIDTH` 外均为内部实现，不写文档。
 
@@ -9,7 +9,7 @@ snail.view 全部为具名导出，无默认导出，无全局安装 API；统�
 - [AI 使用指南](docs/ai-usage.md): 作用域约定、分类入口、默认值与常见错误排查；安装与环境初始化见文档索引
 - [AGENTS.md](AGENTS.md): 三方项目 AI 必须遵守的约束与本包维护规范
 - [README.md](README.md): 基础简介与能力概览
-- [文档索引](docs/README.md): 依赖安装与环境初始化（含 `IScope` 销毁管理、Less 外部接入特例）的权威步骤，以及 6 份模块文档与全部公开导出的总入口
+- [文档索引](docs/README.md): 依赖安装与环境初始化（含 `IScope` 销毁管理、Less 外部接入特例）的权威步骤，以及 6 份模块文档、1 份通用 CSS 类样式文档与全部公开导出的总入口
 
 ## Modules
 
@@ -26,7 +26,7 @@ snail.view 全部为具名导出，无默认导出，无全局安装 API；统�
 
 以下文件不经 JS 导出，随包分发：
 
-- `dist/styles/app.less`: `.snail-app` 基础样式、全局变量与动画库
+- `dist/styles/app.less`: `.snail-app` 基础样式、全局变量与动画库；通用类清单见 [通用 CSS 类样式](docs/styles/app.md)
 - `dist/styles/mixins.less`: Less 混入集（以 `()` 结尾，仅作定义）
 - `app.code-snippets` / `mixins.code-snippets`: 对应编辑器代码片段
 - 外部接入特例：见 [docs/README.md](docs/README.md#外部接入特例处理必须遵守)

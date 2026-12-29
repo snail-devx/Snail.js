@@ -60,7 +60,7 @@ export function useLink(options?: Partial<LinkOptions> & Pick<ScopeOptions, "glo
             if (!linkEle.element) {
                 //  基于version,构建href版本信息
                 linkEle.element = document.createElement("link");
-                linkEle.element.href = (options.version || LINK_CONFIG.version || version).formart(linkEle.file);
+                linkEle.element.href = (options.version || LINK_CONFIG.version || version).format(linkEle.file);
                 linkEle.element.rel = "stylesheet";
                 linkEle.element.disabled = true;
                 link.theme && linkEle.element.setAttribute("data-theme", link.theme);
