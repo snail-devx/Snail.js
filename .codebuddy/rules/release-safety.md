@@ -16,7 +16,7 @@ enabled: true
 ## 2. 预发布参数（比较发布产物必须使用）
 
 - `scripts/release.js` 支持命令行参数 `--prepublish`（只生成发布包，**不执行 `npm publish`**），判定写法使用 `==`：`const isPreRelease = argMap.prepublish == true;`；最终发布条件为 `const shouldPublish = needPublish && !isPreRelease;`，预发布模式始终优先于 `needPublish`。
-- 验证、比较发布产物时统一执行 `pnpm run "release <包名>" -- --prepublish`（如 `pnpm run "release vue" -- --prepublish`），**必须带 `--prepublish`**；不带该参数即视为正式发布，不得执行。
+- 验证、比较发布产物时统一执行 `pnpm run "release <包名>" --prepublish`（如 `pnpm run "release vue" --prepublish`），**必须带 `--prepublish`**；不带该参数即视为正式发布，不得执行。注意不要写成 `-- --prepublish`，`--` 会让 `minimist` 把 `--prepublish` 当作位置参数，导致预发布失效并触发 `npm publish`。
 - 不需要中文参数（如「预发布」），也不要把 `==` 改成 `===`。
 - 脚本结尾提示须区分「预发布完成（未执行 npm publish）」与「发布成功」。
 

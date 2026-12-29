@@ -8,7 +8,7 @@ enabled: true
 
 ## 1. 定位与真相源
 
-- 视图界面工具包（v2.0.30，MIT），依赖 `snail.core >=2.0.36`；唯一出口 `src/snail.view.ts`，共 58 个公开符号（9 函数、5 常量、44 类型），无默认导出、无全局安装 API。
+- 视图界面工具包（版本见 [package.json](../../../packages/snail.view/package.json) 的 `version`，MIT），依赖 `snail.core >=3.0.1`；唯一出口 `src/snail.view.ts`，共 58 个公开符号（9 函数、5 常量、44 类型），无默认导出、无全局安装 API。
 - 直接依赖安装命令 `pnpm add snail.core` 只写在 `docs/README.md`；根级 `README.md`、`AGENTS.md`、`docs/ai-usage.md`、`llms.txt` 仅保留简述与锚点引用。
 - `src/utils/animation-util.ts` 与 `src/utils/link-util.ts` 仅内部消费；`src/utils/` 中除 `HEIGHT` / `WIDTH` 外不写文档。
 - 除 `css.parse` / `css.buildStyle` 与 `HEIGHT` / `WIDTH` 外，其余能力依赖 `document` / 浏览器 DOM API。

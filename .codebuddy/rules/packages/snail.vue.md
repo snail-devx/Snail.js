@@ -8,7 +8,7 @@ enabled: true
 
 ## 1. 定位与真相源
 
-- Vue 3.5+ / TypeScript UI 组件库（v2.0.71，MIT），依赖 `vue ^3.5.14`、`snail.core >=2.0.36`、`snail.view >=2.0.30`、`sortablejs >=1.15.6`。**无全局 `app.use()`**，统一通过 `import { components } from "snail.vue"` 解构组件。
+- Vue 3.5+ / TypeScript UI 组件库（版本见 [package.json](../../../packages/snail.vue/package.json) 的 `version`，MIT），依赖 `vue ^3.5.14`、`snail.core >=3.0.1`、`snail.view >=3.0.1`、`sortablejs >=1.15.6`。**无全局 `app.use()`**，统一通过 `import { components } from "snail.vue"` 解构组件。
 - `src/exporter.ts` 是唯一导出清单，`dist/snail.vue.d.ts` 是类型契约；因 `export *` 顺带导出、但只供 `src/` 内部消费的符号（`getBuiltinIcon`、`getBuiltinIconOptions`、`as`、`syncValue`、`buildCommonFooter`、`correctAppEnv`、`useTreeContext` 等）不写文档。
 - 直接依赖安装命令 `pnpm add vue snail.core snail.view sortablejs` 只写在 `docs/README.md`；根级 `README.md`、`AGENTS.md`、`docs/ai-usage.md`、`llms.txt` 仅保留简述与锚点引用。
 - `src/snail.vue.ts` 入口已内置 `onMountScope(scope => { scope.global != true && getCurrentScope() && onScopeDispose(scope.destroy); })`，正常引入本包不需重复注册；仅单独使用 `snail.core` / `snail.view` 时才需自行注册。
@@ -25,6 +25,7 @@ enabled: true
 ## 3. 组件文档写法要点
 
 - 顶层章节顺序固定：`# 组件` → `# 辅助组件` → `# 常量` → `# 类型定义` → `# 示例` → `# 注意事项与常见错误`；按属性钻取、表格吸收 JSDoc、删重复块（详见 `.codebuddy/rules/docs-jsdoc-and-tables.md`）。
+- `### DOM 与类路径` 小节的归属、触发条件与路径写法见 [docs-dom-class-path.md](../docs-dom-class-path.md)。
 - 示例须与源码实际模板结构一致：`DataTable` 的 `header` / `default` / `row` / `footer` 插槽位于已渲染的 `<tr>` 内，**外部必须自行渲染 `<td>`**（序号列 `<td class="index">` 由组件渲染，不要重复渲染或包 `<tr>`）；`Table` 的 `header` / `main` / `footer` 插槽需自行从 `<tr>` 开始。
 - 事件表以源码实际 `$emit` 为准：如 `TableEvents = ReadyEvents<void> & Pick<ScrollEvents, "bottom">`，但 `table.vue` 未触发 `ready`，事件表只列 `bottom` 并注明类型差异。
 
