@@ -1,6 +1,6 @@
 # snail.core AI 使用指南
 
-> 面向三方项目中的 AI 编码助手。包版本 2.0.36，纯 TypeScript，无视图框架依赖。
+> 面向三方项目中的 AI 编码助手。包版本见 [package.json](../package.json) 的 `version`，纯 TypeScript，无视图框架依赖。
 
 ## 1. 安装与导入
 
@@ -115,13 +115,13 @@ const data = await http.get<{ id: number }>("/user/1");
 auth.destroy();
 
 configVersion({ query: "_v", version: "20261228" });
-version.formart("/app.js?a=1#top"); // "/app.js?a=1&_v=20261228#top"
+version.format("/app.js?a=1#top"); // "/app.js?a=1&_v=20261228#top"
 ```
 
 - `HttpOptions.origin` 优先级：`request.origin` → 实例 `options.origin` → 全局配置；都未配置时 URL 必须完整。
 - `request.timeout` 默认 `60000` ms，`0` 表示不超时；`method` 默认 `GET`。
 - 拦截器 `request` 返回 `false` 或 Promise 才中断真实请求；失败 reject 为 `HttpError` 对象（`type` / `status` / `message` / `request`）。
-- `IVersionManager` 的方法名是 `formart`（源码拼写）；URL 已含版本参数时原样返回。
+- `IVersionManager.format` 追加版本参数；URL 已含版本参数时原样返回。
 
 ### 2.6 动态脚本与 URL
 
@@ -161,7 +161,7 @@ parsed.queryMap.get("v"); // "2"
 | 找不到 `xxx` 导出                                 | 仅从 `snail.core` 具名导入；`thread` / `common/queue` / `common/storage` / `web/utils` 未导出  |
 | `polling` 等待时间过长                            | `interval` / `timeout` 单位为**秒**，`<=0` 的 interval 强制 2 秒，`<=0` 的 timeout 永不超时    |
 | `useTimer` 延迟与预期不一致                       | `onTimeout` / `onInterval` 的 `timeout` 单位为**毫秒**                                         |
-| `version.formart` 报错                            | 方法名源码拼写为 `formart`，不是 `format`                                                      |
+| `version.format` 报错                            | 方法名已更正为 `format`（旧版 `formart` 不再可用）；或管理器已销毁                              |
 | `getLastDayInMonth` 结果错月                      | `month` 从 `1` 开始，不是 JS `Date` 的 `0-11`                                                  |
 | `useNavigator` 在 Node 报错                       | 依赖 `window.navigator.userAgent`，仅浏览器可用；微信 UA 优先返回 `"wechat"`                   |
 | `useScript` 加载模块失败                          | 检查是否用了 CMD `require` / ES `import()`，或存在循环依赖、重复注册同一 id                    |

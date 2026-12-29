@@ -24,7 +24,7 @@ export interface IVersionManager {
      * @param url url地址
      * @returns 格式化后带有版本的url地址
      */
-    formart(url: string): string;
+    format(url: string): string;
 }
 
 /**

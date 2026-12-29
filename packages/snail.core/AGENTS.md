@@ -1,7 +1,7 @@
 # snail.core — AI 协作指南
 
 > 本文件同时供三方项目中的 AI 编码助手和本包维护者使用。
-> 包版本：2.0.36 · 纯 TypeScript · 无视图框架依赖 · MIT
+> 包版本见 [package.json](package.json) 的 `version` · 纯 TypeScript · 无视图框架依赖 · MIT
 
 ## 1. 包定位与适用边界
 
@@ -44,14 +44,13 @@ import { useScope, useEvent, useHttp, useVersion, isNullish, correctDate } from 
 | web | `useServer` / `server` | 按 `code` 管理 `web` / `api` / `socket` 地址，默认 `api` |
 | web | `useScript` / `script` / `configScript` | 动态加载 AMD / UMD / IIFE 脚本，支持 `#锚点` 钻取导出 |
 | web | `url` | URL 判断、格式化、解析与 origin 提取 |
-| web | `useVersion` / `version` / `configVersion` | URL 版本查询参数与单文件固定版本（方法名 `formart`） |
+| web | `useVersion` / `version` / `configVersion` | URL 版本查询参数与单文件固定版本（方法名 `format`） |
 
 ### 2.4 类型与默认值
 
 - 所有接口与配置类型均随包导出，命名规律为 `I*Manager` / `*Options` / `*Result` / `*Handle` 等（如 `IScope`、`HttpOptions`、`ScriptFile`、`RunResult`、`AsyncResult`）。
 - **写调用代码前先查对应 `docs/<分类>/<文件>.md` 与源码注释**，以默认值与生效条件为准，不要凭经验猜方法名、参数单位或枚举值。尤其注意：
   - `polling` 的 `interval` / `timeout` 单位为**秒**，`useTimer` 的 `timeout` 单位为**毫秒**；
-  - `version.formart` 源码拼写为 `formart`（非 `format`）；
   - `getLastDayInMonth` 的 `month` 从 `1` 开始；
   - `HttpOptions.contentType` 类型注释写 `application/json;charset=utf-8`，实现兜底为 `application/json`；
   - `VersionOptions.query` 类型注释写 `_sv`，实现兜底为 `_snv`。

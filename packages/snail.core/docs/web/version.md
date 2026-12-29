@@ -14,8 +14,8 @@ function useVersion(
 
 - `options`：见 [VersionOptions](#versionoptions) 与 [ScopeOptions](../common/scope.md#scopeoptions)。
 - 返回：`IVersionManager & IScope`，`type` 为 `"IVersionManager"`，`Object.freeze` 冻结；销毁时清空文件级版本配置。
-- 实例方法见 [IVersionManager](#iversionmanager)；**方法名源码即拼写为 `formart`**（非 `format`）。
-- `formart` 规则：
+- 实例方法见 [IVersionManager](#iversionmanager)。
+- `format` 规则：
   1. 若 `file` 已包含版本查询参数（`queryMap.get(query) !== null`），原样返回 `file`；
   2. 若存在文件级配置，以配置 URL 的 `file` 为文件地址，合并 query / hash（不覆盖原有键），再返回；
   3. 否则在现有 query 上追加 `query=version`；
@@ -69,7 +69,7 @@ export interface IVersionManager {
      * - 已配置文件版本（忽略file的query、hash），则直接返回对应的fileUrl
      * - 未配置文本版本，则将配置的version信息追加到url中
      */
-    formart(url: string): string;
+    format(url: string): string;
 }
 ```
 
@@ -103,17 +103,17 @@ version.getVersion();      // "20261228"
 version.getVersion(true);  // "_v=20261228"
 
 version.addFile("/app.js", "https://cdn.example.com/app.js?v=fixed");
-version.formart("/app.js?a=1#top");
+version.format("/app.js?a=1#top");
 // "https://cdn.example.com/app.js?a=1&v=fixed#top"
 
 const isolated = useVersion({ version: "1.0.0" });
-isolated.formart("/assets/a.css"); // "/assets/a.css?_snv=1.0.0"
+isolated.format("/assets/a.css"); // "/assets/a.css?_snv=1.0.0"
 ```
 
 # 常见错误
 
-- 把方法名写成 `format`；源码接口与实现均为 `formart`（历史拼写），调用 `format` 会报方法不存在。
+- 沿用旧版 `formart` 调用；方法名已更正为 `format`，旧名会报方法不存在。
 - 期望 `configVersion` 改变已通过 `useVersion()` 创建的实例版本；实例配置在创建时即冻结，需用 `options` 或在创建前调用 `configVersion`。
 - 传相对路径给 `addFile` 却期望区分大小写匹配；`addFile` 内部按 `url.parse(file).file.toLowerCase()` 存储，匹配不区分大小写。
-- 期望 `formart` 覆盖 URL 中已有的版本参数；已存在该 query 参数时会直接原样返回，不重复追加。
+- 期望 `format` 覆盖 URL 中已有的版本参数；已存在该 query 参数时会直接原样返回，不重复追加。
 

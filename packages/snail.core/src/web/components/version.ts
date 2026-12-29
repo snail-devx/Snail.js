@@ -53,8 +53,8 @@ export function useVersion(options?: Partial<VersionOptions> & Pick<ScopeOptions
      * @param file 文件路径
      * @returns 格式化后带有版本的url地址
      */
-    function formart(file: string): string {
-        checkScope(manager, "formart: manager destroyed.");
+    function format(file: string): string {
+        checkScope(manager, "format: manager destroyed.");
         //  1、准备工作：如果url自带版本号了，则不用处理直接返回
         mustString(file, "file");
         let upr: UrlParseResult = url.parse(file);
@@ -83,7 +83,7 @@ export function useVersion(options?: Partial<VersionOptions> & Pick<ScopeOptions
 
     //  构建管理器实例，挂载scope作用域
     const manager = mountScope<IVersionManager>(
-        { getVersion, addFile, formart },
+        { getVersion, addFile, format },
         { global, type: "IVersionManager" }
     );
     manager.onDestroy(() => Object.keys(versionFiles).forEach(key => delete versionFiles[key]));

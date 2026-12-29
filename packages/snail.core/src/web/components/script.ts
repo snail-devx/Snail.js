@@ -127,7 +127,7 @@ export function useScript(options?: Partial<ScriptOptions> & Pick<ScopeOptions, 
             if (loadTask == undefined) {
                 file.load && (loadTask = file.load());
                 if (loadTask == undefined) {
-                    const fileUrl: string = (options.version || SCRIPT_CONFIG.version || version).formart(file.url);
+                    const fileUrl: string = (options.version || SCRIPT_CONFIG.version || version).format(file.url);
                     loadTask = buildScriptByUrl(manager, fileUrl, { ids: [...loadOptions.ids, file.id], refer: file.url });
                 }
                 LOADTASKMAP[file.id] = loadTask;

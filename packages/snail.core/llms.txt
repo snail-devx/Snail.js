@@ -1,6 +1,6 @@
 # snail.core
 
-> 纯 TypeScript 的基础核心库（v2.0.36，MIT），与视图框架无关，提供数据类型扩展与校验、作用域生命周期、事件 / 钩子 / 定时器 / 唯一键、HTTP 客户端、服务器地址、URL、脚本动态加载与资源版本管理。base / common 不依赖 DOM 可用于 Node；web 模块依赖浏览器或现代 Web API。
+> 纯 TypeScript 的基础核心库（版本见 [package.json](package.json) 的 `version`，MIT），与视图框架无关，提供数据类型扩展与校验、作用域生命周期、事件 / 钩子 / 定时器 / 唯一键、HTTP 客户端、服务器地址、URL、脚本动态加载与资源版本管理。base / common 不依赖 DOM 可用于 Node；web 模块依赖浏览器或现代 Web API。
 
 snail.core 全部为具名导出，无默认导出，无全局安装 API；统一通过 `import { ... } from "snail.core"` 使用。多数 `useXXX` 返回「管理器 & IScope」，支持 `destroy()` 与 `onDestroy(fn)`；依赖安装与项目初始化（含 `onMountScope` 自动销毁）见 [文档索引](docs/README.md)；类型定义集中在 `dist/index.d.ts` 与各模块源码 `src/<分类>/models/*-model.ts`。
 
@@ -50,4 +50,4 @@ snail.core 全部为具名导出，无默认导出，无全局安装 API；统�
 - [script](docs/web/script.md): useScript / script / configScript 及 IScriptManager / ScriptOptions / ScriptFile / ScriptLoadOptions；AMD / UMD / IIFE 动态加载与 `#锚点` 钻取
 - [server](docs/web/server.md): useServer / server 及 IServerManager / ServerOptions；web / api / socket 地址管理
 - [url](docs/web/url.md): url 单例及 IUrlManager / UrlParseResult；isSite / isAbsolute / format / parse / getOrigin
-- [version](docs/web/version.md): useVersion / version / configVersion 及 IVersionManager / VersionOptions；URL 版本参数与文件级固定版本（方法名 `formart`）
+- [version](docs/web/version.md): useVersion / version / configVersion 及 IVersionManager / VersionOptions；URL 版本参数与文件级固定版本（方法名 `format`）

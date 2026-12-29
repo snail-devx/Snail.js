@@ -19,7 +19,7 @@ function useScript(
   1. 拆分 `#` 锚点：单个 `#components.dialog` 返回钻取结果；多个 `#a#b` 返回 `{ a: ..., b: ... }`；
   2. 当前实例未注册时，尝试委派给全局 [script](#script)；仍未注册则以 `id` 作为脚本 URL 就地注册；
   3. 若 `ScriptFile.exports` 已存在，直接返回（或钻取），不再加载；
-  4. 若 `ScriptFile.load` 存在，调用自定义加载函数；否则用 `options.version.formart(file.url)` 附加版本后下载并以 `new Function` 执行；
+  4. 若 `ScriptFile.load` 存在，调用自定义加载函数；否则用 `options.version.format(file.url)` 附加版本后下载并以 `new Function` 执行；
   5. `LOADTASKMAP` 按脚本 id 缓存加载 Promise，避免重复请求；检测到加载链循环时 reject `dead loop load script[...]`。
 - 模块格式支持：`define` 被拦截为 AMD 加载器（支持依赖数组 / 字符串、`exports` 依赖，忽略 `define` 的 id 参数并输出 `console.warn`）；`require` 被拦截并强制 reject；IIFE 从拦截的 `globalThis` 取第一个 key 或函数返回值作为导出；`window` 未拦截以避免 Vue 等库报错。
 - **注意**：`register` 传入的字符串 id 会转小写；`formScriptUrl` 同源时 id 取 pathname 小写，跨源时取 `origin + pathname` 小写。

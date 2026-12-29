@@ -1,6 +1,6 @@
 # snail.core 文档总索引
 
-> 纯 TypeScript 基础核心库（v2.0.36），无视图框架依赖；全部公开导出由 `src/index.ts` 统一出口，共 141 个符号（含类型）、24 份模块文档。
+> 纯 TypeScript 基础核心库（版本见 [package.json](../package.json) 的 `version`），无视图框架依赖；全部公开导出由 `src/index.ts` 统一出口，共 141 个符号（含类型）、24 份模块文档。
 
 与 `docs/ai-usage.md` 平级；机器可读索引见包根目录 `llms.txt`，AI 协作规则见 `AGENTS.md`。
 
