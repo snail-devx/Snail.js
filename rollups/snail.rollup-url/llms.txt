@@ -1,0 +1,16 @@
+# snail.rollup-url
+
+> `snail.rollup` 的 URL 注入插件（版本见 [package.json](package.json) 的 `version`，MIT），把带 `?url` 查询的 `src` 模块解析为网络 URL 字符串，并提供 `buildUrlResolve` 与 `URL_HANDLES` 供插件链复用。
+
+从包名具名或默认导入，无全局安装 API；`src/index.ts` 是唯一出口，共 3 个公开符号（默认插件函数、1 个常量、1 个函数）。依赖安装与初始化见 [文档索引](docs/README.md)。
+
+## Start here
+
+- [AI 使用指南](docs/ai-usage.md): 插件接入、URL 句柄与版本注入
+- [AGENTS.md](AGENTS.md): 三方项目 AI 必须遵守的约束与本包维护规范
+- [README.md](README.md): 基础简介与功能目录
+- [文档索引](docs/README.md): 依赖安装与环境初始化、入口速查与 API 文档入口
+
+## Modules / docs
+
+- [api](docs/api.md): `urlPlugin`、`URL_HANDLES`、`buildUrlResolve` 与示例、常见错误

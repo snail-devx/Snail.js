@@ -1,0 +1,16 @@
+# snail.rollup-asset
+
+> `snail.rollup` 的资源管理插件（版本见 [package.json](package.json) 的 `version`，MIT），自动拷贝组件资源依赖、注入带版本参数的 URL，并支持 watch 模式增量写入。
+
+仅默认导出 `assetPlugin`（符合 `PluginBuilder` 签名），无具名导出与全局安装 API。依赖安装与初始化见 [文档索引](docs/README.md)。
+
+## Start here
+
+- [AI 使用指南](docs/ai-usage.md): 资源拷贝、版本 URL 与常见错误排查
+- [AGENTS.md](AGENTS.md): 三方项目 AI 必须遵守的约束与本包维护规范
+- [README.md](README.md): 基础简介与功能目录
+- [文档索引](docs/README.md): 依赖安装与环境初始化、入口速查与 API 文档入口
+
+## Modules / docs
+
+- [api](docs/api.md): `assetPlugin` 与示例、常见错误

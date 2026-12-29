@@ -1,0 +1,16 @@
+# snail.rollup-html
+
+> `snail.rollup` 的视图 HTML 管理插件（版本见 [package.json](package.json) 的 `version`，MIT），把 `${InjectScript}` 替换为脚本片段并输出组件视图文件，支持 `handle` 二次处理与 watch 模式增量写入。
+
+仅默认导出 `htmlPlugin`（含第 4 参数 `injectScript`，需在 `PluginBuilder` 中包装调用），无具名导出与全局安装 API。依赖安装与初始化见 [文档索引](docs/README.md)。
+
+## Start here
+
+- [AI 使用指南](docs/ai-usage.md): 视图注入、自定义句柄与常见错误排查
+- [AGENTS.md](AGENTS.md): 三方项目 AI 必须遵守的约束与本包维护规范
+- [README.md](README.md): 基础简介与功能目录
+- [文档索引](docs/README.md): 依赖安装与环境初始化、入口速查与 API 文档入口
+
+## Modules / docs
+
+- [api](docs/api.md): `htmlPlugin` 与示例、常见错误

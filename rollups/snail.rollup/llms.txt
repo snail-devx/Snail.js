@@ -1,0 +1,21 @@
+# snail.rollup
+
+> 基于 Rollup 封装的项目化打包工具（版本见 [package.json](package.json) 的 `version`，MIT），按组件与项目依赖边界生成 `RollupOptions[]`，输出独立组件脚本，为 `snail.rollup-*` 系列插件提供 `IComponentContext` 与保护插件。
+
+snail.rollup 全部为具名导出，无默认导出、无全局安装 API；`src/index.ts` 是唯一出口，共 19 个公开符号（2 个类、1 个常量、3 个函数、13 个类型）。依赖安装与初始化见 [文档索引](docs/README.md)；类型定义集中在 `dist/index.d.ts`。
+
+## Start here
+
+- [AI 使用指南](docs/ai-usage.md): 构建流程、目录边界、插件上下文与常见错误排查
+- [AGENTS.md](AGENTS.md): 三方项目 AI 必须遵守的约束与本包维护规范
+- [README.md](README.md): 基础简介与功能目录
+- [文档索引](docs/README.md): 依赖安装与环境初始化、入口速查与 6 份模块文档总入口
+
+## Modules / docs
+
+- [builder](docs/builder.md): `Builder` 静态工厂 `getDefaultOptions` / `getFileOptions` / `getBuilder` 与 `IRollupBuilder` 实现增量
+- [asset-manager](docs/asset-manager.md): `AssetManager` 的 `add` / `find` / `size` / `forEach`
+- [helper](docs/helper.md): `FLAG` 常量与 `buildDist` / `buildNetPath` / `forceExt` 路径助手
+- [types](docs/types.md): `BuilderOptions` / `CommonLibOptions` / `IRollupBuilder` / `ComponentOptions` / `ComponentFormatOptions` / `AssetOptions` / `ViewOptions` / `IComponentContext` / `PluginBuilder` / `ModuleOptions` / `ModuleType` / `ModuleTransformResult` / `ProjectOptions`
+
+`src/components/component-context.ts`、`src/components/point-plugin.ts` 与 `src/utils/helper.ts` 的其余成员未从 `src/index.ts` 导出，仅供 `snail.rollup-*` 插件内部消费，不写文档。

@@ -1,0 +1,16 @@
+# snail.rollup-script
+
+> `snail.rollup` 的脚本编译插件（版本见 [package.json](package.json) 的 `version`，MIT），完成 TS / JS / CJS / MJS 的公共库 external 判定与 esbuild + Babel 转译，并复用于 Vue 脚本编译。
+
+`src/index.ts` 是唯一出口，共 2 个公开符号（默认插件函数 + `transformScript`），无全局安装 API。依赖安装与初始化见 [文档索引](docs/README.md)。
+
+## Start here
+
+- [AI 使用指南](docs/ai-usage.md): 公共库判定、编译链与常见错误排查
+- [AGENTS.md](AGENTS.md): 三方项目 AI 必须遵守的约束与本包维护规范
+- [README.md](README.md): 基础简介与功能目录
+- [文档索引](docs/README.md): 依赖安装与环境初始化、入口速查与 API 文档入口
+
+## Modules / docs
+
+- [api](docs/api.md): `scriptPlugin`、`transformScript` 与示例、常见错误

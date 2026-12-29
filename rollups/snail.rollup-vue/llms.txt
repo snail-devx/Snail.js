@@ -1,0 +1,18 @@
+# snail.rollup-vue
+
+> `snail.rollup` 的 Vue SFC 编译插件（版本见 [package.json](package.json) 的 `version`，MIT），基于 `@vitejs/plugin-vue` 编译 `.vue`，将 `<style>` 合并为独立 `.vue.css` 并动态注入 link 标签。
+
+仅默认导出 `vuePlugin`，无具名导出与全局安装 API。依赖安装与初始化见 [文档索引](docs/README.md)。
+
+## Start here
+
+- [AI 使用指南](docs/ai-usage.md): Vue 编译规则、CSS 合并输出与常见错误排查
+- [AGENTS.md](AGENTS.md): 三方项目 AI 必须遵守的约束与本包维护规范
+- [README.md](README.md): 基础简介与功能目录
+- [文档索引](docs/README.md): 依赖安装与环境初始化、入口速查与 API 文档入口
+
+## Modules / docs
+
+- [api](docs/api.md): `vuePlugin` 与示例、常见错误
+
+`src/models/vue-style-model.ts` 与内部 `parseVueRequest` 未从 `src/index.ts` 导出，不写文档。
