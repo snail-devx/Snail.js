@@ -13,7 +13,7 @@
 
 ### 2.1 安装与导入
 
-直接依赖 `snail.core >=3.0.0`，构建时需安装 `rollup >=4.39.0`；完整命令与初始化见 [docs/README.md 依赖安装与环境初始化](docs/README.md#依赖安装与环境初始化)。
+直接依赖 `snail.core >=3.0.1`，构建时需安装 `rollup >=4.39.0`；完整命令与初始化见 [docs/README.md 依赖安装与环境初始化](docs/README.md#依赖安装与环境初始化)。
 
 只从包名具名导入，禁止 deep import `snail.rollup/src/...` 或 `snail.rollup/dist/...`：
 

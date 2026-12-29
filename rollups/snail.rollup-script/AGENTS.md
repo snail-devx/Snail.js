@@ -11,7 +11,7 @@
 
 ## 2. 使用约束
 
-- 直接依赖 `vite ^6.3.0`、`snail.core >=3.0.0`、`snail.rollup >=3.0.0`；完整命令见 [docs/README.md 依赖安装与环境初始化](docs/README.md#依赖安装与环境初始化)。
+- 直接依赖 `vite ^6.3.0`、`snail.core >=3.0.1`、`snail.rollup >=3.0.1`；完整命令见 [docs/README.md 依赖安装与环境初始化](docs/README.md#依赖安装与环境初始化)。
 - 源码还导入 `@babel/core`（包内未声明为直接依赖，依赖环境提供），使用时须确保可解析。
 - 只从包名导入，禁止 deep import `snail.rollup-script/src/...` 或 `snail.rollup-script/dist/...`。
 - `src` 类型模块若属于 `srcRoot` 但不属于 `component.root`，且未列为 `commonLib`，触发规则报错；`net` 类型脚本也必须是 `commonLib`。

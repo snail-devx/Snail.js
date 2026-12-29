@@ -160,7 +160,7 @@ export function getStyleProcessor(component: ComponentOptions, context: ICompone
             }
             if (context.isNetPath(asset.url) === true) {
                 const url = sUrl.format(asset.url);
-                return version.formart(url);
+                return version.format(url);
             }
             //  物理路径：走规则逻辑；不存在报错，必须在srcRoot目录下，同时在component.root目录下时copy资源
             if (existsSync(asset.absolutePath) == false) {
@@ -171,7 +171,7 @@ export function getStyleProcessor(component: ComponentOptions, context: ICompone
             const { dist, url } = context.buildPath(asset.absolutePath);
             context.isChild(component.root, asset.absolutePath)
                 && context.assets.push({ src: asset.absolutePath, dist });
-            return version.formart(url);
+            return version.format(url);
         }
 
         return url({ url: urlFunc });

@@ -1,10 +1,10 @@
 # snail.rollup-url AI 使用指南
 
-> 面向三方项目中的 AI 编码助手。包版本见 [package.json](../package.json) 的 `version`，配合 `snail.rollup >=3.0.0`。
+> 面向三方项目中的 AI 编码助手。包版本见 [package.json](../package.json) 的 `version`，配合 `snail.rollup >=3.0.1`。
 
 ## 1. 安装与导入
 
-直接依赖 `snail.core >=3.0.0`、`snail.rollup >=3.0.0`；完整命令与初始化见 [依赖安装与环境初始化](README.md#依赖安装与环境初始化)。
+直接依赖 `snail.core >=3.0.1`、`snail.rollup >=3.0.1`；完整命令与初始化见 [依赖安装与环境初始化](README.md#依赖安装与环境初始化)。
 
 ```ts
 import urlPlugin, { URL_HANDLES, buildUrlResolve } from "snail.rollup-url";
@@ -35,7 +35,7 @@ URL_HANDLES.push(url => url.startsWith("/cdn/") ? url : `/static${url}`);
 
 ### 2.3 注入带版本号的 URL
 
-其他插件可调用 `buildUrlResolve(url, true)` 返回 `{ id: "URL_VERSION:<url>", external: false }`；`urlPlugin.load` 对 `URL_VERSION:` 前缀调用 `snail.core` 的 `version.formart` 后输出 `export default "<带版本参数url>"`，版本参数可通过 `configVersion` 配置。`buildUrlResolve(url, false)` 则输出 `URL:` 前缀、不追加版本。
+其他插件可调用 `buildUrlResolve(url, true)` 返回 `{ id: "URL_VERSION:<url>", external: false }`；`urlPlugin.load` 对 `URL_VERSION:` 前缀调用 `snail.core` 的 `version.format` 后输出 `export default "<带版本参数url>"`，版本参数可通过 `configVersion` 配置。`buildUrlResolve(url, false)` 则输出 `URL:` 前缀、不追加版本。
 
 ## 3. 常见错误排查
 

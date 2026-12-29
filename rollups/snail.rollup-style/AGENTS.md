@@ -15,7 +15,7 @@
 - 只从包名导入，禁止 deep import `snail.rollup-style/src/...` 或 `snail.rollup-style/dist/...`。
 - 样式 `import` 仅支持 `net` / `src` 类型；`npm` 包样式无法推导 URL，触发规则报错。
 - `src` 类型样式在 `component.root` 下的才编译输出；`@import` 文件若属于 `srcRoot` 但不属于 `component.root`，触发规则报错；`STYLE_EXTEND_PATHS` 可追加 `@import` 备选查找路径（如 `node_modules`）。
-- 样式 URL 默认不加版本参数（`buildUrlResolve(url, false)`）；`url()` 中的资源 URL 经 `version.formart` 追加版本。
+- 样式 URL 默认不加版本参数（`buildUrlResolve(url, false)`）；`url()` 中的资源 URL 经 `version.format` 追加版本。
 
 ## 3. 文档维护规范
 

@@ -11,7 +11,7 @@
 
 ## 2. 使用约束
 
-- 直接依赖 `snail.core >=3.0.0`、`snail.rollup >=3.0.0`；完整命令见 [docs/README.md 依赖安装与环境初始化](docs/README.md#依赖安装与环境初始化)。
+- 直接依赖 `snail.core >=3.0.1`、`snail.rollup >=3.0.1`；完整命令见 [docs/README.md 依赖安装与环境初始化](docs/README.md#依赖安装与环境初始化)。
 - 只从包名导入，禁止 deep import `snail.rollup-inject/src/...` 或 `snail.rollup-inject/dist/...`。
 - 动态模块 id 区分大小写、须唯一；与 `snail.rollup` 的 `FLAG.DYNAMIC_MODULE`（`"DMI:"`）约定配合时建议使用 `DMI:` 前缀，但 `injectPlugin` 自身不校验前缀。
 - `registerDynamicModule` 重复注册抛错；`removeDynamicModule` 后再次 `import` 该 id 会触发 `snail.rollup` 的 `endpointPlugin` 规则提示。

@@ -32,7 +32,7 @@ import htmlPlugin from "snail.rollup-html";
 
 const options = await Builder.getFileOptions("./snail.builder.js");
 const builder = Builder.getBuilder(options, (component, context, options) => [
-    htmlPlugin(component, context, options, `<script src="${version.formart(component.url)}"></script>`)
+    htmlPlugin(component, context, options, `<script src="${version.format(component.url)}"></script>`)
 ]);
 export default await builder.buildFromCmd();
 ```

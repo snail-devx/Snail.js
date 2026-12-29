@@ -19,7 +19,7 @@ export default function urlPlugin(component: ComponentOptions, context: ICompone
 符合 [PluginBuilder](../../snail.rollup/docs/types.md#pluginbuilder) 签名，可直接作为 `Builder.getBuilder` 的插件回调返回值。实现增量：
 
 - `resolveId`：忽略入口模块（`!importer`）；仅处理 `query.url` 存在的模块，且仅支持 `type: "src"`；句柄链全部未返回非空字符串时回退 `context.forceFileExt(url)`。
-- `load`：处理 `FLAG.URLVERSION_MODULE`（`version.formart` 追加版本）与 `FLAG.URL_MODULE`（原样输出）前缀的 id。
+- `load`：处理 `FLAG.URLVERSION_MODULE`（`version.format` 追加版本）与 `FLAG.URL_MODULE`（原样输出）前缀的 id。
 
 ## buildUrlResolve
 

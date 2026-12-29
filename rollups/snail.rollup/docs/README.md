@@ -14,7 +14,7 @@
 pnpm add snail.core rollup
 ```
 
-运行时依赖为 `snail.core >=3.0.0`；`rollup >=4.39.0` 在包内声明为 `devDependency`，但 `Builder` 产出的是 `RollupOptions[]`，实际执行编译须由使用方安装 Rollup。包内无默认导出、无全局安装 API，只从包名具名导入。
+运行时依赖为 `snail.core >=3.0.1`；`rollup >=4.39.0` 在包内声明为 `devDependency`，但 `Builder` 产出的是 `RollupOptions[]`，实际执行编译须由使用方安装 Rollup。包内无默认导出、无全局安装 API，只从包名具名导入。
 
 ### 初始化顺序
 

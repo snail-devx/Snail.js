@@ -14,7 +14,7 @@
 pnpm add vite snail.core snail.rollup @babel/core
 ```
 
-直接依赖为 `vite ^6.3.0`、`snail.core >=3.0.0`、`snail.rollup >=3.0.0`；`transformScript` 还导入 `@babel/core`，须在项目中可解析（包内未声明为直接依赖）。不得安装自身、无全局安装 API。
+直接依赖为 `vite ^6.3.0`、`snail.core >=3.0.1`、`snail.rollup >=3.0.1`；`transformScript` 还导入 `@babel/core`，须在项目中可解析（包内未声明为直接依赖）。不得安装自身、无全局安装 API。
 
 ### 初始化顺序
 

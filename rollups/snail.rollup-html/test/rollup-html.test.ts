@@ -17,7 +17,7 @@ import { url, version } from 'snail.core';
 const options: BuilderOptions = { root: __dirname, srcRoot: resolve(__dirname, 'web'), distRoot: resolve(__dirname, 'dist') };
 const builder = Builder.getBuilder(options, (component, context, options) => {
     const injectScript = `
-    <script scr="${version.formart(component.url!)}"></script>
+    <script scr="${version.format(component.url!)}"></script>
     `;
     return [htmlPlugin(component, context, options, injectScript)];
 });

@@ -14,7 +14,7 @@
 pnpm add snail.core snail.rollup
 ```
 
-直接依赖为 `snail.core >=3.0.0`、`snail.rollup >=3.0.0`；不得安装自身。仅默认导出，无全局安装 API。
+直接依赖为 `snail.core >=3.0.1`、`snail.rollup >=3.0.1`；不得安装自身。仅默认导出，无全局安装 API。
 
 ### 初始化顺序
 
@@ -27,7 +27,7 @@ import htmlPlugin from "snail.rollup-html";
 
 const options = await Builder.getFileOptions("./snail.builder.js");
 const builder = Builder.getBuilder(options, (component, context, options) => {
-    const injectScript = `<script src="${version.formart(component.url)}"></script>`;
+    const injectScript = `<script src="${version.format(component.url)}"></script>`;
     return [htmlPlugin(component, context, options, injectScript)];
 });
 export default await builder.buildFromCmd();

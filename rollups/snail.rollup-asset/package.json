@@ -3,7 +3,7 @@
   "description": "配合【snail.rollup】使用的插件，支持静态资源文件拷贝到输出目录",
   "author": "snail_dev@163.com",
   "license": "MIT",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "type": "module",
   "main": "dist/index.js",
   "module": "dist/index.js",
@@ -13,8 +13,8 @@
     "types": "tsc -p ./tsconfig.dts.json --declarationDir ./dist/_types"
   },
   "dependencies": {
-    "snail.core": ">=3.0.0",
-    "snail.rollup": ">=3.0.0",
-    "snail.rollup-url": ">=3.0.0"
+    "snail.core": ">=3.0.1",
+    "snail.rollup": ">=3.0.1",
+    "snail.rollup-url": ">=3.0.1"
   }
 }

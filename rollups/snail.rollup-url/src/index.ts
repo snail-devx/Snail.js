@@ -80,7 +80,7 @@ export default function urlPlugin(component: ComponentOptions, context: ICompone
             //  带版本的url地址；进行version格式化
             if (id.startsWith(FLAG.URLVERSION_MODULE) === true) {
                 id = id.substring(FLAG.URLVERSION_MODULE.length);
-                id = version.formart(id);
+                id = version.format(id);
                 return `export default "${id}"`;
             }
             //  不带版本的url地址；直接返回

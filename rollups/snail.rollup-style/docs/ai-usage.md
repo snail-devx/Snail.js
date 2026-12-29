@@ -1,6 +1,6 @@
 # snail.rollup-style AI 使用指南
 
-> 面向三方项目中的 AI 编码助手。包版本见 [package.json](../package.json) 的 `version`，配合 `snail.rollup >=3.0.0`、`snail.rollup-url`、`snail.rollup-inject`。
+> 面向三方项目中的 AI 编码助手。包版本见 [package.json](../package.json) 的 `version`，配合 `snail.rollup >=3.0.1`、`snail.rollup-url`、`snail.rollup-inject`。
 
 ## 1. 安装与导入
 
@@ -24,8 +24,8 @@ import stylePlugin, { getStyleProcessor, buildAddLinkCode, STYLE_EXTEND_PATHS, M
 
 `getStyleProcessor` 的 PostCSS 链内置 `buildUrlCheckerPlugin`：
 
-- `data:image/` 直接返回；网络路径经 `version.formart` 追加版本。
-- 物理路径须存在且位于 `srcRoot` 下，位于 `component.root` 下时推入 `context.assets` 供拷贝，输出 URL 经 `version.formart` 追加版本。
+- `data:image/` 直接返回；网络路径经 `version.format` 追加版本。
+- 物理路径须存在且位于 `srcRoot` 下，位于 `component.root` 下时推入 `context.assets` 供拷贝，输出 URL 经 `version.format` 追加版本。
 - `preprocessStyle` 按扩展名选择预处理器（见 [STYLE_EXTEND_PATHS](processor.md#style_extend_paths)），`less` 配置 `syncImport: true`、`rewriteUrls: true`、`processImports: true`；`@import` 文件若属于 `srcRoot` 但不属于 `component.root`，触发规则报错。
 
 ### 2.3 动态注入 link 标签

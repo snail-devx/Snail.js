@@ -2,7 +2,7 @@
 
 1. 作为 `snail.rollup` 的 URL 插件，支持在 `import` 模块时附加 `?url` 查询，将模块路径转换为基于 `srcRoot` / `siteRoot` 推导的网络 URL 字符串；版本见 [package.json](package.json) 的 `version`，MIT
 2. 提供 `URL_HANDLES` 句柄数组，允许按升序对生成的 URL 做二次处理；返回非空字符串即中断，否则回退 `context.forceFileExt(url)`
-3. 提供 `buildUrlResolve`，生成 `URL:` / `URL_VERSION:` 内部模块 id 供其他插件注入 URL，其中 `URL_VERSION:` 由 `snail.core` 的 `version.formart` 追加版本参数
+3. 提供 `buildUrlResolve`，生成 `URL:` / `URL_VERSION:` 内部模块 id 供其他插件注入 URL，其中 `URL_VERSION:` 由 `snail.core` 的 `version.format` 追加版本参数
 
 安装与导入（全部为具名导出及默认导出，无全局安装 API；完整安装命令与初始化步骤见 [依赖安装与环境初始化](docs/README.md#依赖安装与环境初始化)）：
 

@@ -11,7 +11,7 @@
 
 ## 2. 使用约束
 
-- 直接依赖 `snail.core >=3.0.0`、`snail.rollup >=3.0.0`；完整命令见 [docs/README.md 依赖安装与环境初始化](docs/README.md#依赖安装与环境初始化)。
+- 直接依赖 `snail.core >=3.0.1`、`snail.rollup >=3.0.1`；完整命令见 [docs/README.md 依赖安装与环境初始化](docs/README.md#依赖安装与环境初始化)。
 - 只从包名默认导入，禁止 deep import `snail.rollup-html/src/...` 或 `snail.rollup-html/dist/...`。
 - `injectScript` 为必填非空字符串，否则 `mustString` 抛错；因多出第 4 参数，须在 `PluginBuilder` 回调中包装调用。
 - `${InjectScript}` 仅替换首个匹配（不区分大小写），其余匹配项被移除；视图输出使用 `context.writeFile` 直接写盘，不走 Rollup `emitFile`。

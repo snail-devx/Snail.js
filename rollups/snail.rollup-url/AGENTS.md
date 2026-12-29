@@ -11,10 +11,10 @@
 
 ## 2. 使用约束
 
-- 直接依赖 `snail.core >=3.0.0`、`snail.rollup >=3.0.0`、`snail.rollup-url` 不承担文件拷贝；完整命令见 [docs/README.md 依赖安装与环境初始化](docs/README.md#依赖安装与环境初始化)。
+- 直接依赖 `snail.core >=3.0.1`、`snail.rollup >=3.0.1`、`snail.rollup-url` 不承担文件拷贝；完整命令见 [docs/README.md 依赖安装与环境初始化](docs/README.md#依赖安装与环境初始化)。
 - 只从包名导入，禁止 deep import `snail.rollup-url/src/...` 或 `snail.rollup-url/dist/...`。
 - `URL_HANDLES` 为进程级可变数组，按注册顺序执行；返回非空字符串即采用，全部未命中时回退 `context.forceFileExt(url)`。
-- `buildUrlResolve(id, needVersion)` 返回 `{ id: "URL:" | "URL_VERSION:" + id, external: false }`；`URL_VERSION:` 加载时经 `snail.core` 的 `version.formart` 处理，版本参数可由 `configVersion` 配置。
+- `buildUrlResolve(id, needVersion)` 返回 `{ id: "URL:" | "URL_VERSION:" + id, external: false }`；`URL_VERSION:` 加载时经 `snail.core` 的 `version.format` 处理，版本参数可由 `configVersion` 配置。
 
 ## 3. 文档维护规范
 

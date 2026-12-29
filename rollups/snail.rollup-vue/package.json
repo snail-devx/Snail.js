@@ -3,7 +3,7 @@
   "description": "配合【snail.rollup】使用的插件，支持Vue文件编译打包",
   "author": "snail_dev@163.com",
   "license": "MIT",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "type": "module",
   "main": "dist/index.js",
   "module": "dist/index.js",
@@ -15,15 +15,15 @@
   "dependencies": {
     "@vitejs/plugin-vue": "^5.2.3",
     "@vue/compiler-sfc": "^3.5.13",
-    "snail.core": ">=3.0.0",
-    "snail.rollup": ">=3.0.0",
-    "snail.rollup-script": ">=3.0.0",
-    "snail.rollup-style": ">=3.0.0"
+    "snail.core": ">=3.0.1",
+    "snail.rollup": ">=3.0.1",
+    "snail.rollup-script": ">=3.0.1",
+    "snail.rollup-style": ">=3.0.1"
   },
   "devDependencies": {
     "vue": "^3.5.13",
-    "snail.rollup-inject": ">=3.0.0",
-    "snail.rollup-url": ">=3.0.0",
-    "snail.rollup-asset": ">=3.0.0"
+    "snail.rollup-inject": ">=3.0.1",
+    "snail.rollup-url": ">=3.0.1",
+    "snail.rollup-asset": ">=3.0.1"
   }
 }

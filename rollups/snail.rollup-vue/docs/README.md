@@ -14,7 +14,7 @@
 pnpm add @vitejs/plugin-vue @vue/compiler-sfc snail.core snail.rollup snail.rollup-script snail.rollup-style vue snail.rollup-inject snail.rollup-url snail.rollup-asset
 ```
 
-`package.json` 的直接 `dependencies` 为 `@vitejs/plugin-vue ^5.2.3`、`@vue/compiler-sfc ^3.5.13`、`snail.core >=3.0.0`、`snail.rollup >=3.0.0`、`snail.rollup-script >=3.0.0`、`snail.rollup-style >=3.0.0`；`vue` 与 `snail.rollup-inject` / `-url` / `-asset` 在包内声明为 `devDependencies`，但运行时分别用于 `vue/compiler-sfc`、`buildAddLinkCode` 注入与资源处理，须由使用方安装。不得安装自身，无全局安装 API。
+`package.json` 的直接 `dependencies` 为 `@vitejs/plugin-vue ^5.2.3`、`@vue/compiler-sfc ^3.5.13`、`snail.core >=3.0.1`、`snail.rollup >=3.0.1`、`snail.rollup-script >=3.0.1`、`snail.rollup-style >=3.0.1`；`vue` 与 `snail.rollup-inject` / `-url` / `-asset` 在包内声明为 `devDependencies`，但运行时分别用于 `vue/compiler-sfc`、`buildAddLinkCode` 注入与资源处理，须由使用方安装。不得安装自身，无全局安装 API。
 
 ### 初始化顺序
 

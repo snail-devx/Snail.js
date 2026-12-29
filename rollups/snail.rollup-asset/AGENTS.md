@@ -11,7 +11,7 @@
 
 ## 2. 使用约束
 
-- 直接依赖 `snail.core >=3.0.0`、`snail.rollup >=3.0.0`、`snail.rollup-url >=3.0.0`；完整命令见 [docs/README.md 依赖安装与环境初始化](docs/README.md#依赖安装与环境初始化)。
+- 直接依赖 `snail.core >=3.0.1`、`snail.rollup >=3.0.1`、`snail.rollup-url >=3.0.1`；完整命令见 [docs/README.md 依赖安装与环境初始化](docs/README.md#依赖安装与环境初始化)。
 - 只从包名默认导入，禁止 deep import `snail.rollup-asset/src/...` 或 `snail.rollup-asset/dist/...`。
 - 必须与 `snail.rollup-url` 配合：`assetPlugin` 返回 `buildUrlResolve(url, true)` 的 `URL_VERSION:` 模块 id，由 `urlPlugin.load` 输出带版本参数的 URL 代码。
 - 资产源文件必须在 `srcRoot` 下；`context.mustInSrcRoot` 会阻止越界引用。

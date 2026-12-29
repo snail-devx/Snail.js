@@ -14,7 +14,7 @@
 pnpm add snail.core snail.rollup
 ```
 
-直接依赖为 `snail.core >=3.0.0`、`snail.rollup >=3.0.0`；不得安装自身。无全局安装 API，只从包名导入。
+直接依赖为 `snail.core >=3.0.1`、`snail.rollup >=3.0.1`；不得安装自身。无全局安装 API，只从包名导入。
 
 ### 初始化顺序
 

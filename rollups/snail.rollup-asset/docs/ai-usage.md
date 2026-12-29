@@ -1,6 +1,6 @@
 # snail.rollup-asset AI 使用指南
 
-> 面向三方项目中的 AI 编码助手。包版本见 [package.json](../package.json) 的 `version`，配合 `snail.rollup >=3.0.0` 与 `snail.rollup-url >=3.0.0`。
+> 面向三方项目中的 AI 编码助手。包版本见 [package.json](../package.json) 的 `version`，配合 `snail.rollup >=3.0.1` 与 `snail.rollup-url >=3.0.1`。
 
 ## 1. 安装与导入
 
